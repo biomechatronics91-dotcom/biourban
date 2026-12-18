@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioUrban 3 · Visor 3D</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d1512;font-family:"Segoe UI",system-ui,sans-serif;color:#e8f1ea}
+  canvas{display:block}
+  .ui{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+  .ui button{pointer-events:auto;font:inherit;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid #3c5a48;background:rgba(13,21,18,.78);color:#e8f1ea;cursor:pointer}
+  .ui button.on{background:#7fbf5a;border-color:#7fbf5a;color:#0d1512;font-weight:600}
+  .ui .sep{width:10px}
+  .tag{position:absolute;bottom:14px;left:14px;font-size:12px;color:#a9bdb0;background:rgba(13,21,18,.72);padding:6px 10px;border-radius:8px;max-width:calc(100% - 48px)}
+  .tip{position:absolute;pointer-events:none;font-size:12px;background:rgba(13,21,18,.9);border:1px solid #3c5a48;padding:6px 9px;border-radius:8px;display:none;max-width:260px}
+  .tip b{color:#9fd47a;display:block;margin-bottom:2px}
+  .load{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#a9bdb0}
+  .fichas{position:absolute;top:60px;right:14px;width:230px;font-size:12px;background:rgba(13,21,18,.78);border:1px solid #2c4436;border-radius:10px;padding:10px 12px;line-height:1.5}
+  .fichas h4{margin:0 0 6px;font-size:13px;color:#9fd47a}
+  .fichas div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #1f3328;padding:2px 0}
+  .fichas div span:last-child{color:#fff;text-align:right}
+  body.clean .ui,body.clean .tag,body.clean .fichas{display:none}
+  @media (max-width:640px){.fichas{display:none}}
+  body.compacto .fichas{display:none} body.compacto .tag{font-size:11px}
+</style>
+<script type="importmap">{"imports":{"three":"../js/three.module.min.js","three/addons/":"../js/"}}</script>
+</head>
+<body>
+<div class="load" id="load">Cargando modelo…</div>
+<div class="ui">
+  <button data-view="persp" class="on">3/4</button>
+  <button data-view="frente">Frente</button>
+  <button data-view="lado">Lateral</button>
+  <button data-view="post">Toma de aire</button>
+  <button data-view="planta">Planta</button>
+  <span class="sep"></span>
+  <button data-capa="carcasa" class="on">Carcasa</button>
+  <button data-capa="fbr" class="on">Módulos</button>
+  <button id="explode">Explosionado</button>
+  <button id="noche">Noche</button>
+  <button id="gira">Girar</button>
+</div>
+<aside class="fichas">
+  <h4>BioUrban 3 · BIODAC-01</h4>
+  <div><span>Altura total</span><span>5.31 m</span></div>
+  <div><span>Carcasa</span><span>2.34 × 2.34 m</span></div>
+  <div><span>Pedestal</span><span>2.70 × 2.70 m</span></div>
+  <div><span>Losa de base</span><span>4.20 × 4.20 m</span></div>
+  <div><span>Piso técnico</span><span>+0.91 m</span></div>
+  <div><span>Módulos de microalgas</span><span>12</span></div>
+  <div><span>Ventana de cultivo</span><span>≈ 15 m²</span></div>
+  <div><span>Estructura</span><span>1.90 × 1.90 m</span></div>
+</aside>
+<div class="tag">BioUrban 3 · diseño en desarrollo, cotas de los planos de fabricación · arrastra para girar, rueda para acercar, pasa el cursor sobre una pieza</div>
+<div class="tip" id="tip"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const q = new URLSearchParams(location.search);
+if (q.get('clean')) document.body.classList.add('clean');
+if (q.get('compacto')) document.body.classList.add('compacto');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const SKY_D = new THREE.Color(0xcfdde3), SKY_N = new THREE.Color(0x0a1210);
+scene.background = SKY_D.clone();
+scene.fog = new THREE.Fog(SKY_D.clone(), 30, 80);
+
+const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.05, 300);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495; controls.minDistance = 2; controls.maxDistance = 40;
+
+const hemi = new THREE.HemisphereLight(0xeef6ff, 0x4a4a40, 0.7); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff3e2, 2.4); sun.position.set(-8, 14, 9); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 9, bottom: -3, near: 1, far: 40 }); sun.shadow.bias = -0.0004;
+scene.add(sun);
+const glow = new THREE.PointLight(0x7dff5a, 0, 9, 1.6); glow.position.set(0, 2.9, 0); scene.add(glow);
+
+// piso
+const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({ color: 0x8d8a84, roughness: 0.95 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.005; ground.receiveShadow = true; scene.add(ground);
+
+// placa perforada: textura de agujeros cuadrados (14 × 30 por placa, como en el render)
+function perforada() {
+  const c = document.createElement('canvas'); c.width = 14 * 32; c.height = 30 * 32;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000';
+  for (let i = 0; i < 14; i++) for (let j = 0; j < 30; j++) g.fillRect(i * 32 + 5, j * 32 + 5, 22, 22);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t;
+}
+// celda fotovoltaica de ~156 mm: azul oscuro, separación plateada y 3 líneas colectoras.
+// El modelo trae UV en metros (x + y, z), así que la textura se repite 6.4 veces por metro.
+function celdas() {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  g.fillStyle = '#5c6066'; g.fillRect(0, 0, 128, 128);
+  const gr = g.createLinearGradient(0, 0, 128, 128); gr.addColorStop(0, '#0d1f4f'); gr.addColorStop(1, '#0a1840');
+  g.fillStyle = gr; g.fillRect(2, 2, 124, 124);
+  g.fillStyle = 'rgba(170,176,186,.55)'; for (const x of [32, 64, 96]) g.fillRect(x - 1, 2, 2, 124);
+  g.fillStyle = 'rgba(150,160,175,.18)'; for (let y = 6; y < 126; y += 6) g.fillRect(2, y, 124, 1);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6.4, 6.4);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+const MAT = {
+  Placa_perforada: new THREE.MeshStandardMaterial({ color: 0xc8ccd0, metalness: 0.9, roughness: 0.32, alphaMap: perforada(), alphaTest: 0.5, side: THREE.DoubleSide }),
+  Acero: new THREE.MeshStandardMaterial({ color: 0xc9cdd0, metalness: 0.9, roughness: 0.28 }),
+  Pelicula_FV: new THREE.MeshPhysicalMaterial({ map: celdas(), metalness: 0.25, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.03 }),
+  Vidrio: new THREE.MeshStandardMaterial({ color: 0xeafff0, roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.18, depthWrite: false }),
+  Cultivo: new THREE.MeshStandardMaterial({ color: 0x3fb02c, emissive: 0x2a8a1a, emissiveIntensity: 0.35, roughness: 0.25, transparent: true, opacity: 0.92 }),
+  Burbuja: new THREE.MeshStandardMaterial({ color: 0xe9ffe0, roughness: 0.1, transparent: true, opacity: 0.55 }),
+  Acero_A36: new THREE.MeshStandardMaterial({ color: 0x5b6266, metalness: 0.7, roughness: 0.45 }),
+  Contactor: new THREE.MeshStandardMaterial({ color: 0x55636a, metalness: 0.6, roughness: 0.4 }),
+  Soplador: new THREE.MeshStandardMaterial({ color: 0x2c6fa8, metalness: 0.3, roughness: 0.4 }),
+  Bomba: new THREE.MeshStandardMaterial({ color: 0x2c5f9a, metalness: 0.3, roughness: 0.4 }),
+  Pedestal: new THREE.MeshStandardMaterial({ color: 0x6b6b68, roughness: 0.85 }),
+  Losa_clara: new THREE.MeshStandardMaterial({ color: 0xb7b3ab, roughness: 0.9 }),
+  Madera: new THREE.MeshStandardMaterial({ color: 0x8a5a33, roughness: 0.6 }),
+  Rejilla_piso: new THREE.MeshStandardMaterial({ color: 0x3a3f42, metalness: 0.7, roughness: 0.5 }),
+};
+const INFO = {
+  Placa_perforada: ['Placa perforada', 'Acero inoxidable 304 con perforación cuadrada; protege los módulos y deja ver el cultivo.'],
+  Pelicula_FV: ['Paneles solares', 'Celdas fotovoltaicas integradas en esquinas, franjas, techo y persianas posteriores.'],
+  Acero: ['Acero inoxidable 304', 'Marcos, remate superior y cuerpo de los módulos.'],
+  Vidrio: ['Vidrio templado', 'Ventana de 0.70 × 1.80 m de cada módulo.'],
+  Cultivo: ['Cultivo de microalgas', 'Cámara de 287 mm de cada uno de los 12 módulos.'],
+  Burbuja: ['Aireación', 'Burbujas de aire que mezclan el cultivo.'],
+  Acero_A36: ['Estructura de carga', 'Acero A-36 de 1.90 × 1.90 × 4.668 m con cinco niveles.'],
+  Contactor: ['Contactor', 'Equipo de película descendente donde el aire entra en contacto con el medio de cultivo (0.63 × 0.77 × 3.83 m).'],
+  Soplador: ['Soplador', 'Ventilador centrífugo que aspira el aire por la cara posterior (1,500 m³/h).'],
+  Bomba: ['Bombas', 'Circulación del cultivo entre el tanque y los módulos.'],
+  Pedestal: ['Pedestal', '2.70 × 2.70 m, con bancas a los lados.'],
+  Losa_clara: ['Losa de base', '4.20 × 4.20 m.'],
+  Madera: ['Banca', 'Asiento de madera sobre base de concreto.'],
+  Rejilla_piso: ['Piso técnico', 'Rejilla a +0.91 m sobre el nivel de la plaza.'],
+};
+const TANQUE = ['Tanque de mezcla y tamiz', 'Tanque de inox de 1.00 × 0.54 × 3.50 m (1.2 m³) con fondo cónico, y tamiz rotativo en la parte alta.'];
+
+const capas = { carcasa: [], fbr: [], estructura: [], equipos: [], base: [] };
+const piezas = [];
+let modelo;
+new GLTFLoader().load('../modelos/biourban3.glb', (g) => {
+  modelo = g.scene;
+  modelo.traverse((o) => {
+    if (!o.isMesh) return;
+    const [capa, mat] = o.name.split('__');
+    if (MAT[mat]) o.material = MAT[mat];
+    o.castShadow = mat !== 'Vidrio' && mat !== 'Burbuja'; o.receiveShadow = true;
+    o.userData = { capa, mat, base: o.position.clone() };
+    (capas[capa] || (capas[capa] = [])).push(o); piezas.push(o);
+  });
+  scene.add(modelo);
+  document.getElementById('load').remove();
+  setView('persp', true);
+}, undefined, () => { document.getElementById('load').textContent = 'No se pudo cargar el modelo. Abre el sitio con «Abrir sitio BioUrban.bat».'; });
+
+// ---------- vistas ----------
+const T = new THREE.Vector3(0, 2.4, 0);
+const VIEWS = {
+  persp: [-8.8, 4.8, 10.2], frente: [0, 2.8, 13], lado: [13, 2.8, 0], post: [6.5, 3.4, -11], planta: [0.01, 17, 0.01],
+};
+let anim = null;
+function setView(v, now) {
+  const to = new THREE.Vector3(...VIEWS[v]);
+  if (now) { camera.position.copy(to); controls.target.copy(T); controls.update(); return; }
+  anim = { from: camera.position.clone(), to, t0: performance.now(), tf: controls.target.clone() };
+}
+document.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => {
+  document.querySelectorAll('[data-view]').forEach((x) => x.classList.toggle('on', x === b)); setView(b.dataset.view);
+});
+// carcasa visible / oculta
+document.querySelectorAll('[data-capa]').forEach((b) => b.onclick = () => {
+  const on = b.classList.toggle('on'); capas[b.dataset.capa].forEach((o) => o.visible = on);
+});
+// explosionado: cada capa se separa en su dirección
+let exp = 0, expTo = 0;
+document.getElementById('explode').onclick = (e) => { expTo = e.currentTarget.classList.toggle('on') ? 1 : 0; };
+function aplicarExplosion() {
+  for (const o of piezas) {
+    const b = o.userData.base, c = o.userData.capa;
+    const w = new THREE.Vector3(); o.getWorldPosition(w);
+    let d = new THREE.Vector3(w.x, 0, w.z); if (d.lengthSq() < 1e-4) d.set(0, 0, 0); else d.normalize();
+    const k = { carcasa: 1.6, fbr: 0.8, equipos: 0, estructura: 0, base: 0 }[c] || 0;
+    const up = { carcasa: 0, fbr: 0, equipos: 0, estructura: 0, base: -0.0 }[c] || 0;
+    // la carcasa se abre hacia afuera y sube un poco; los módulos salen menos
+    const off = d.multiplyScalar(k * exp); off.y = (c === 'carcasa' ? 0.4 : 0) * exp + up;
+    // la posición base está en el espacio del padre: convertir el desplazamiento
+    const inv = new THREE.Matrix4().copy(o.parent.matrixWorld).invert(); inv.setPosition(0, 0, 0);
+    o.position.copy(b).add(off.applyMatrix4(inv));
+  }
+}
+// noche
+let noche = false;
+document.getElementById('noche').onclick = (e) => {
+  noche = e.currentTarget.classList.toggle('on');
+  scene.background.copy(noche ? SKY_N : SKY_D); scene.fog.color.copy(scene.background);
+  hemi.intensity = noche ? 0.12 : 0.7; sun.intensity = noche ? 0.15 : 2.4; glow.intensity = noche ? 18 : 0;
+  MAT.Cultivo.emissiveIntensity = noche ? 1.6 : 0.35; renderer.toneMappingExposure = noche ? 1.15 : 1;
+};
+let gira = false;
+document.getElementById('gira').onclick = (e) => { gira = e.currentTarget.classList.toggle('on'); controls.autoRotate = gira; controls.autoRotateSpeed = 1.2; };
+
+// etiquetas al pasar el cursor
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), tip = document.getElementById('tip');
+renderer.domElement.addEventListener('pointermove', (e) => {
+  ptr.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObjects(piezas.filter((o) => o.visible && o.userData.mat !== 'Burbuja'), false)[0];
+  if (!hit) { tip.style.display = 'none'; return; }
+  const o = hit.object; let inf = INFO[o.userData.mat];
+  if (o.userData.capa === 'equipos' && o.userData.mat === 'Acero') inf = TANQUE;
+  if (!inf) { tip.style.display = 'none'; return; }
+  tip.innerHTML = '<b>' + inf[0] + '</b>' + inf[1]; tip.style.display = 'block';
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - 280) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+});
+renderer.domElement.addEventListener('pointerleave', () => tip.style.display = 'none');
+
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+renderer.setAnimationLoop(() => {
+  if (anim) {
+    const t = Math.min(1, (performance.now() - anim.t0) / 900), e = t * t * (3 - 2 * t);
+    camera.position.lerpVectors(anim.from, anim.to, e); controls.target.lerpVectors(anim.tf, T, e);
+    if (t >= 1) anim = null;
+  }
+  if (modelo && Math.abs(exp - expTo) > 1e-3) { exp += (expTo - exp) * 0.12; aplicarExplosion(); }
+  controls.update(); renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

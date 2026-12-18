@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioLamp · Visor 3D conceptual</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d1512;font-family:"Segoe UI",system-ui,sans-serif;color:#e8f1ea}
+  canvas{display:block}
+  .ui{position:absolute;top:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap}
+  .ui button{font:inherit;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid #3c5a48;background:rgba(13,21,18,.75);color:#e8f1ea;cursor:pointer}
+  .ui button.on{background:#7fbf5a;border-color:#7fbf5a;color:#0d1512;font-weight:600}
+  .tag{position:absolute;bottom:14px;left:14px;font-size:12px;color:#a9bdb0;background:rgba(13,21,18,.7);padding:6px 10px;border-radius:8px}
+  body.clean .ui,body.clean .tag{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"../js/three.module.min.js","three/addons/":"../js/"}}</script>
+</head>
+<body>
+<div class="ui">
+  <button data-mode="dia" class="on">Día</button>
+  <button data-mode="noche">Noche</button>
+  <button data-view="poste">Poste</button>
+  <button data-view="detalle">Columna viva</button>
+  <button data-view="calle">Calle</button>
+</div>
+<div class="tag">BioLamp · concepto de diseño, no es un plano de fabricación · arrastra para girar</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+
+const q = new URLSearchParams(location.search);
+if (q.get('clean')) document.body.classList.add('clean');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environment = envTex;
+
+const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.05, 300);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495;
+
+// ---------- materiales ----------
+const M = {
+  steel: new THREE.MeshStandardMaterial({ color: 0xc9d1cd, metalness: 0.85, roughness: 0.32 }),
+  dark: new THREE.MeshStandardMaterial({ color: 0x24302b, metalness: 0.6, roughness: 0.45 }),
+  glass: new THREE.MeshStandardMaterial({ color: 0xe8fff0, metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.22, depthWrite: false }),
+  algae: new THREE.MeshStandardMaterial({ color: 0x3f9a3a, emissive: 0x1f6b1d, emissiveIntensity: 0.25, roughness: 0.3 }),
+  led: new THREE.MeshStandardMaterial({ color: 0xfff6dd, emissive: 0xfff1c9, emissiveIntensity: 0.2 }),
+  solar: new THREE.MeshStandardMaterial({ color: 0x1b2a55, metalness: 0.5, roughness: 0.25 }),
+  sensor: new THREE.MeshStandardMaterial({ color: 0xf2f4f3, roughness: 0.5 }),
+  green: new THREE.MeshStandardMaterial({ color: 0x7fbf5a, emissive: 0x7fbf5a, emissiveIntensity: 0.6 }),
+  ground: new THREE.MeshStandardMaterial({ color: 0xb9b6ae, roughness: 0.95 }),
+  street: new THREE.MeshStandardMaterial({ color: 0x3a3d3f, roughness: 0.9 }),
+  curb: new THREE.MeshStandardMaterial({ color: 0xd8d5cd, roughness: 0.8 }),
+  grass: new THREE.MeshStandardMaterial({ color: 0x5e8f45, roughness: 1 }),
+  person: new THREE.MeshStandardMaterial({ color: 0x55606a, roughness: 0.8 }),
+  leaf: new THREE.MeshStandardMaterial({ color: 0x4f8a3c, roughness: 0.9 }),
+  trunk: new THREE.MeshStandardMaterial({ color: 0x6b5440, roughness: 0.9 })
+};
+
+// ---------- BioLamp ----------
+const bubbles = [];
+function makeLamp() {
+  const g = new THREE.Group();
+  const cyl = (rt, rb, h, mat, seg = 32) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.castShadow = m.receiveShadow = true; return m; };
+  // base y placa
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.03, 0.5), M.dark); plate.position.y = 0.015; plate.castShadow = true; g.add(plate);
+  const base = cyl(0.17, 0.2, 0.75, M.steel); base.position.y = 0.4; g.add(base);
+  const ring1 = cyl(0.2, 0.2, 0.05, M.dark); ring1.position.y = 0.8; g.add(ring1);
+  // columna viva 0.8–2.4 m (vidrio + cultivo + 4 montantes)
+  const glass = cyl(0.15, 0.15, 1.6, M.glass, 48); glass.position.y = 1.62; glass.castShadow = false; g.add(glass);
+  const algae = cyl(0.135, 0.135, 1.5, M.algae, 48); algae.position.y = 1.6; g.add(algae);
+  const core = cyl(0.045, 0.045, 1.62, M.steel); core.position.y = 1.62; g.add(core);
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; const r = cyl(0.012, 0.012, 1.6, M.steel, 8); r.position.set(Math.cos(a) * 0.162, 1.62, Math.sin(a) * 0.162); g.add(r); }
+  const ring2 = cyl(0.2, 0.2, 0.06, M.dark); ring2.position.y = 2.45; g.add(ring2);
+  // indicador de calidad del aire (anillo verde)
+  const ind = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.012, 8, 48), M.green); ind.rotation.x = Math.PI / 2; ind.position.y = 2.42; g.add(ind);
+  // burbujas
+  const bg = new THREE.SphereGeometry(0.008, 8, 6), bm = new THREE.MeshStandardMaterial({ color: 0xe9ffe0, emissive: 0xbfffb0, emissiveIntensity: 0.3, transparent: true, opacity: 0.8 });
+  for (let i = 0; i < 60; i++) { const b = new THREE.Mesh(bg, bm); const a = Math.random() * Math.PI * 2, r = 0.06 + Math.random() * 0.07; b.position.set(Math.cos(a) * r, 0.86 + Math.random() * 1.48, Math.sin(a) * r); b.userData.v = 0.15 + Math.random() * 0.25; g.add(b); bubbles.push(b); }
+  // fuste superior
+  const shaft = cyl(0.075, 0.1, 2.6, M.steel); shaft.position.y = 2.48 + 1.3; g.add(shaft);
+  // caja de sensores a 3.2 m
+  const sbox = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.24, 0.12), M.sensor); sbox.position.set(0, 3.2, 0.13); sbox.castShadow = true; g.add(sbox);
+  for (let i = 0; i < 5; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.01, 0.13), M.dark); f.position.set(0, 3.1 + i * 0.045, 0.13); g.add(f); }
+  // brazo curvo y luminaria a ~5.2 m
+  const curve = new THREE.CubicBezierCurve3(new THREE.Vector3(0, 5.0, 0), new THREE.Vector3(0, 5.45, 0), new THREE.Vector3(0.4, 5.5, 0), new THREE.Vector3(1.25, 5.4, 0));
+  const arm = new THREE.Mesh(new THREE.TubeGeometry(curve, 32, 0.045, 12), M.steel); arm.castShadow = true; g.add(arm);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.07, 0.3), M.dark); head.position.set(1.4, 5.37, 0); head.rotation.z = -0.05; head.castShadow = true; g.add(head);
+  const lens = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.012, 0.24), M.led); lens.position.set(1.4, 5.33, 0); lens.rotation.z = -0.05; g.add(lens);
+  // panel solar opcional sobre el poste
+  const sp = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.035, 0.55), M.solar); sp.position.set(-0.05, 5.32, 0); sp.rotation.z = 0.35; sp.castShadow = true; g.add(sp);
+  const spf = new THREE.Mesh(new THREE.BoxGeometry(0.93, 0.02, 0.58), M.steel); spf.position.copy(sp.position); spf.position.y -= 0.025; spf.rotation.z = 0.35; g.add(spf);
+  const cap = cyl(0.08, 0.08, 0.05, M.steel); cap.position.y = 5.08; g.add(cap);
+  // luz de calle (noche) y luz ornamental de la columna
+  const spot = new THREE.SpotLight(0xffe9c4, 0, 16, Math.PI / 3.2, 0.5, 1.4); spot.position.set(1.4, 5.3, 0); spot.target.position.set(1.6, 0, 0); spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024);
+  g.add(spot, spot.target);
+  const glow = new THREE.PointLight(0x7dff6a, 0, 3.5, 2); glow.position.set(0, 1.6, 0); g.add(glow);
+  g.userData = { spot, glow };
+  return g;
+}
+
+// ---------- persona (escala 1.75 m) ----------
+function person(color = M.person) {
+  const p = new THREE.Group();
+  const leg = new THREE.CapsuleGeometry(0.065, 0.75, 4, 8);
+  const l1 = new THREE.Mesh(leg, color); l1.position.set(-0.08, 0.45, 0); const l2 = l1.clone(); l2.position.x = 0.08;
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.45, 4, 12), color); torso.position.y = 1.15;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), color); head.position.y = 1.62;
+  [l1, l2, torso, head].forEach(m => { m.castShadow = true; p.add(m); });
+  return p;
+}
+function tree(h = 4) {
+  const t = new THREE.Group();
+  const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.15, h * 0.5, 10), M.trunk); tr.position.y = h * 0.25; t.add(tr);
+  for (let i = 0; i < 4; i++) { const s = new THREE.Mesh(new THREE.IcosahedronGeometry(h * 0.22 + Math.random() * 0.3, 1), M.leaf); s.position.set((Math.random() - .5) * 0.9, h * 0.62 + Math.random() * 0.6, (Math.random() - .5) * 0.9); s.castShadow = true; t.add(s); }
+  tr.castShadow = true; return t;
+}
+
+// ---------- escenario: banqueta + calle ----------
+const world = new THREE.Group(); scene.add(world);
+const side = new THREE.Mesh(new THREE.BoxGeometry(80, 0.15, 5), M.ground); side.position.set(0, -0.075, 0); side.receiveShadow = true; world.add(side);
+const curb = new THREE.Mesh(new THREE.BoxGeometry(80, 0.17, 0.25), M.curb); curb.position.set(0, -0.06, 2.6); curb.receiveShadow = true; world.add(curb);
+const road = new THREE.Mesh(new THREE.BoxGeometry(80, 0.1, 9), M.street); road.position.set(0, -0.2, 7.2); road.receiveShadow = true; world.add(road);
+for (let x = -38; x < 40; x += 4) { const d = new THREE.Mesh(new THREE.BoxGeometry(2, 0.01, 0.15), M.curb); d.position.set(x, -0.145, 7.2); world.add(d); }
+const park = new THREE.Mesh(new THREE.BoxGeometry(80, 0.1, 14), M.grass); park.position.set(0, -0.12, -9.5); park.receiveShadow = true; world.add(park);
+for (let i = -5; i <= 5; i++) { const t = tree(3.5 + Math.random() * 2); t.position.set(i * 6 + 2.5 + Math.random(), 0, -4.5 - Math.random() * 6); world.add(t); }
+
+// lámparas: la principal + fila para la vista de calle
+const lamps = [];
+for (let i = -4; i <= 4; i++) { const l = makeLamp(); l.position.set(i * 9, 0, 2.15); l.rotation.y = -Math.PI / 2; world.add(l); lamps.push(l); }
+const main = lamps[4];
+const p1 = person(); p1.position.set(1.0, 0, 1.3); p1.rotation.y = -0.6; world.add(p1);
+const p2 = person(new THREE.MeshStandardMaterial({ color: 0x8a6d5a, roughness: 0.8 })); p2.position.set(-6, 0, 0.6); p2.rotation.y = 1.4; world.add(p2);
+const p3 = person(new THREE.MeshStandardMaterial({ color: 0x3f5f7a, roughness: 0.8 })); p3.position.set(11, 0, 1.0); p3.rotation.y = -1.2; world.add(p3);
+
+// ---------- luces ----------
+const hemi = new THREE.HemisphereLight(0xdfefff, 0x5b6152, 0.9); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.6); sun.position.set(-12, 18, 10); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 60 }); scene.add(sun);
+
+function setMode(mode) {
+  const night = mode === 'noche';
+  scene.background = new THREE.Color(night ? 0x0c1422 : 0xcfe2ee);
+  scene.fog = new THREE.Fog(scene.background, 30, 85);
+  scene.environmentIntensity = night ? 0.12 : 1;
+  hemi.intensity = night ? 0.12 : 0.9; sun.intensity = night ? 0.0 : 2.6;
+  lamps.forEach(l => { l.userData.spot.intensity = night ? 60 : 0; l.userData.glow.intensity = night ? 1.2 : 0; });
+  M.led.emissiveIntensity = night ? 3 : 0.2; M.algae.emissiveIntensity = night ? 0.9 : 0.25; M.green.emissiveIntensity = night ? 2 : 0.6;
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+}
+const VIEWS = {
+  poste:   { pos: [6.5, 2.9, 10.5], target: [0.2, 2.75, 2.6] },
+  detalle: { pos: [2.2, 1.9, 4.6], target: [0, 1.75, 2.15] },
+  calle:   { pos: [-16, 4.2, 12.5], target: [4, 2.2, 1] }
+};
+function setView(v) { const s = VIEWS[v]; camera.position.set(...s.pos); controls.target.set(...s.target); controls.update(); document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === v)); }
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => setView(b.dataset.view));
+setMode(q.get('modo') || 'dia'); setView(q.get('vista') || 'poste');
+
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  bubbles.forEach(b => { b.position.y += b.userData.v * dt; if (b.position.y > 2.34) b.position.y = 0.86; });
+  controls.update(); renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

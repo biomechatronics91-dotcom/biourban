@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /contactos/
+Sitemap: https://biomechatronics91-dotcom.github.io/biourban/sitemap.xml

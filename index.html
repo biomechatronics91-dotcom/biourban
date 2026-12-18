@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioUrban · Mobiliario que respira con la ciudad</title>
+<meta name="description" content="Mobiliario urbano ecológico con microalgas, sensores de aire y energía solar.">
+<meta name="theme-color" content="#0f2a1c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="BioUrban">
+<meta property="og:title" content="BioUrban · Mobiliario que respira con la ciudad">
+<meta property="og:description" content="Mobiliario urbano ecológico con microalgas, sensores de aire y energía solar.">
+<meta property="og:image" content="img/ciudad-smog.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/ciudad-smog.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"BioUrban","legalName":"BIOMITECH, S.A. de C.V.","description":"Mobiliario urbano ecológico con microalgas, sensores de calidad del aire y energía solar.","foundingDate":"2016","areaServed":"Ciudad de México","logo":"img/logo-biomitech.png"}</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="home">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="BioUrban by BIOMITECH, inicio"><img src="img/logo-biomitech.png" alt="BiomiTech"><span class="sep"></span><b>BioUrban</b></a>
+    <button class="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="menu" aria-label="Principal"><a href="#solucion" data-ancla="solucion">Solución</a><a href="#como" data-ancla="como">Cómo funciona</a><a href="#torre" data-ancla="torre">La torre</a><div class="drop"><a href="productos.html">Productos ▾</a><div><a href="biolamp.html">BioLamp<small>Luminaria viva</small></a><a href="bioestacion.html">BioEstación<small>Aire e información en banqueta</small></a><a href="biourban.html">Torre BioUrban<small>Purificadora de gran volumen</small></a><a href="productos.html">Comparativa<small>Una línea, tres escalas</small></a><a href="plataforma.html">Plataforma y CDMX<small>Datos y mapa de la red</small></a><a href="medios.html">Galería<small>Renders, fotos y videos</small></a><a href="productos.html#biomasa">Biofertilizantes y pigmentos<small>Línea de biomasa, en desarrollo</small></a></div></div><a href="#mercados" data-ancla="mercados">Para quién</a><a href="#empresa" data-ancla="empresa">Empresa</a><a href="#contacto" class="btn sm">Solicita un piloto</a></nav>
+  </div>
+</header>
+<main id="contenido">
+<!-- Portada de una sola página: una idea por pantalla. hero cinemático · misión · película · 01 por qué ahora · 02 solución · 03 cómo funciona · 04 la torre · la torre por capas (3D) · 05 para quién · 06 trabaja con nosotros · 07 ruta · 08 empresa · 09 contacto · enlaces -->
+<section class="cine" id="inicio" aria-label="Portada">
+  <div class="pantalla">
+    <picture class="capa ciudad"><source media="(max-width:700px)" srcset="img/ciudad-smog-movil.jpg"><img src="img/ciudad-smog.jpg" alt="" fetchpriority="high"></picture>
+    <div class="capa bruma" aria-hidden="true"></div>
+    <img class="capa torre-real" src="img/foto-torre-paseo.jpg" alt="Torre BioUrban instalada en la Alameda Central de la Ciudad de México" loading="eager" decoding="async">
+    <canvas class="celulas capa" data-n="70" aria-hidden="true"></canvas>
+    <div class="capa velo" aria-hidden="true"></div>
+    <div class="wrap texto">
+      <span class="eyebrow">Ciudad de México · red de aire, luz y auxilio</span>
+      <h1>Mobiliario urbano<br>que <em>respira</em>.</h1>
+      <p class="lead">Microalgas vivas, sensores y energía solar en los postes, paraderos y torres que la ciudad ya necesita.</p>
+      <div class="ctas">
+        <a href="#contacto" class="btn light" data-tipo="Gobierno o alcaldía">Solicita un piloto <span class="arr">→</span></a>
+        <a href="#pelicula" class="btn outline-light">Ver cómo funciona · 1 min</a>
+      </div>
+      <div class="datos">
+        <div><b data-cuenta="8">0</b>sitios con torre</div>
+        <div><b data-cuenta="6">0</b>variables de aire</div>
+        <div><b data-cuenta="1500" data-suf=" m³/h">0</b>por torre</div>
+      </div>
+    </div>
+    <span class="credit">Foto: Santa Fe, CDMX · Eneas De Troya (CC BY 2.0) · Alameda Central · Daniel Case (CC BY-SA 3.0). Torre: imagen compuesta.</span>
+    <span class="scroll-cue" aria-hidden="true">Baja<i></i></span>
+  </div>
+</section>
+
+<section class="mision dark" id="mision">
+  <div class="wrap">
+    <span class="kick">Misión</span>
+    <p class="relleno">La ciudad ya tiene postes, paradas y plazas. Nosotros les ponemos <em>biología, sensores y sol</em> para que midan el aire que respira la gente.</p>
+  </div>
+</section>
+
+<section class="dark pelicula" id="pelicula">
+  <div class="wrap">
+    <span class="kick">La animación · 1 min</span>
+    <div class="dos">
+      <h2>BioUrban en un minuto.</h2>
+      <p class="lead">Cómo entra el aire, qué hace el cultivo y qué mide cada pieza.</p>
+    </div>
+    <div class="film rv" id="film">
+      <video class="v" src="video/animacion-biourban.mp4" preload="metadata" poster="img/r3-plaza-dia.jpg" playsinline loop muted aria-label="Animación del flujo de aire en la torre BioUrban"></video>
+      <div class="capa">
+        <span class="kick claro">Torre BioUrban</span>
+        <b>1,500 m³/h</b>
+        <small>de aire de la calle en contacto con un cultivo vivo</small>
+        <button class="btn light play" id="play-film">▶ Ver la animación</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band porque" id="porque">
+  <div class="wrap">
+    <span class="kick">01 · Por qué ahora</span>
+    <div class="dos">
+      <h2>El aire se mide lejos de la gente.</h2>
+      <p class="lead">Entre una estación oficial y la siguiente hay kilómetros de banquetas, paraderos y plazas donde la exposición cambia cuadra por cuadra.</p>
+    </div>
+    <figure class="foto-ancha rv"><img src="img/ciudad-smog-aerea.jpg" alt="Capa de smog fotoquímico sobre la Ciudad de México vista desde el aire" loading="lazy"><figcaption>Smog fotoquímico sobre la Ciudad de México. Foto: Fidel Gonzalez (CC BY-SA 3.0).</figcaption></figure>
+    <div class="stats4 rv">
+      <div><strong>5 µg/m³</strong><span>PM2.5 anual que recomienda la OMS</span><cite>OMS 2021</cite></div>
+      <div><strong>10 µg/m³</strong><span>límite anual de PM2.5 en México</span><cite>NOM-025-SSA1-2021</cite></div>
+      <div><strong>6</strong><span>contaminantes en el Índice AIRE Y SALUD</span><cite>NOM-172-SEMARNAT-2023</cite></div>
+      <div><strong>2026</strong><span>Acuerdo Marco para llevar la red a la calle</span><cite>BIOMITECH · Global Vía Pública</cite></div>
+    </div>
+    <a class="masl" href="fuentes.html">Fuentes y método →</a>
+  </div>
+</section>
+
+<section id="solucion">
+  <div class="wrap">
+    <span class="kick">02 · La solución</span>
+    <div class="dos">
+      <h2>Piezas estándar, donde la gente respira.</h2>
+      <p class="lead">Tres productos de serie, instalados donde hay más exposición. Cada uno es un punto de medición.</p>
+    </div>
+    <div class="cols3 rv">
+      <div><i>01</i><h3>Fabricados en México</h3><p>Un mismo diseño, probado en taller, que llega al sitio por carretera.</p></div>
+      <div><i>02</i><h3>Donde está la gente</h3><p>Un CETRAM, un corredor como Reforma, una plaza.</p></div>
+      <div><i>03</i><h3>Escalan pieza por pieza</h3><p>Cada pieza suma un punto a la misma red de datos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark como" id="como">
+  <canvas class="celulas fondo" data-n="60" data-color="108,192,74" aria-hidden="true"></canvas>
+  <div class="wrap split">
+    <div>
+      <span class="kick">03 · Cómo funciona</span>
+      <h2>Del aire de la calle al <em>cultivo vivo</em>.</h2>
+      <ol class="pasos3">
+        <li><b>Entra el aire</b><span>Un soplador lo aspira por las persianas y lo pasa por un prefiltro.</span></li>
+        <li><b>Toca el cultivo</b><span>En el contactor, las microalgas trabajan con luz solar.</span></li>
+        <li><b>Sale medido</b><span>Sensores a la entrada y a la salida. La biomasa vuelve a las áreas verdes.</span></li>
+      </ol>
+    </div>
+    <div class="diagrama rv" id="diagrama">
+      <div class="dhead"><span class="kick claro">En una línea</span><button class="pausa" id="pausa-diag" aria-pressed="false">❚❚ Pausar</button></div>
+      <svg viewBox="0 0 520 300" role="img" aria-label="Diagrama: aire de la calle, prefiltro, fotobiorreactor con microalgas y sol, aire medido; la biomasa va a las áreas verdes">
+        <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#9be15d"/></marker></defs>
+        <g class="caja"><rect x="14" y="60" width="140" height="92" rx="4"/><text x="30" y="92" class="tb">Aire</text><text x="30" y="114" class="tm">DE LA CALLE</text><text x="30" y="134" class="ts">PM2.5 · PM10 · NO₂ · O₃</text></g>
+        <path class="flujo" d="M154 106 H200"/>
+        <g class="caja"><rect x="200" y="78" width="84" height="56" rx="4"/><text x="214" y="102" class="tm">PREFILTRO</text><text x="214" y="120" class="ts">polvo grueso</text></g>
+        <path class="flujo" d="M284 106 H330"/>
+        <g class="caja viva"><rect x="330" y="46" width="176" height="120" rx="4"/><circle cx="350" cy="68" r="4" class="punto"/><text x="362" y="72" class="tm">FOTOBIORREACTOR</text><text x="346" y="100" class="tb">Microalgas</text><text x="346" y="122" class="ts">+ luz solar · contactor</text><text x="346" y="140" class="ts">12 módulos · 1,500 m³/h</text></g>
+        <path class="flujo" d="M418 166 V214"/>
+        <g class="caja salida"><rect x="330" y="214" width="176" height="66" rx="4"/><text x="346" y="240" class="tb">Aire medido</text><text x="346" y="262" class="ts">datos a la plataforma · SIMAT</text></g>
+        <path class="flujo lenta" d="M330 150 H270 V240 H154"/>
+        <g class="caja"><rect x="14" y="214" width="140" height="66" rx="4"/><text x="30" y="240" class="tm">BIOMASA</text><text x="30" y="262" class="ts">biofertilizante a áreas verdes</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="algas dark" id="algas">
+  <img src="img/foto-microalgas-micro.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <span class="kick">La biología</span>
+    <div class="dos">
+      <h2>La célula que <em>trabaja</em>.</h2>
+      <p class="lead">Los óxidos de nitrógeno y el azufre del aire se disuelven en el cultivo y la microalga los usa para crecer. La biomasa que sobra vale: fertilizante para las áreas verdes y, a escala, biogás y biodiésel.</p>
+    </div>
+    <div class="stats4 claro rv">
+      <div><strong>70 a 98 %</strong><span>de NOₓ retirados en fotobiorreactores de laboratorio</span><cite>literatura citada</cite></div>
+      <div><strong>hasta 99 %</strong><span>de SO₂ en un sistema de laboratorio</span><cite>revisión 2015</cite></div>
+      <div><strong>+19 a 44 %</strong><span>de rendimiento en jitomate con biofertilizante de microalgas</span><cite>ensayos publicados</cite></div>
+      <div><strong>0.16 a 0.44</strong><span>m³ de metano por kg de biomasa seca volátil</span><cite>digestión anaerobia</cite></div>
+    </div>
+    <div class="ctas"><a class="btn light" href="microalgas.html">Qué hacen las microalgas <span class="arr">→</span></a></div>
+    <span class="credit">Cifras de laboratorio y pilotos publicados, no de BioUrban; fuentes en la página. Foto: <em>Scenedesmus</em>, Gabenitez (CC0).</span>
+  </div>
+</section>
+
+<section class="torre dark" id="torre">
+  <img src="img/foto-torre-alameda.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <span class="kick">04 · La torre</span>
+    <h2>Una torre.<br>1,500 m³ de aire por hora.</h2>
+    <p class="lead">Soplador, contactor, 12 módulos de cultivo y piel solar sobre un pedestal con bancas.</p>
+    <div class="stats4 claro rv">
+      <div><strong data-cuenta="1500" data-suf=" m³/h">0</strong><span>caudal del soplador</span></div>
+      <div><strong data-cuenta="12">0</strong><span>módulos de microalgas</span></div>
+      <div><strong>5.31 m</strong><span>de alto · 2.34 × 2.34 m</span></div>
+      <div><strong>≈ 15 m²</strong><span>de cultivo visible</span></div>
+    </div>
+    <div class="ctas"><a class="btn light" href="biourban.html">Ficha técnica <span class="arr">→</span></a><a class="btn outline-light" href="visores/biourban-3.html" target="_blank" rel="noopener">Modelo 3D explosionado ↗</a></div>
+    <span class="credit">Alameda Central, CDMX. Foto: Jonathan Cardy (CC BY-SA 3.0). Torre: imagen compuesta sobre la foto.</span>
+  </div>
+</section>
+
+<section class="historia" id="historia" aria-label="La torre BioUrban 3 por capas">
+  <div class="lienzo" id="lienzo">
+    <img class="fallback" src="img/r3-corte.jpg" alt="Corte de la torre BioUrban 3 con sus equipos interiores" loading="lazy">
+    <div class="progreso" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="pasos">
+    <div class="paso" data-paso="0"><div><span class="n">Por capas · 01</span><h3>5.31 m para plazas y explanadas</h3><p>Carcasa de 2.34 × 2.34 m sobre un pedestal con bancas.</p></div></div>
+    <div class="paso" data-paso="1"><div><span class="n">02 · Piel solar</span><h3>La piel genera energía</h3><p>Celdas fotovoltaicas en esquinas, franjas, techo y 34 persianas que también toman el aire.</p></div></div>
+    <div class="paso" data-paso="2"><div><span class="n">03 · Cultivo vivo</span><h3>12 ventanas de microalgas</h3><p>Vidrio templado de 0.70 × 1.80 m en tres caras, a la vista desde la calle.</p></div></div>
+    <div class="paso" data-paso="3"><div><span class="n">04 · Equipos</span><h3>El aire, tratado por dentro</h3><p>Soplador de 1,500 m³/h, contactor, tanque y bombas.</p></div></div>
+    <div class="paso" data-paso="4"><div><span class="n">05 · Estructura</span><h3>Acero A-36 en cinco niveles</h3><p>Marco de 1.90 × 1.90 m con acceso de mantenimiento tras las persianas.</p></div></div>
+    <div class="paso" data-paso="5"><div><span class="n">06 · De noche</span><h3>Y de noche, ilumina</h3><p>El cultivo se enciende y la torre es un punto de referencia. <a href="biourban.html">Modelo 3D completo →</a></p></div></div>
+  </div>
+</section>
+
+<section class="band" id="mercados">
+  <div class="wrap">
+    <span class="kick">05 · Para quién</span>
+    <div class="dos">
+      <h2>Una red. Tres formas de usarla.</h2>
+      <p class="lead">Para quien administra la calle, quien la financia con publicidad y quien quiere sustentabilidad que se vea.</p>
+    </div>
+    <div class="cards3 rv">
+      <a href="soluciones.html#alcaldias"><img src="img/foto-torre-paseo.jpg" alt="Torre BioUrban en la Alameda Central" loading="lazy"><span class="kick">Alcaldías y gobierno</span><h3>Mobiliario sin inversión pública</h3><p>Luz, auxilio al C5 y aire medido, pagados con publicidad.</p></a>
+      <a href="soluciones.html#anunciantes"><img src="img/foto-bioestacion-reforma.jpg" alt="BioEstación en una banqueta del centro de la Ciudad de México" loading="lazy"><span class="kick">Publicidad exterior</span><h3>Pantallas que respiran</h3><p>Ubicaciones premium con un entorno que suma a la marca.</p></a>
+      <a href="soluciones.html#campus"><img src="img/foto-biolamp-alameda.jpg" alt="BioLamp en un paseo arbolado" loading="lazy"><span class="kick">Campus y empresas</span><h3>Sustentabilidad visible</h3><p>Una pieza viva en la plaza y datos de aire para reportes.</p></a>
+    </div>
+    <a class="masl" href="soluciones.html">Qué recibe cada uno →</a>
+  </div>
+</section>
+
+<section id="trabaja">
+  <div class="wrap">
+    <span class="kick">06 · Trabaja con nosotros</span>
+    <div class="dos">
+      <h2>Tres formas de entrar.</h2>
+      <p class="lead">Tengas el espacio, la red de pantallas o la fábrica, hay lugar en el primer piloto de la Ciudad de México.</p>
+    </div>
+    <div class="ways3 rv">
+      <div><span class="kick">Dueños del espacio</span><h3>Alberga un piloto</h3><p>Alcaldías, CETRAM, campus y plazas, con medición independiente antes y después.</p><a class="btn sm" href="#contacto" data-tipo="Gobierno o alcaldía">Solicita un piloto →</a></div>
+      <div><span class="kick">Anunciantes</span><h3>Financia la red</h3><p>Pantallas en ubicaciones premium que pagan la operación del mobiliario.</p><a class="btn sm ghost" href="#contacto" data-tipo="Publicidad exterior">Hablemos →</a></div>
+      <div><span class="kick">Aliados e inversionistas</span><h3>Fabrica la serie</h3><p>Fabricación, vía pública, laboratorio acreditado y finanzas.</p><a class="btn sm ghost" href="#contacto" data-tipo="Prensa, aliados y otros">Escríbenos →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="ruta">
+  <div class="wrap">
+    <span class="kick">07 · Ruta</span>
+    <div class="dos">
+      <h2>Instalada desde 2016.<br>Lista para la calle.</h2>
+      <p class="lead">Las primeras piezas del piloto en la Ciudad de México se asignan a los aliados fundadores.</p>
+    </div>
+    <div class="stages4 rv">
+      <div><span class="et">Etapa 1</span><h3>Torre BioUrban 1.0 a 2.5</h3><b class="badge ok">Instalada</b><p>8 sitios en Puebla, Monterrey, Ciudad de México y Panamá.</p></div>
+      <div><span class="et">Etapa 2</span><h3>Diseño BioUrban 3</h3><b class="badge ok">Completo</b><p>Planos de fabricación, modelo 3D y cotización de taller.</p></div>
+      <div><span class="et">Etapa 3</span><h3>Primera unidad y medición</h3><b class="badge">En taller · 2026</b><p>Medición antes y después por un laboratorio ISO/IEC 17025.</p></div>
+      <div><span class="et">Etapa 4</span><h3>Piloto en CDMX</h3><b class="badge">Abierto a aliados</b><p>BioLamp, BioEstación y torre en un corredor, con reporte público.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="empresa">
+  <div class="wrap">
+    <span class="kick">08 · Empresa</span>
+    <div class="dos">
+      <h2>Ingeniería mexicana desde 2016.</h2>
+      <p class="lead">BioUrban es la marca de mobiliario urbano de BIOMITECH, S.A. de C.V. Fabricación en México, referencias en América y Europa.</p>
+    </div>
+    <div class="co3 rv">
+      <div><span class="tag">Patente</span><b>US 11,077,402 B2</b><p>Tratamiento de aire con microalgas, protegido en Estados Unidos.</p></div>
+      <div><span class="tag">Instalaciones</span><b>Puebla · Monterrey · CDMX · Panamá</b><p>Torres en operación en interiores y espacio público.</p></div>
+      <div><span class="tag">Alianza</span><b>Global Vía Pública</b><p>Acuerdo Marco 2026 con un operador de mobiliario y publicidad exterior.</p></div>
+    </div>
+    <a class="masl" href="empresa.html">Conoce la empresa →</a>
+  </div>
+</section>
+
+<section class="dark contacto" id="contacto">
+  <div class="wrap">
+    <span class="kick">09 · Contacto</span>
+    <div class="cgrid">
+      <div>
+        <h2>Solicita un piloto.</h2>
+        <p class="lead">Cuéntanos tu sitio, tu red de pantallas o tu capacidad. Respondemos en dos días hábiles.</p>
+        <dl class="datosc">
+          <dt>Con base en</dt><dd>México</dd>
+          <dt>Piloto</dt><dd>Ciudad de México · abierto a aliados</dd>
+        </dl>
+        <div class="brief">
+          <b>Fichas técnicas</b>
+          <p>Una página por producto, en PDF.</p>
+          <p class="pdfs"><a href="descargas/ficha-torre-biourban.pdf">Torre BioUrban 3</a><a href="descargas/ficha-bioestacion.pdf">BioEstación</a><a href="descargas/ficha-biolamp.pdf">BioLamp</a></p>
+        </div>
+      </div>
+      <form class="form rv" data-local data-mailto="" id="formulario" name="contacto">
+        <fieldset class="chips"><legend>Escribo como</legend>
+          <label><input type="radio" name="tipo" value="Gobierno o alcaldía" checked><span>Alcaldía o gobierno</span></label>
+          <label><input type="radio" name="tipo" value="Publicidad exterior"><span>Anunciante</span></label>
+          <label><input type="radio" name="tipo" value="Empresa o universidad"><span>Campus o empresa</span></label>
+          <label><input type="radio" name="tipo" value="Prensa, aliados y otros"><span>Prensa, aliados y otros</span></label>
+        </fieldset>
+        <div class="row">
+          <label>Nombre<input name="nombre" required autocomplete="name"></label>
+          <label>Correo de trabajo<input type="email" name="correo" required autocomplete="email"></label>
+        </div>
+        <div class="row">
+          <label>Organización <small>(opcional)</small><input name="organizacion" autocomplete="organization"></label>
+          <label>Sitio o ciudad <small>(opcional)</small><input name="sitio" placeholder="Ej. CETRAM Indios Verdes, CDMX"></label>
+        </div>
+        <label>Mensaje<textarea name="mensaje" rows="4" placeholder="Una o dos frases bastan."></textarea></label>
+        <input type="hidden" name="interes" value="Piloto en mi ciudad o sitio">
+        <label class="hp" aria-hidden="true">Sitio web<input name="web" tabindex="-1" autocomplete="off"></label>
+        <div class="fpie"><small>Usamos tus datos sólo para responderte. Sin cookies.</small><button class="btn light" type="submit">Enviar mensaje →</button></div>
+        <p class="ok" hidden tabindex="-1" role="status">Gracias, recibimos tu mensaje. Te contactaremos en dos días hábiles.</p>
+        <p class="err" hidden role="alert">No se pudo enviar. Revisa tu nombre y correo e inténtalo de nuevo.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="links3-sec">
+  <div class="wrap links3">
+    <a href="biourban.html"><span class="kick">Para ingenieros</span><b>Ficha técnica y cifras</b><i>→</i></a>
+    <a href="contacto.html#faq"><span class="kick">Preguntas</span><b>Preguntas frecuentes</b><i>→</i></a>
+    <a href="microalgas.html"><span class="kick">La biología</span><b>Qué hacen las microalgas</b><i>→</i></a>
+    <a href="fuentes.html"><span class="kick">Evidencia</span><b>Fuentes, método y créditos</b><i>→</i></a>
+  </div>
+  <p class="nota wrap">Las imágenes de producto en calle son composiciones sobre fotografías reales de la Ciudad de México. Las cifras de la torre BioUrban 3 son de diseño; la primera unidad de serie está en fabricación.</p>
+</section>
+
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/jsm/"}}</script>
+<script type="module" src="js/historia.js"></script>
+<script src="js/celulas.js" defer></script>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <span class="logo"><img src="img/logo-biomitech.png" alt="BiomiTech"></span>
+        <p>Mobiliario urbano que respira: BioLamp, BioEstación y torre BioUrban. Marca de BIOMITECH, S.A. de C.V. Torre instalada en 8 sitios; BioUrban 3 en prototipo.</p>
+      </div>
+      <div><h4>Los productos</h4><a href="index.html#como">Cómo funciona</a><a href="microalgas.html">Microalgas</a><a href="biolamp.html">BioLamp</a><a href="bioestacion.html">BioEstación</a><a href="biourban.html">Torre BioUrban</a><a href="productos.html">Comparativa</a></div>
+      <div><h4>Empresa</h4><a href="index.html#solucion">Solución</a><a href="index.html#ruta">Ruta a la entrega</a><a href="soluciones.html">Soluciones por cliente</a><a href="plataforma.html">Plataforma y CDMX</a><a href="empresa.html">Empresa</a></div>
+      <div><h4>Ayuda</h4><a href="index.html#contacto">Contacto</a><a href="contacto.html#faq">Preguntas frecuentes</a><a href="fuentes.html">Fuentes y método</a><a href="medios.html">Galería y videos</a></div>
+    </div>
+    <div class="legal"><span>© 2026 BIOMITECH, S.A. de C.V. · BioUrban, BioLamp y BioEstación son marcas de BIOMITECH.</span><span>Sin cookies ni datos personales.</span></div>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
