@@ -11,10 +11,10 @@
 <meta property="og:site_name" content="BioUrban">
 <meta property="og:title" content="Microalgas · BioUrban">
 <meta property="og:description" content="Qué hacen las microalgas con los contaminantes del aire y cómo su biomasa se revaloriza en biofertilizantes y bioenergéticos. Cifras con fuentes.">
-<meta property="og:image" content="img/foto-fotobiorreactor.jpg">
+<meta property="og:image" content="img/portada-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="img/foto-fotobiorreactor.jpg">
+
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -27,15 +27,14 @@
   </div>
 </header>
 <main id="contenido">
-<section class="page-hero alto">
-  <img src="img/foto-fotobiorreactor.jpg" alt="Fotobiorreactores tubulares con cultivo de microalgas">
+<section class="page-hero alto viva">
+  <canvas class="celulas" data-escena="clorela" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="crumbs"><a href="index.html">Inicio</a> / Microalgas</div>
     <span class="eyebrow">La biología</span>
     <h1>La célula que trabaja.</h1>
     <p class="lead">Una microalga toma del aire lo que a nosotros nos sobra, crece con luz y deja una biomasa que vale: fertilizante y energía.</p>
   </div>
-  <span class="credit">Fotobiorreactores tubulares. Foto: AlgaEnergy (CC BY-SA 4.0).</span>
 </section>
 
 <section>
@@ -56,7 +55,7 @@
 </section>
 
 <section class="dark celular-sec" id="celula">
-  <canvas class="celulas fondo" data-n="50" data-color="108,192,74" aria-hidden="true"></canvas>
+  <canvas class="celulas fondo" data-escena="scenedesmus" aria-hidden="true"></canvas>
   <div class="wrap split">
     <figure class="micro rv">
       <img src="img/foto-microalgas-micro.jpg" alt="Colonias de Scenedesmus al microscopio" loading="lazy">
@@ -120,8 +119,6 @@
     <p class="note">Todas las cifras son de la literatura citada, a escala de laboratorio o piloto. Las mediciones propias de BioUrban se publican en <a href="fuentes.html">Fuentes y método</a> conforme existan.</p>
   </div>
 </section>
-
-<script src="js/celulas.js" defer></script>
 </main>
 <footer>
   <div class="wrap">
@@ -138,5 +135,6 @@
   </div>
 </footer>
 <script src="js/site.js"></script>
+<script src="js/celulas.js" defer></script>
 </body>
 </html>

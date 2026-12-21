@@ -745,3 +745,38 @@ h2 em{font-style:normal;color:var(--green)}.dark h2 em{color:var(--alga)}
 .cab-ficha .giro .pista{bottom:-14px;white-space:nowrap;background:none;font-family:inherit;font-size:.9rem;letter-spacing:0;text-transform:none}
 .cab-ficha .giro .barra{display:none}
 .giro.fijo{cursor:default}
+
+/* =====================================================================
+   PORTADAS VIVAS: microalgas animadas (js/celulas.js)
+   ===================================================================== */
+.page-hero.viva{background:radial-gradient(90% 130% at 82% 20%,#1d5a2c 0%,#0f3a20 38%,#08210f 72%,#051409 100%);min-height:min(74vh,680px);display:flex;align-items:flex-end}
+.page-hero.viva .wrap{width:100%}
+.page-hero.viva>canvas{position:absolute;inset:0;width:100%;height:100%}
+.page-hero.viva::after,.page-hero.alto.viva::after{background:linear-gradient(90deg,rgba(4,16,8,.86) 0%,rgba(4,16,8,.62) 42%,rgba(4,16,8,0) 78%);pointer-events:none}
+.con-celulas{position:relative;overflow:hidden}
+.con-celulas>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.con-celulas>.wrap{position:relative;z-index:2}
+.mision.con-celulas{background:radial-gradient(90% 120% at 85% 30%,#0f3a20,#08210f 55%,var(--deep) 100%)}
+.mision.con-celulas>canvas{opacity:.8}
+.mision .relleno .w{color:#8a9a8c}
+.algas.con-celulas{background:radial-gradient(90% 130% at 85% 30%,#1d5a2c,#0b2a15 55%,#06160b 100%)}
+.algas.con-celulas>canvas{opacity:.95}
+.cab-prod,.cab-ficha{position:relative;overflow:hidden}
+.cab-prod>canvas,.cab-ficha>canvas{position:absolute;inset:0;width:100%;height:100%}
+.cab-prod>canvas{opacity:.6;-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000 70%);mask-image:linear-gradient(90deg,transparent 40%,#000 70%)}
+.cab-ficha>canvas{opacity:.28}
+.cab-prod>.wrap,.cab-ficha>.wrap{position:relative;z-index:1}
+.pausa-celulas{position:absolute;right:20px;bottom:16px;z-index:3;font:500 .85rem/1 "Inter",system-ui,sans-serif;color:#fff;background:rgba(4,16,8,.6);border:1px solid rgba(255,255,255,.4);border-radius:4px;padding:10px 14px;cursor:pointer}
+.pausa-celulas:hover{background:#08210f}
+.cine .pausa-celulas{bottom:auto;top:92px}
+@media(max-width:700px){.page-hero.viva::after,.page-hero.alto.viva::after{background:rgba(4,16,8,.55)}.page-hero.viva{padding-bottom:84px}.cab-prod>canvas{opacity:.25}.con-celulas>canvas{opacity:.35!important}}
+
+/* las células se atenúan detrás del texto */
+canvas.celulas{pointer-events:none}
+.cine canvas.celulas{width:100%;height:100%}
+.con-celulas>canvas,.como canvas.fondo,.celular-sec canvas.fondo{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(0,0,0,.4) 45%,#000 85%);mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(0,0,0,.4) 45%,#000 85%)}
+#ruta.con-celulas>canvas{opacity:.45}
+.cab-ficha>canvas{opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent 42%,#000 62%);mask-image:linear-gradient(90deg,transparent 42%,#000 62%)}
+@media(max-width:700px){.cab-prod>canvas,.cab-ficha>canvas{opacity:.35;-webkit-mask-image:linear-gradient(#000,transparent 60%);mask-image:linear-gradient(#000,transparent 60%)}.cab-prod .pausa-celulas,.cab-ficha .pausa-celulas{bottom:auto;top:12px}}
+/* el render también se funde por arriba, para no cortar las burbujas del fondo */
+.cab-ficha .giro img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent)}

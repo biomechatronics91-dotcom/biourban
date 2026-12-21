@@ -14,7 +14,7 @@
 <meta property="og:image" content="img/ciudad-smog.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="img/ciudad-smog.jpg">
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"BioUrban","legalName":"BIOMITECH, S.A. de C.V.","description":"Mobiliario urbano ecológico con microalgas, sensores de calidad del aire y energía solar.","foundingDate":"2016","areaServed":"Ciudad de México","logo":"img/logo-biomitech.png"}</script>
 <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -34,7 +34,7 @@
     <picture class="capa ciudad"><source media="(max-width:700px)" srcset="img/ciudad-smog-movil.jpg"><img src="img/ciudad-smog.jpg" alt="" fetchpriority="high"></picture>
     <div class="capa bruma" aria-hidden="true"></div>
     <img class="capa torre-real" src="img/esc-torre-atardecer.jpg" alt="Torre BioUrban 3 en un corredor arbolado al atardecer" loading="eager" decoding="async">
-    <canvas class="celulas capa" data-n="70" aria-hidden="true"></canvas>
+    <canvas class="celulas capa" data-escena="clorela" aria-hidden="true"></canvas>
     <div class="capa velo" aria-hidden="true"></div>
     <div class="wrap texto">
       <span class="eyebrow">Ciudad de México · red de aire, luz y auxilio</span>
@@ -55,7 +55,8 @@
   </div>
 </section>
 
-<section class="mision dark" id="mision">
+<section class="mision dark con-celulas" id="mision">
+  <canvas class="celulas fondo" data-escena="espirulina" aria-hidden="true"></canvas>
   <div class="wrap">
     <span class="kick">Misión</span>
     <p class="relleno">La ciudad ya tiene postes, paradas y plazas. Nosotros les ponemos <em>biología, sensores y sol</em> para que midan el aire que respira la gente.</p>
@@ -115,7 +116,7 @@
 </section>
 
 <section class="dark como" id="como">
-  <canvas class="celulas fondo" data-n="60" data-color="108,192,74" aria-hidden="true"></canvas>
+  <canvas class="celulas fondo" data-escena="burbujas" aria-hidden="true"></canvas>
   <div class="wrap split">
     <div>
       <span class="kick">03 · Cómo funciona</span>
@@ -144,8 +145,8 @@
   </div>
 </section>
 
-<section class="algas dark" id="algas">
-  <img src="img/foto-microalgas-micro.jpg" alt="" loading="lazy">
+<section class="algas dark con-celulas" id="algas">
+  <canvas class="celulas fondo" data-escena="scenedesmus" aria-hidden="true"></canvas>
   <div class="wrap">
     <span class="kick">La biología</span>
     <div class="dos">
@@ -159,7 +160,7 @@
       <div><strong>0.16 a 0.44</strong><span>m³ de metano por kg de biomasa seca volátil</span><cite>digestión anaerobia</cite></div>
     </div>
     <div class="ctas"><a class="btn light" href="microalgas.html">Qué hacen las microalgas <span class="arr">→</span></a></div>
-    <span class="credit">Cifras de laboratorio y pilotos publicados, no de BioUrban; fuentes en la página. Foto: <em>Scenedesmus</em>, Gabenitez (CC0).</span>
+    <span class="credit">Cifras de laboratorio y pilotos publicados, no de BioUrban; fuentes en la página. Animación: colonias de <em>Scenedesmus</em>.</span>
   </div>
 </section>
 
@@ -226,7 +227,8 @@
   </div>
 </section>
 
-<section class="dark" id="ruta">
+<section class="dark con-celulas" id="ruta">
+  <canvas class="celulas fondo" data-escena="volvox" aria-hidden="true"></canvas>
   <div class="wrap">
     <span class="kick">07 · Ruta</span>
     <div class="dos">
@@ -258,7 +260,8 @@
   </div>
 </section>
 
-<section class="dark contacto" id="contacto">
+<section class="dark contacto con-celulas" id="contacto">
+  <canvas class="celulas fondo" data-escena="clamidomonas" aria-hidden="true"></canvas>
   <div class="wrap">
     <span class="kick">09 · Contacto</span>
     <div class="cgrid">
@@ -313,7 +316,6 @@
 
 <script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/jsm/"}}</script>
 <script type="module" src="js/historia.js"></script>
-<script src="js/celulas.js" defer></script>
 </main>
 <footer>
   <div class="wrap">
@@ -330,5 +332,6 @@
   </div>
 </footer>
 <script src="js/site.js"></script>
+<script src="js/celulas.js" defer></script>
 </body>
 </html>
