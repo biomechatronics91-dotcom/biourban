@@ -256,7 +256,7 @@
   if (todos.length && !quieto && portada) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'pausa-celulas';
     const pon = () => { b.textContent = pausa ? 'Animar fondo' : 'Pausar fondo'; };
-    b.addEventListener('click', () => { pausa = !pausa; try { localStorage.setItem('celulas-pausa', pausa ? '1' : '0'); } catch {} pon(); todos.forEach((f) => f()); });
+    b.addEventListener('click', () => { pausa = !pausa; try { localStorage.setItem('celulas-pausa', pausa ? '1' : '0'); } catch {} pon(); todos.forEach((f) => f()); dispatchEvent(new Event('celulas-pausa')); });
     pon(); portada.append(b);
   }
 })();

@@ -69,16 +69,15 @@ document.querySelectorAll('form[data-local]').forEach(f => f.addEventListener('s
   btn.disabled = false; btn.textContent = 'Enviar solicitud';
 }));
 
-// portada cinemática: la ciudad con smog se despeja al bajar y la torre aparece en su sitio
-const cine = document.querySelector('.cine');
-if (cine) {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pinta = () => {
-    const r = cine.getBoundingClientRect(); const p = reduce ? 1 : Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-    cine.style.setProperty('--p', p.toFixed(3));
-    cine.classList.toggle('fin', p > 0.92);
-  };
-  addEventListener('scroll', pinta, { passive: true }); addEventListener('resize', pinta); pinta();
+// portada: video de microalgas. Respeta "reducir movimiento" y el botón «Pausar fondo» (js/celulas.js)
+const micro = document.getElementById('micro');
+if (micro) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; let vis = true;
+  const parado = () => { try { return localStorage.getItem('celulas-pausa') === '1'; } catch { return false; } };
+  const sigue = () => { if (reduce || parado() || !vis) micro.pause(); else micro.play().catch(() => {}); };
+  if (reduce) micro.removeAttribute('autoplay');
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; sigue(); }).observe(micro);
+  addEventListener('celulas-pausa', sigue); sigue();
 }
 
 // contadores: los números suben cuando entran en pantalla

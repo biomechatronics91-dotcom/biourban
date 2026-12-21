@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="BioUrban">
 <meta property="og:title" content="BioUrban · Mobiliario que respira con la ciudad">
 <meta property="og:description" content="Mobiliario urbano ecológico con microalgas, sensores de aire y energía solar.">
-<meta property="og:image" content="img/ciudad-smog.jpg">
+<meta property="og:image" content="img/portada-micro.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 
@@ -29,12 +29,9 @@
 </header>
 <main id="contenido">
 <!-- Portada de una sola página: una idea por pantalla. hero cinemático · misión · película · 01 por qué ahora · 02 solución · 03 cómo funciona · 04 la torre · la torre por capas (3D) · 05 para quién · 06 trabaja con nosotros · 07 ruta · 08 empresa · 09 contacto · enlaces -->
-<section class="cine" id="inicio" aria-label="Portada">
+<section class="cine micro" id="inicio" aria-label="Portada">
   <div class="pantalla">
-    <picture class="capa ciudad"><source media="(max-width:700px)" srcset="img/ciudad-smog-movil.jpg"><img src="img/ciudad-smog.jpg" alt="" fetchpriority="high"></picture>
-    <div class="capa bruma" aria-hidden="true"></div>
-    <img class="capa torre-real" src="img/esc-torre-atardecer.jpg" alt="Torre BioUrban 3 en un corredor arbolado al atardecer" loading="eager" decoding="async">
-    <canvas class="celulas capa" data-escena="clorela" aria-hidden="true"></canvas>
+    <video class="capa" id="micro" poster="img/portada-micro.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="video/portada-micro.mp4" type="video/mp4"></video>
     <div class="capa velo" aria-hidden="true"></div>
     <div class="wrap texto">
       <span class="eyebrow">Ciudad de México · red de aire, luz y auxilio</span>
@@ -50,7 +47,7 @@
         <div><b data-cuenta="1500" data-suf=" m³/h">0</b>por torre</div>
       </div>
     </div>
-    <span class="credit">Foto: Santa Fe, CDMX · Eneas De Troya (CC BY 2.0). Torre: escena 3D, render BIOMITECH.</span>
+    <span class="credit">Microalgas al microscopio, recreación 3D de BIOMITECH.</span>
     <span class="scroll-cue" aria-hidden="true">Baja<i></i></span>
   </div>
 </section>
