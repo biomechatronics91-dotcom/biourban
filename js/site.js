@@ -69,15 +69,29 @@ document.querySelectorAll('form[data-local]').forEach(f => f.addEventListener('s
   btn.disabled = false; btn.textContent = 'Enviar solicitud';
 }));
 
-// portada: video de microalgas. Respeta "reducir movimiento" y el botón «Pausar fondo» (js/celulas.js)
-const micro = document.getElementById('micro');
-if (micro) {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; let vis = true;
-  const parado = () => { try { return localStorage.getItem('celulas-pausa') === '1'; } catch { return false; } };
-  const sigue = () => { if (reduce || parado() || !vis) micro.pause(); else micro.play().catch(() => {}); };
-  if (reduce) micro.removeAttribute('autoplay');
-  new IntersectionObserver(([e]) => { vis = e.isIntersecting; sigue(); }).observe(micro);
-  addEventListener('celulas-pausa', sigue); sigue();
+// fondos en video (microalgas al microscopio): se pausan fuera de pantalla, con "reducir movimiento" y con su botón
+const reduceMov = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fondos = [...document.querySelectorAll('video[data-fondo]')];
+if (fondos.length) {
+  let quieto = reduceMov; try { quieto = quieto || localStorage.getItem('fondo-pausa') === '1'; } catch {}
+  const vis = new Map(), aplica = () => fondos.forEach((v) => { if (quieto || !vis.get(v)) v.pause(); else v.play().catch(() => {}); });
+  const io = new IntersectionObserver((es) => { es.forEach((e) => vis.set(e.target, e.isIntersecting)); aplica(); });
+  fondos.forEach((v) => { if (reduceMov) v.removeAttribute('autoplay'); io.observe(v); });
+  const icono = () => quieto ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>';
+  const sitio = document.querySelector('.cine .pantalla, .page-hero');
+  if (sitio && !reduceMov) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pausa-video';
+    const pon = () => { b.innerHTML = icono(); b.setAttribute('aria-label', quieto ? 'Reanudar animación de fondo' : 'Pausar animación de fondo'); b.title = b.getAttribute('aria-label'); };
+    b.addEventListener('click', () => { quieto = !quieto; try { localStorage.setItem('fondo-pausa', quieto ? '1' : '0'); } catch {} pon(); aplica(); });
+    pon(); sitio.append(b);
+  }
+}
+// inicio: al bajar, el microscopio pierde el foco y la misión aparece sobre el mismo fondo
+const inm = document.querySelector('.inmersion');
+if (inm && !reduceMov) {
+  let pend = false;
+  const pinta = () => { pend = false; const q = Math.min(1, Math.max(0, -inm.getBoundingClientRect().top / innerHeight)); inm.style.setProperty('--q', q.toFixed(3)); };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true }); addEventListener('resize', pinta); pinta();
 }
 
 // contadores: los números suben cuando entran en pantalla

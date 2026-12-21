@@ -11,10 +11,10 @@
 <meta property="og:site_name" content="BioUrban">
 <meta property="og:title" content="Fuentes y método · BioUrban">
 <meta property="og:description" content="Qué mide BioUrban, contra qué se compara y qué no afirma. Normas y documentos citados en el sitio.">
-<meta property="og:image" content="img/portada-poster.jpg">
+<meta property="og:image" content="img/micro-diatomeas.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-
+<link rel="preload" as="image" href="img/micro-diatomeas.jpg">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -28,7 +28,7 @@
 </header>
 <main id="contenido">
 <section class="page-hero viva">
-  <canvas class="celulas" data-escena="scenedesmus" aria-hidden="true"></canvas>
+  <video class="fondo-video corrido" data-fondo poster="img/micro-diatomeas.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="video/micro-diatomeas.mp4" type="video/mp4"></video>
   <div class="wrap">
     <div class="crumbs"><a href="index.html">Inicio</a> / Fuentes y método</div>
     <span class="eyebrow">Evidencia</span>
@@ -92,6 +92,5 @@
   </div>
 </footer>
 <script src="js/site.js"></script>
-<script src="js/celulas.js" defer></script>
 </body>
 </html>

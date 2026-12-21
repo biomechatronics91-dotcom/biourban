@@ -11,10 +11,10 @@
 <meta property="og:site_name" content="BioUrban">
 <meta property="og:title" content="Microalgas · BioUrban">
 <meta property="og:description" content="Qué hacen las microalgas con los contaminantes del aire y cómo su biomasa se revaloriza en biofertilizantes y bioenergéticos. Cifras con fuentes.">
-<meta property="og:image" content="img/portada-poster.jpg">
+<meta property="og:image" content="img/micro-volvox.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-
+<link rel="preload" as="image" href="img/micro-volvox.jpg">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -28,7 +28,7 @@
 </header>
 <main id="contenido">
 <section class="page-hero alto viva">
-  <canvas class="celulas" data-escena="clorela" aria-hidden="true"></canvas>
+  <video class="fondo-video" data-fondo poster="img/micro-volvox.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="video/micro-volvox.mp4" type="video/mp4"></video>
   <div class="wrap">
     <div class="crumbs"><a href="index.html">Inicio</a> / Microalgas</div>
     <span class="eyebrow">La biología</span>
@@ -55,7 +55,6 @@
 </section>
 
 <section class="dark celular-sec" id="celula">
-  <canvas class="celulas fondo" data-escena="scenedesmus" aria-hidden="true"></canvas>
   <div class="wrap split">
     <figure class="micro rv">
       <img src="img/foto-microalgas-micro.jpg" alt="Colonias de Scenedesmus al microscopio" loading="lazy">
@@ -135,6 +134,5 @@
   </div>
 </footer>
 <script src="js/site.js"></script>
-<script src="js/celulas.js" defer></script>
 </body>
 </html>

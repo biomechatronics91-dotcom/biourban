@@ -11,10 +11,10 @@
 <meta property="og:site_name" content="BioUrban">
 <meta property="og:title" content="Plataforma y red CDMX · BioUrban">
 <meta property="og:description" content="Plataforma de datos de calidad del aire y despliegue de la red en Ciudad de México.">
-<meta property="og:image" content="img/portada-poster.jpg">
+<meta property="og:image" content="img/micro-diatomeas.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-
+<link rel="preload" as="image" href="img/micro-diatomeas.jpg">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -28,7 +28,7 @@
 </header>
 <main id="contenido">
 <section class="page-hero viva">
-  <canvas class="celulas" data-escena="diatomeas" aria-hidden="true"></canvas>
+  <video class="fondo-video corrido" data-fondo poster="img/micro-diatomeas.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="video/micro-diatomeas.mp4" type="video/mp4"></video>
   <div class="wrap">
     <div class="crumbs"><a href="index.html">Inicio</a> / Plataforma y red CDMX</div>
     <span class="eyebrow">Plataforma y red CDMX</span>
@@ -126,6 +126,5 @@
   </div>
 </footer>
 <script src="js/site.js"></script>
-<script src="js/celulas.js" defer></script>
 </body>
 </html>

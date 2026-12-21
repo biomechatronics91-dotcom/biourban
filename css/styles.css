@@ -786,3 +786,36 @@ canvas.celulas{pointer-events:none}
 .cine.micro video{width:100%;height:100%;object-fit:cover;object-position:78% 50%}
 .cine.micro .velo{background:linear-gradient(90deg,rgba(2,6,3,.72) 0,rgba(2,6,3,.42) 45%,rgba(2,6,3,0) 72%),linear-gradient(180deg,rgba(2,6,3,.55),rgba(2,6,3,0) 22%,rgba(2,6,3,0) 65%,rgba(2,6,3,.7))}
 @media(max-width:700px){.cine.micro .velo{background:linear-gradient(180deg,rgba(2,6,3,.45),rgba(2,6,3,.1) 25%,rgba(2,6,3,.62) 48%,rgba(2,6,3,.82))}}
+
+/* =====================================================================
+   SISTEMA DE FONDOS v3: microscopía en video, un solo lenguaje visual
+   ===================================================================== */
+:root{--micro:#020503}
+.inmersion{position:relative;background:var(--micro);--q:0}
+.fondo-fijo{position:absolute;inset:0;z-index:0;overflow:clip}
+.fondo-fijo .lente{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.fondo-fijo video{width:100%;height:100%;object-fit:cover;object-position:78% 50%;transform:scale(calc(1 + var(--q)*.14));filter:blur(calc(var(--q)*14px)) brightness(calc(1 - var(--q)*.5)) saturate(calc(1 - var(--q)*.25));transform-origin:70% 50%}
+.fondo-fijo .lente::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,5,3,.74) 0,rgba(2,5,3,.4) 45%,rgba(2,5,3,0) 72%),linear-gradient(180deg,rgba(2,5,3,.5),rgba(2,5,3,0) 22%,rgba(2,5,3,0) 70%,rgba(2,5,3,.6));opacity:calc(1 - var(--q)*.6)}
+.inmersion>section{position:relative;z-index:1;background:transparent}
+.inmersion .cine.micro{height:auto;background:transparent}
+.inmersion .cine .pantalla{position:relative;height:100vh;height:100svh}
+.inmersion .cine .velo{display:none}
+.inmersion .cine .texto{opacity:calc(1 - var(--q)*1.6);transform:translateY(calc(var(--q)*-60px))}
+.inmersion .mision{min-height:100vh;min-height:100svh;display:flex;align-items:center;color:#e9f1ea;padding:12vh 0 26vh}
+.inmersion .mision .kick{color:#9fe07a}
+.inmersion .mision .relleno .w{color:rgba(233,241,234,.28)}.inmersion .mision .relleno .w.lit{color:#fff}.inmersion .mision .relleno em .w.lit{color:#a6e57f}
+/* la misión se funde con la sección siguiente: sin línea de corte */
+.inmersion::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55vh;background:linear-gradient(rgba(12,14,13,0),rgba(12,14,13,.85) 70%,#0c0e0d);z-index:1;pointer-events:none}
+.page-hero.viva{background:var(--micro)}
+.page-hero.viva>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 50%}
+.page-hero.viva::after{background:linear-gradient(90deg,rgba(2,5,3,.86) 0,rgba(2,5,3,.6) 40%,rgba(2,5,3,0) 75%),linear-gradient(180deg,rgba(2,5,3,.45),rgba(2,5,3,0) 30%)}
+.pausa-video{position:absolute;right:20px;bottom:20px;z-index:3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(2,5,3,.35);border:1px solid rgba(255,255,255,.28);color:#fff;cursor:pointer;opacity:.7;transition:opacity .2s,background .2s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pausa-video:hover,.pausa-video:focus-visible{opacity:1;background:rgba(2,5,3,.7)}
+.pausa-video svg{width:12px;height:12px;fill:currentColor}
+.cine .pausa-video{bottom:auto;top:88px}
+.cine .scroll-cue{opacity:calc(1 - var(--q)*5)}
+@media(max-width:700px){.fondo-fijo video{object-position:70% 50%}.fondo-fijo .lente::after{background:linear-gradient(180deg,rgba(2,5,3,.4),rgba(2,5,3,.1) 25%,rgba(2,5,3,.6) 48%,rgba(2,5,3,.85))}.page-hero.viva::after{background:rgba(2,5,3,.6)}.page-hero.viva>video{object-position:72% 50%}.cine .pausa-video{top:76px;right:16px}}
+@media(prefers-reduced-motion:reduce){.fondo-fijo video{filter:none;transform:none}.inmersion .cine .texto{opacity:1;transform:none}}
+/* el sujeto del video se corre a la derecha para dejar libre el titular (el fondo del render es del mismo negro) */
+.page-hero.viva>video.corrido{transform:translateX(16%)}
+@media(max-width:700px){.page-hero.viva>video.corrido{transform:none}}

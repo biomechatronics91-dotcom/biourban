@@ -11,10 +11,10 @@
 <meta property="og:site_name" content="BioUrban">
 <meta property="og:title" content="Galería y videos · BioUrban">
 <meta property="og:description" content="Renders, fotos, animaciones y videos de BioUrban.">
-<meta property="og:image" content="img/portada-poster.jpg">
+<meta property="og:image" content="img/micro-volvox.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-
+<link rel="preload" as="image" href="img/micro-volvox.jpg">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -28,7 +28,7 @@
 </header>
 <main id="contenido">
 <section class="page-hero viva">
-  <canvas class="celulas" data-escena="espirulina" aria-hidden="true"></canvas>
+  <video class="fondo-video" data-fondo poster="img/micro-volvox.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="video/micro-volvox.mp4" type="video/mp4"></video>
   <div class="wrap">
     <div class="crumbs"><a href="index.html">Inicio</a> / Galería y videos</div>
     <span class="eyebrow">Galería y videos</span>
@@ -107,6 +107,5 @@
   </div>
 </footer>
 <script src="js/site.js"></script>
-<script src="js/celulas.js" defer></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
 <meta property="og:image" content="img/portada-micro.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-
+<link rel="preload" as="image" href="img/portada-micro.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"BioUrban","legalName":"BIOMITECH, S.A. de C.V.","description":"Mobiliario urbano ecológico con microalgas, sensores de calidad del aire y energía solar.","foundingDate":"2016","areaServed":"Ciudad de México","logo":"img/logo-biomitech.png"}</script>
 <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -29,9 +29,14 @@
 </header>
 <main id="contenido">
 <!-- Portada de una sola página: una idea por pantalla. hero cinemático · misión · película · 01 por qué ahora · 02 solución · 03 cómo funciona · 04 la torre · la torre por capas (3D) · 05 para quién · 06 trabaja con nosotros · 07 ruta · 08 empresa · 09 contacto · enlaces -->
+<div class="inmersion">
+  <div class="fondo-fijo" aria-hidden="true">
+    <div class="lente">
+      <video class="fondo-video" id="micro" data-fondo poster="img/portada-micro.jpg" autoplay muted loop playsinline preload="auto" tabindex="-1"><source src="video/portada-micro.mp4" type="video/mp4"></video>
+    </div>
+  </div>
 <section class="cine micro" id="inicio" aria-label="Portada">
   <div class="pantalla">
-    <video class="capa" id="micro" poster="img/portada-micro.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="video/portada-micro.mp4" type="video/mp4"></video>
     <div class="capa velo" aria-hidden="true"></div>
     <div class="wrap texto">
       <span class="eyebrow">Ciudad de México · red de aire, luz y auxilio</span>
@@ -52,13 +57,13 @@
   </div>
 </section>
 
-<section class="mision dark con-celulas" id="mision">
-  <canvas class="celulas fondo" data-escena="espirulina" aria-hidden="true"></canvas>
+<section class="mision" id="mision">
   <div class="wrap">
     <span class="kick">Misión</span>
     <p class="relleno">La ciudad ya tiene postes, paradas y plazas. Nosotros les ponemos <em>biología, sensores y sol</em> para que midan el aire que respira la gente.</p>
   </div>
 </section>
+</div>
 
 <section class="dark pelicula" id="pelicula">
   <div class="wrap">
@@ -113,7 +118,6 @@
 </section>
 
 <section class="dark como" id="como">
-  <canvas class="celulas fondo" data-escena="burbujas" aria-hidden="true"></canvas>
   <div class="wrap split">
     <div>
       <span class="kick">03 · Cómo funciona</span>
@@ -142,8 +146,8 @@
   </div>
 </section>
 
-<section class="algas dark con-celulas" id="algas">
-  <canvas class="celulas fondo" data-escena="scenedesmus" aria-hidden="true"></canvas>
+<section class="algas dark" id="algas">
+  <img src="img/foto-microalgas-micro.jpg" alt="" loading="lazy">
   <div class="wrap">
     <span class="kick">La biología</span>
     <div class="dos">
@@ -157,7 +161,7 @@
       <div><strong>0.16 a 0.44</strong><span>m³ de metano por kg de biomasa seca volátil</span><cite>digestión anaerobia</cite></div>
     </div>
     <div class="ctas"><a class="btn light" href="microalgas.html">Qué hacen las microalgas <span class="arr">→</span></a></div>
-    <span class="credit">Cifras de laboratorio y pilotos publicados, no de BioUrban; fuentes en la página. Animación: colonias de <em>Scenedesmus</em>.</span>
+    <span class="credit">Cifras de laboratorio y pilotos publicados, no de BioUrban; fuentes en la página. Foto: <em>Scenedesmus</em>, Gabenitez (CC0).</span>
   </div>
 </section>
 
@@ -224,8 +228,7 @@
   </div>
 </section>
 
-<section class="dark con-celulas" id="ruta">
-  <canvas class="celulas fondo" data-escena="volvox" aria-hidden="true"></canvas>
+<section class="dark" id="ruta">
   <div class="wrap">
     <span class="kick">07 · Ruta</span>
     <div class="dos">
@@ -257,8 +260,7 @@
   </div>
 </section>
 
-<section class="dark contacto con-celulas" id="contacto">
-  <canvas class="celulas fondo" data-escena="clamidomonas" aria-hidden="true"></canvas>
+<section class="dark contacto" id="contacto">
   <div class="wrap">
     <span class="kick">09 · Contacto</span>
     <div class="cgrid">
@@ -329,6 +331,5 @@
   </div>
 </footer>
 <script src="js/site.js"></script>
-<script src="js/celulas.js" defer></script>
 </body>
 </html>
