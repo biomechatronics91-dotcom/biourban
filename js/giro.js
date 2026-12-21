@@ -11,7 +11,7 @@ document.querySelectorAll('.giro[data-giro]').forEach((el) => {
   new IntersectionObserver(([e], io) => {
     if (!e.isIntersecting) return; io.disconnect(); cargar();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let k = 0; setTimeout(() => { auto = setInterval(() => { ver(++k); if (k >= N) parar(); }, 70); }, 600);
+    let k = 0; setTimeout(() => { auto = setInterval(() => { ver(++k); if (k >= N) parar(); }, N > 30 ? 70 : 130); }, 600);
   }, { rootMargin: '200px' }).observe(el);
   const parar = () => { clearInterval(auto); auto = null; };
   el.addEventListener('pointerdown', (e) => { parar(); cargar(); x0 = e.clientX; i0 = i; el.setPointerCapture(e.pointerId); el.classList.add('activo'); });
