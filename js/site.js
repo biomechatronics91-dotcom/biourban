@@ -56,6 +56,8 @@ document.querySelectorAll('form[data-local]').forEach(f => f.addEventListener('s
       if (!f.dataset.mailto) { err.textContent = 'El formulario se activa en cuanto BIOMITECH confirme su correo de contacto. Gracias por la paciencia.'; err.hidden = false; btn.disabled = false; btn.textContent = 'Enviar mensaje →'; return; }
       const cuerpo = Object.entries(o).filter(([k]) => k !== 'web').map(([k, v]) => k + ': ' + v).join('\n');
       location.href = 'mailto:' + f.dataset.mailto + '?subject=' + encodeURIComponent('BioUrban · ' + (o.tipo || 'contacto')) + '&body=' + encodeURIComponent(cuerpo);
+      // el mensaje sale desde el correo del visitante: aún no se ha recibido nada
+      ok.textContent = 'Se abrió tu correo con el mensaje listo: sólo falta que lo envíes. Si no se abrió, escríbenos a ' + f.dataset.mailto + '.';
       ok.hidden = false; btn.disabled = false; btn.textContent = 'Enviar mensaje →'; return;
     }
     const r = f.dataset.netlify
