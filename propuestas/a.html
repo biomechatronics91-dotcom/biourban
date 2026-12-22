@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioUrban · Propuesta A · Editorial científico</title>
+<meta name="robots" content="noindex">
+<link rel="preload" as="image" href="../img/torre-prototipo-taller.jpg">
+<style>
+@font-face{font-family:"Bricolage";src:url(../fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Inter";src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(../fonts/plexmono.woff2) format("woff2");font-weight:500;font-display:swap}
+/* Propuesta A: papel cálido, tipografía grande, fotografía real a sangre. Un solo acento verde. */
+:root{--papel:#f4f1ea;--tinta:#141712;--gris:#5d625a;--linea:#d8d3c7;--verde:#2c7a3a;--estudio:#ece9e2;--m:clamp(20px,4vw,64px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+.w{max-width:1360px;margin:0 auto;padding:0 var(--m)}
+.mono{font:500 .72rem/1.4 "Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+h1,h2,h3{font-family:"Bricolage",sans-serif;font-weight:600;letter-spacing:-.035em;line-height:.98;margin:0}
+/* encabezado */
+header{position:sticky;top:0;z-index:5;background:rgba(244,241,234,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.borde{border-color:var(--linea)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:76px}
+.marca{display:flex;align-items:center;gap:14px;text-decoration:none}.marca img{height:26px;width:auto;mix-blend-mode:multiply}.marca b{font:600 1.05rem "Bricolage";letter-spacing:-.02em;padding-left:14px;border-left:1px solid var(--linea)}
+nav{display:flex;gap:30px;font-size:.92rem}nav a{text-decoration:none;color:var(--gris)}nav a:hover{color:var(--tinta)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:500;font-size:.95rem;text-decoration:none;border:1px solid var(--tinta);transition:background .2s,color .2s}
+.btn.lleno{background:var(--tinta);color:var(--papel)}.btn.lleno:hover{background:var(--verde);border-color:var(--verde)}.btn:not(.lleno):hover{background:var(--tinta);color:var(--papel)}
+/* portada */
+.portada{padding:clamp(40px,7vh,90px) 0 clamp(60px,9vh,110px)}
+.portada .w{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,90px);align-items:end}
+.portada h1{font-size:clamp(3.2rem,8.4vw,8.6rem);margin:22px 0 32px}
+.portada h1 i{font-style:normal;color:var(--verde)}
+.portada p{font-size:clamp(1.08rem,1.4vw,1.3rem);max-width:34ch;color:var(--gris);margin:0 0 36px}
+.portada .acciones{display:flex;gap:12px;flex-wrap:wrap}
+.foto-alta{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px}
+.foto-alta img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.foto-alta.ok img{transform:none}
+figcaption{margin-top:12px}
+/* cifras */
+.cifras{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.cifras .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.cifras .w>div{padding:34px 0;border-left:1px solid var(--linea);padding-left:28px}.cifras .w>div:first-child{border-left:0;padding-left:0}
+.cifras b{display:block;font:600 clamp(2.2rem,3.6vw,3.4rem)/1 "Bricolage";letter-spacing:-.04em;margin-bottom:10px}
+/* bloque a sangre */
+.sangre{position:relative;margin:clamp(90px,12vw,160px) 0;height:min(92vh,860px);overflow:hidden;color:#fff}
+.sangre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sangre::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,12,9,.78),rgba(10,12,9,.1) 55%)}
+.sangre .w{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vw,90px)}
+.sangre h2{font-size:clamp(2.4rem,5.4vw,5.4rem);max-width:15ch}
+.sangre .mono{color:rgba(255,255,255,.7);margin-bottom:18px}.sangre .credito{position:absolute;right:var(--m);bottom:18px;font-size:.7rem;color:rgba(255,255,255,.6)}
+/* secciones */
+section.bloque{padding:clamp(70px,10vw,140px) 0}
+.cabeza{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,90px);margin-bottom:clamp(40px,6vw,80px)}
+.cabeza h2{font-size:clamp(2.2rem,4.6vw,4.4rem)}
+.cabeza p{font-size:1.15rem;color:var(--gris);max-width:46ch;margin:0;align-self:end}
+.bio{display:grid;grid-template-columns:7fr 5fr;gap:clamp(20px,3vw,40px)}
+.bio{min-width:0}.bio figure{margin:0;min-width:0}.bio .grande,.bio .chica{height:clamp(300px,40vw,600px)}
+.bio figure>div{overflow:hidden;border-radius:4px;height:100%}.bio img{width:100%;height:100%;object-fit:cover}
+.datos-bio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
+.datos-bio div{border-top:1px solid var(--tinta);padding-top:20px}.datos-bio b{display:block;font:600 2rem/1.05 "Bricolage";letter-spacing:-.03em;margin-bottom:10px}.datos-bio p{margin:0;color:var(--gris);font-size:.96rem}
+/* productos */
+.productos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.producto{text-decoration:none;display:block}
+.producto .lienzo{background:var(--estudio);aspect-ratio:4/5;overflow:hidden;border-radius:4px}
+.producto img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.producto:hover img{transform:scale(1.04)}
+.producto h3{font-size:1.7rem;margin:22px 0 8px;letter-spacing:-.02em}.producto p{margin:0;color:var(--gris)}
+.producto .mono{display:block;margin-top:18px}
+/* ruta */
+.ruta{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--tinta)}
+.ruta div{padding:26px 26px 0 0}.ruta b{display:block;font:600 1.3rem/1.2 "Bricolage";letter-spacing:-.02em;margin:14px 0 10px}.ruta p{margin:0;color:var(--gris);font-size:.95rem}
+.ruta .estado{display:inline-block;margin-top:16px;color:var(--verde)}
+/* cierre */
+.cierre{background:var(--tinta);color:var(--papel);padding:clamp(90px,12vw,170px) 0}
+.cierre .w{display:grid;grid-template-columns:7fr 5fr;gap:60px;align-items:end}
+.cierre h2{font-size:clamp(2.8rem,6.4vw,6.4rem)}.cierre p{color:#b9bdb3;font-size:1.1rem;margin:0 0 30px}
+.cierre .btn{border-color:var(--papel)}.cierre .btn.lleno{background:var(--papel);color:var(--tinta)}.cierre .btn.lleno:hover{background:#9fdc7a;border-color:#9fdc7a}
+footer{background:var(--tinta);color:#8e9389;font-size:.85rem;border-top:1px solid #2a2e27}footer .w{display:flex;justify-content:space-between;gap:20px;padding-top:28px;padding-bottom:28px;flex-wrap:wrap}
+/* aparición suave */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.ok{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.foto-alta img{transform:none}}
+@media(max-width:900px){nav{display:none}.portada .w,.cabeza,.bio,.cierre .w{grid-template-columns:1fr}.cifras .w{grid-template-columns:1fr 1fr}.cifras .w>div:nth-child(3){border-left:0;padding-left:0}.cifras .w>div:nth-child(n+3){border-top:1px solid var(--linea)}.productos,.datos-bio{grid-template-columns:1fr}.ruta{grid-template-columns:1fr 1fr}.foto-alta{aspect-ratio:4/4.4}.bio .grande,.bio .chica{height:72vw}.sangre{height:78vh}}
+@media(max-width:520px){header .btn{display:none}.ruta{grid-template-columns:1fr}}
+/* selector de propuestas (solo vista previa) */
+.selector{position:fixed;left:16px;bottom:16px;z-index:9;display:flex;gap:4px;padding:5px;background:#141712;border-radius:999px;font:500 .78rem "Inter";box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.selector span{color:#9a9f96;padding:7px 10px}.selector a{color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px}.selector a.on{background:#fff;color:#141712}
+</style>
+</head>
+<body>
+<header id="cab">
+  <div class="w">
+    <a class="marca" href="#"><img src="../img/logo-biomitech.png" alt="BIOMITECH"><b>BioUrban</b></a>
+    <nav><a href="#biologia">Biología</a><a href="#productos">Productos</a><a href="#ruta">Trayectoria</a><a href="#contacto">Contacto</a></nav>
+    <a class="btn" href="#contacto">Solicita un piloto</a>
+  </div>
+</header>
+
+<section class="portada">
+  <div class="w">
+    <div class="rv">
+      <span class="mono">Mobiliario urbano con microalgas · México</span>
+      <h1>Mobiliario urbano que <i>respira.</i></h1>
+      <p>Postes, paraderos y torres con un cultivo vivo de microalgas, sensores de aire y energía solar.</p>
+      <div class="acciones"><a class="btn lleno" href="#contacto">Solicita un piloto →</a><a class="btn" href="#productos">Ver productos</a></div>
+    </div>
+    <figure class="rv" style="margin:0">
+      <div class="foto-alta"><img src="../img/torre-prototipo-taller.jpg" alt="Torre BioUrban con su cultivo de microalgas, en taller"></div>
+      <figcaption class="mono">Torre BioUrban en taller, mayo de 2026</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cifras">
+  <div class="w">
+    <div class="rv"><b>2016</b><span class="mono">Investigando microalgas</span></div>
+    <div class="rv"><b>8</b><span class="mono">Sitios con torre instalada</span></div>
+    <div class="rv"><b>1,500 m³/h</b><span class="mono">Aire por torre BioUrban 3</span></div>
+    <div class="rv"><b>6</b><span class="mono">Variables de aire medidas</span></div>
+  </div>
+</section>
+
+<section class="sangre">
+  <img src="../img/ciudad-smog-aerea.jpg" alt="Capa de smog sobre la Ciudad de México vista desde el aire" loading="lazy">
+  <div class="w">
+    <span class="mono">El problema</span>
+    <h2 class="rv">El aire de la ciudad se mide lejos de la gente.</h2>
+  </div>
+  <span class="credito">Foto: Fidel Gonzalez, CC BY-SA 3.0</span>
+</section>
+
+<section class="bloque" id="biologia">
+  <div class="w">
+    <div class="cabeza">
+      <div><span class="mono">La biología</span><h2 class="rv" style="margin-top:18px">Una célula que convierte aire en biomasa.</h2></div>
+      <p class="rv">Las microalgas usan los óxidos de nitrógeno y de azufre del aire para crecer con luz solar. Lo que se cosecha vale: biofertilizante para áreas verdes y, a escala, bioenergía.</p>
+    </div>
+    <div class="bio">
+      <figure class="rv"><div class="grande"><img src="../img/foto-fotobiorreactor.jpg" alt="Fotobiorreactores tubulares con cultivo verde" loading="lazy"></div><figcaption class="mono">Fotobiorreactor tubular · AlgaEnergy, CC BY-SA 4.0</figcaption></figure>
+      <figure class="rv"><div class="chica"><img src="../img/foto-cultivos-matraces.jpg" alt="Cultivos de microalgas en matraces" loading="lazy"></div><figcaption class="mono">Cultivos de laboratorio · CSIRO, CC BY 3.0</figcaption></figure>
+    </div>
+    <div class="datos-bio">
+      <div class="rv"><b>70 a 98 %</b><p>de NOₓ retirado en fotobiorreactores de laboratorio. Literatura citada.</p></div>
+      <div class="rv"><b>+19 a 44 %</b><p>de rendimiento en jitomate con biofertilizante de microalgas. Ensayos publicados.</p></div>
+      <div class="rv"><b>0.16 a 0.44 m³</b><p>de metano por kg de biomasa seca en digestión anaerobia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="productos" style="padding-top:0">
+  <div class="w">
+    <div class="cabeza">
+      <div><span class="mono">Productos</span><h2 class="rv" style="margin-top:18px">Tres piezas. Un mismo cultivo.</h2></div>
+      <p class="rv">Cada pieza ocupa un lugar que la calle ya tiene y suma luz, información o tratamiento de aire, con sensores conectados a una plataforma pública.</p>
+    </div>
+    <div class="productos">
+      <a class="producto rv" href="../biolamp.html"><div class="lienzo"><img src="../img/prod-biolamp.jpg" alt="BioLamp" loading="lazy"></div><span class="mono">Luminaria</span><h3>BioLamp</h3><p>Alumbra la calle y mide el aire en cada poste.</p></a>
+      <a class="producto rv" href="../bioestacion.html"><div class="lienzo"><img src="../img/prod-bioestacion.jpg" alt="BioEstación" loading="lazy"></div><span class="mono">Estación de información</span><h3>BioEstación</h3><p>Informa, auxilia y mide el aire en la banqueta.</p></a>
+      <a class="producto rv" href="../biourban.html"><div class="lienzo"><img src="../img/prod-biourban3.jpg" alt="Torre BioUrban 3" loading="lazy"></div><span class="mono">Tratamiento de aire</span><h3>Torre BioUrban 3</h3><p>Mueve el aire de una plaza a través de un cultivo vivo.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="ruta" style="padding-top:0">
+  <div class="w">
+    <div class="cabeza"><div><span class="mono">Trayectoria</span><h2 class="rv" style="margin-top:18px">Instalada desde 2016. Lista para la calle.</h2></div><p class="rv">Ocho torres de generaciones anteriores en Puebla, Monterrey, Ciudad de México y Panamá. La siguiente red empieza en la Ciudad de México.</p></div>
+    <div class="ruta">
+      <div class="rv"><span class="mono">Etapa 1</span><b>Torre BioUrban 1.0 a 2.5</b><p>8 sitios en Puebla, Monterrey, Ciudad de México y Panamá.</p><span class="mono estado">Instalada</span></div>
+      <div class="rv"><span class="mono">Etapa 2</span><b>Diseño BioUrban 3</b><p>Planos de fabricación, modelo 3D y cotización de taller.</p><span class="mono estado">Completo</span></div>
+      <div class="rv"><span class="mono">Etapa 3</span><b>Primera unidad y medición</b><p>Medición antes y después por un laboratorio ISO/IEC 17025.</p><span class="mono estado">En taller · 2026</span></div>
+      <div class="rv"><span class="mono">Etapa 4</span><b>Piloto en CDMX</b><p>BioLamp, BioEstación y torre en un corredor, con reporte público.</p><span class="mono estado">Abierto a aliados</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" id="contacto">
+  <div class="w">
+    <h2 class="rv">Lleva BioUrban a tu ciudad.</h2>
+    <div class="rv"><p>Cuéntanos qué espacio tienes en mente y te proponemos la combinación de piezas que le conviene.</p><a class="btn lleno" href="../contacto.html">Solicita un piloto →</a></div>
+  </div>
+</section>
+<footer><div class="w"><span>© 2026 BIOMITECH, S.A. de C.V. BioUrban es marca de BIOMITECH.</span><span>Cifras de laboratorio y de literatura, señaladas como tales.</span></div></footer>
+
+<div class="selector" aria-label="Propuestas"><span>Propuesta</span><a class="on" href="a.html">A</a><a href="b.html">B</a><a href="c.html">C</a></div>
+<script>
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ok'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv,.foto-alta').forEach((el) => io.observe(el));
+const cab = document.getElementById('cab'); addEventListener('scroll', () => cab.classList.toggle('borde', scrollY > 10), { passive: true });
+</script>
+</body>
+</html>
