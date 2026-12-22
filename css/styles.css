@@ -819,3 +819,41 @@ canvas.celulas{pointer-events:none}
 /* el sujeto del video se corre a la derecha para dejar libre el titular (el fondo del render es del mismo negro) */
 .page-hero.viva>video.corrido{transform:translateX(16%)}
 @media(max-width:700px){.page-hero.viva>video.corrido{transform:none}}
+
+/* ===== TEMA B (22-dic-2026): estilo sobrio del Inicio llevado a todo el sitio ===== */
+@font-face{font-family:"Inter";src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#171a17;--muted:#5c605a;--bg:#f7f6f2;--band:#ece9e2;--line:#dcd8ce;--r:6px;--shadow:none}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);font-size:16px}
+h1,h2,h3,h4{font-family:"Inter",system-ui,sans-serif;font-weight:500;letter-spacing:-.025em}
+h1{font-weight:500}h2{font-weight:500}
+.eyebrow{font-weight:500;letter-spacing:.08em;font-size:.74rem}
+/* encabezado plano, como el Inicio */
+.nav{background:rgba(247,246,242,.9);border-bottom:0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav-in{height:56px}
+.brand img{height:20px}.brand .sep{display:none}.brand b{font-size:.95rem;font-weight:600;color:var(--ink)}
+.menu a{font-size:.86rem;font-weight:500;border-radius:4px;padding:7px 12px;color:var(--ink)}
+.menu a:hover{background:rgba(0,0,0,.05)}.menu a.on{color:var(--ink);font-weight:600}
+.menu .drop>div{border-radius:6px}
+/* botones rectos y sobrios */
+.btn{border-radius:4px;font-weight:500;background:#171a17;border-color:#171a17;padding:11px 26px}
+.btn:hover{background:#000;border-color:#000}
+.btn.ghost{background:rgba(255,255,255,.7);color:#171a17!important;border-color:transparent}.btn.ghost:hover{background:#fff;color:#171a17!important}
+.btn.light{border-radius:4px}.btn.outline-light{border-radius:4px}
+.card,.pieza{border-radius:6px;box-shadow:none}
+/* portadas de página: fotografía real a pantalla casi completa, título abajo */
+.page-hero.viva,.page-hero.alto.viva{min-height:84vh;min-height:84svh;background:#111;padding:120px 0 64px}
+.page-hero.viva>img{opacity:1;object-position:50% 50%}
+.page-hero.viva::after,.page-hero.alto.viva::after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.72))}
+.page-hero.viva h1{font-weight:500;font-size:clamp(2.4rem,5.4vw,4.6rem);max-width:18ch}
+.page-hero.viva .lead{color:#e8eae6;font-size:1.1rem}
+.page-hero.viva .eyebrow{color:#fff;opacity:.8}
+.page-hero .crumbs,.page-hero .crumbs a{color:rgba(255,255,255,.75)}
+.page-hero .credit{color:rgba(255,255,255,.6)}
+@media(max-width:700px){.page-hero.viva::after,.page-hero.alto.viva::after{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.75))}.page-hero.viva{min-height:78svh}}
+.dark{background:#111311}
+footer{background:#111311}
+/* misma letra en todos los titulares */
+@font-face{font-family:"Bricolage";src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+.page-hero.viva h1,.page-hero h1{font-weight:500;letter-spacing:-.025em}
+.page-hero.viva::after,.page-hero.alto.viva::after{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 65%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.72))}
+@media(max-width:700px){.page-hero.viva::after,.page-hero.alto.viva::after{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.78))}}
