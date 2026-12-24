@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BioUrban · Mobiliario que respira con la ciudad</title>
-<meta name="description" content="Mobiliario urbano ecológico con microalgas, sensores de aire y energía solar.">
+<title>BioUrban · Biofiltración de aire con microalgas</title>
+<meta name="description" content="Sistema de biofiltración de aire con microalgas: capta el aire de la calle, lo filtra en un cultivo vivo y mide cuánto mejora.">
 <meta name="theme-color" content="#0f2a1c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="BioUrban">
-<meta property="og:title" content="BioUrban · Mobiliario que respira con la ciudad">
-<meta property="og:description" content="Mobiliario urbano ecológico con microalgas, sensores de aire y energía solar.">
+<meta property="og:title" content="BioUrban · Biofiltración de aire con microalgas">
+<meta property="og:description" content="Sistema de biofiltración de aire con microalgas: capta el aire de la calle, lo filtra en un cultivo vivo y mide cuánto mejora.">
 <meta property="og:image" content="img/prod-biourban3.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -21,59 +21,137 @@
 </head>
 <body class="portada">
 <a class="skip" href="#contenido" style="position:absolute;left:-999px">Saltar al contenido</a>
-<header id="cab">
+<header id="cab" class="claro">
   <a class="marca" href="index.html"><img src="img/logo-biomitech.png" alt="BIOMITECH"><span>BioUrban</span></a>
-  <nav><a href="#torre">Torre BioUrban 3</a><a href="#bioestacion">BioEstación</a><a href="#biolamp">BioLamp</a><a href="#microalgas">Microalgas</a></nav>
-  <div class="der"><a href="empresa.html">Empresa</a><a href="contacto.html">Contacto</a></div>
+  <nav><a href="#sistema">El sistema</a><a href="#evidencia">Evidencia</a><a href="#formatos">Formatos</a><a href="#biomasa">Biomasa</a><a href="#datos">Datos</a></nav>
+  <div class="der"><a href="empresa.html">Empresa</a><a href="#contacto">Contacto</a></div>
 </header>
 <main id="contenido">
-<section class="pan estudio" id="torre" data-tono="osc">
-  <div class="fondo"><img src="img/prod-biourban3.jpg" alt="Torre BioUrban 3"></div>
-  <div class="titulo"><h1>Torre BioUrban 3</h1><p>Mueve el aire de una plaza a través de un cultivo vivo</p></div>
-  <div class="botones"><a class="b osc" href="contacto.html">Solicitar propuesta</a><a class="b cla" href="biourban.html">Ver ficha técnica</a></div>
-  <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+
+<!-- 1. Qué es -->
+<section class="pan foto" id="inicio" data-tono="cla">
+  <div class="fondo"><img src="img/torre-prototipo-taller.jpg" alt="Sistema BioUrban con su biofiltro de microalgas, en taller" style="object-position:50% 45%"></div>
+  <div class="titulo"><span class="sobre">Biofiltración de aire con microalgas</span><h1>Aire de la calle,<br>filtrado por un cultivo vivo.</h1><p>BioUrban toma el aire contaminado, lo pasa por un biofiltro de microalgas y mide cuánto mejora.</p></div>
+  <div class="botones"><a class="b osc" href="#sistema">Ver cómo funciona</a><a class="b cla" href="#contacto">Solicitar un piloto</a></div>
+  <span class="credito">Sistema BioUrban en taller, 2026</span>
 </section>
 
-<section class="pan estudio" id="bioestacion" data-tono="osc">
-  <div class="fondo"><img src="img/prod-bioestacion.jpg" alt="BioEstación" loading="lazy"></div>
-  <div class="titulo"><h2>BioEstación</h2><p>Informa, auxilia y mide el aire en la banqueta</p></div>
-  <div class="botones"><a class="b osc" href="contacto.html">Solicitar propuesta</a><a class="b cla" href="bioestacion.html">Ver ficha técnica</a></div>
+<!-- 2. El problema -->
+<section class="bloque oscuro" id="problema">
+  <div class="w dos">
+    <div><span class="sobre">El problema</span><h2>El aire más sucio está a la altura de la gente.</h2></div>
+    <div>
+      <p class="grande">Tráfico, paraderos y cruces concentran óxidos de nitrógeno y partículas finas justo donde la gente espera, camina y respira. Las estaciones oficiales miden la ciudad, pero no esa esquina.</p>
+      <ul class="cifras3">
+        <li><b>5 µg/m³</b><span>guía anual de PM2.5 de la OMS (2021)</span></li>
+        <li><b>10 µg/m³</b><span>límite anual en México, NOM-025-SSA1-2021</span></li>
+      </ul>
+    </div>
+  </div>
+  <figure class="ancha"><img src="img/ciudad-smog-aerea.jpg" alt="Capa de smog sobre la Ciudad de México" loading="lazy"><figcaption>Smog sobre la Ciudad de México · Foto: Fidel Gonzalez, CC BY-SA 3.0</figcaption></figure>
 </section>
 
-<section class="pan estudio" id="biolamp" data-tono="osc">
-  <div class="fondo"><img src="img/prod-biolamp.jpg" alt="BioLamp" loading="lazy"></div>
-  <div class="titulo"><h2>BioLamp</h2><p>Alumbra la calle y mide el aire en cada poste</p></div>
-  <div class="botones"><a class="b osc" href="contacto.html">Solicitar propuesta</a><a class="b cla" href="biolamp.html">Ver ficha técnica</a></div>
+<!-- 3. Cómo funciona -->
+<section class="bloque" id="sistema">
+  <div class="w">
+    <div class="cabeza"><span class="sobre">El sistema</span><h2>Cuatro etapas, un solo equipo.</h2><p>Un sistema de biofiltración: el aire entra, atraviesa un cultivo de microalgas iluminado y sale medido. Lo que las algas retienen se convierte en biomasa útil.</p></div>
+    <ol class="etapas">
+      <li><span>01</span><h3>Captación</h3><p>Un soplador toma el aire de la calle. En la torre BioUrban 3, hasta 1,500 m³/h.</p></li>
+      <li><span>02</span><h3>Prefiltro</h3><p>Retiene polvo grueso y basura antes de que el aire llegue al cultivo.</p></li>
+      <li><span>03</span><h3>Biofiltro de microalgas</h3><p>El aire burbujea en un fotobiorreactor. Los NOₓ y el SO₂ se disuelven y las microalgas los usan como nutriente para crecer con luz.</p></li>
+      <li><span>04</span><h3>Medición</h3><p>Sensores a la entrada y a la salida comparan PM2.5, PM10, NO₂, O₃, temperatura y humedad.</p></li>
+    </ol>
+  </div>
 </section>
 
-<section class="pan foto" id="instalada" data-tono="cla">
-  <div class="fondo"><img src="img/torre-prototipo-taller.jpg" alt="Torre BioUrban con cultivo de microalgas, en taller" loading="lazy" style="object-position:50% 40%"></div>
-  <div class="titulo"><h2>Instalada desde 2016</h2><p>8 sitios en Puebla, Monterrey, Ciudad de México y Panamá</p></div>
-  <div class="botones"><a class="b osc" href="empresa.html">Conoce la trayectoria</a><a class="b cla" href="medios.html">Ver galería</a></div>
-</section>
-
-<section class="pan foto" id="microalgas" data-tono="cla">
+<section class="pan foto" id="cultivo" data-tono="cla">
   <div class="fondo"><img src="img/foto-fotobiorreactor.jpg" alt="Fotobiorreactor tubular con cultivo de microalgas" loading="lazy"></div>
-  <div class="titulo"><h2>Microalgas vivas</h2><p>Un cultivo que usa los contaminantes del aire para crecer con luz solar</p></div>
-  <div class="botones"><a class="b osc" href="microalgas.html">Conoce la ciencia</a><a class="b cla" href="fuentes.html">Fuentes y método</a></div>
+  <div class="titulo"><span class="sobre">El corazón del sistema</span><h2>Un fotobiorreactor que trabaja con luz.</h2><p>Las microalgas convierten el nitrógeno y el azufre del aire en biomasa.</p></div>
+  <div class="botones"><a class="b cla" href="microalgas.html">Conocer la biología</a></div>
   <span class="credito">Fotobiorreactor tubular · AlgaEnergy, CC BY-SA 4.0</span>
 </section>
 
-<section class="pan foto" id="piloto" data-tono="cla">
-  <div class="fondo"><img src="img/ciudad-smog-aerea.jpg" alt="Ciudad de México bajo el smog" loading="lazy"></div>
-  <div class="titulo"><h2>Piloto en la Ciudad de México</h2><p>Abierto a alcaldías, campus y aliados</p></div>
-  <div>
-    <div class="botones"><a class="b osc" href="contacto.html">Solicita un piloto</a><a class="b cla" href="soluciones.html">Soluciones por cliente</a></div>
-    <div class="pie"><span>BIOMITECH © 2026</span><a href="empresa.html">Empresa</a><a href="fuentes.html">Fuentes</a><a href="contacto.html">Contacto</a><span>Renders de diseño · cifras de laboratorio señaladas</span></div>
+<!-- 4. Evidencia -->
+<section class="bloque" id="evidencia">
+  <div class="w">
+    <div class="cabeza"><span class="sobre">Evidencia</span><h2>Lo que dice la ciencia, y lo que vamos a medir.</h2><p>Estas cifras vienen de fotobiorreactores de laboratorio publicados. No son resultados de BioUrban en calle: esos los medirá un laboratorio acreditado en el piloto.</p></div>
+    <div class="datos">
+      <div><b>70 a 98 %</b><span>de NOₓ retirado del gas en fotobiorreactores de laboratorio</span><small>Chlorella, Scenedesmus, Dunaliella</small></div>
+      <div><b>hasta 99 %</b><span>de SO₂ retirado en un sistema de laboratorio con gas de combustión</span><small>Appl. Microbiol. Biotechnol., 2015</small></div>
+      <div><b>ISO/IEC 17025</b><span>laboratorio acreditado que medirá entrada y salida en el piloto</span><small>Resultados públicos, sean los que sean</small></div>
+    </div>
+    <a class="enlace" href="fuentes.html">Ver fuentes y método ›</a>
   </div>
-  <span class="credito">Foto: Fidel Gonzalez, CC BY-SA 3.0</span>
+</section>
+
+<!-- 5. Formatos -->
+<section class="bloque estudio" id="formatos">
+  <div class="w">
+    <div class="cabeza"><span class="sobre">Formatos</span><h2>El mismo biofiltro, en tres muebles urbanos.</h2><p>El sistema se instala dentro de piezas que la calle ya necesita, para que no ocupe espacio extra.</p></div>
+    <div class="formatos">
+      <a href="biourban.html"><img src="img/prod-biourban3.jpg" alt="Torre BioUrban 3" loading="lazy"><span class="sobre">Plazas y accesos</span><h3>Torre BioUrban 3</h3><p>El formato de mayor caudal: 1,500 m³/h y 12 módulos de cultivo.</p></a>
+      <a href="bioestacion.html"><img src="img/prod-bioestacion.jpg" alt="BioEstación" loading="lazy"><span class="sobre">Banquetas y paraderos</span><h3>BioEstación</h3><p>Biofiltro de unos 68 L con pantalla de información y botón de auxilio.</p></a>
+      <a href="biolamp.html"><img src="img/prod-biolamp.jpg" alt="BioLamp" loading="lazy"><span class="sobre">Calles y parques</span><h3>BioLamp</h3><p>Columna de cultivo de 20 a 40 L integrada al alumbrado público.</p></a>
+    </div>
+    <p class="nota">Torre BioUrban 3, BioEstación y BioLamp están en diseño. Las cifras son de planos y objetivos de diseño.</p>
+  </div>
+</section>
+
+<!-- 6. Biomasa -->
+<section class="bloque" id="biomasa">
+  <div class="w dos">
+    <figure><img src="img/foto-cultivos-matraces.jpg" alt="Cultivos de microalgas en matraces" loading="lazy"><figcaption>Cultivos de microalgas · CSIRO, CC BY 3.0</figcaption></figure>
+    <div>
+      <span class="sobre">Biomasa</span><h2>Lo que el filtro retiene no es basura.</h2>
+      <p class="grande">El cultivo crece y se cosecha. Esa biomasa tiene valor y cierra el ciclo del sistema.</p>
+      <ul class="lista">
+        <li><b>Biofertilizante</b><span>para áreas verdes de la propia ciudad.</span></li>
+        <li><b>Pigmentos</b><span>naturales, como clorofila y carotenoides.</span></li>
+        <li><b>Bioenergía</b><span>biogás por digestión, a escala.</span></li>
+      </ul>
+      <a class="enlace" href="productos.html#biomasa">Ver la línea de biomasa ›</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Datos -->
+<section class="pan foto" id="datos" data-tono="cla">
+  <div class="fondo"><img src="img/cdmx-pm25.jpg" alt="Mapa de PM2.5 de la red BioUrban en la Ciudad de México (simulación)" loading="lazy" style="filter:brightness(.55)"></div>
+  <div class="titulo"><span class="sobre">Datos abiertos</span><h2>Cada equipo es también una estación de medición.</h2><p>Las lecturas se calibran contra la red oficial SIMAT y se publican en una plataforma abierta.</p></div>
+  <div class="botones"><a class="b cla" href="plataforma.html">Ver la plataforma</a></div>
+  <span class="credito">Mapa de planeación con datos simulados</span>
+</section>
+
+<!-- 8. Trayectoria -->
+<section class="bloque" id="trayectoria">
+  <div class="w">
+    <div class="cabeza"><span class="sobre">Trayectoria</span><h2>Investigando microalgas desde 2016.</h2></div>
+    <div class="datos">
+      <div><b>8</b><span>sitios con torres de generaciones anteriores en Puebla, Monterrey, CDMX y Panamá</span></div>
+      <div><b>US 11,077,402 B2</b><span>patente de la tecnología de tratamiento de aire con microalgas, a nombre de BIOMITECH</span></div>
+      <div><b>2026</b><span>primera unidad BioUrban 3 en taller y piloto abierto en la Ciudad de México</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Contacto -->
+<section class="pan foto" id="contacto" data-tono="cla">
+  <div class="fondo"><img src="img/foto-microalgas-micro.jpg" alt="Microalgas Scenedesmus al microscopio" loading="lazy" style="filter:brightness(.5)"></div>
+  <div class="titulo"><span class="sobre">Para alcaldías, campus, anunciantes y transporte</span><h2>Lleva la biofiltración a tu ciudad.</h2><p>Te proponemos el formato y la ubicación que le convienen a tu espacio.</p></div>
+  <div>
+    <div class="botones"><a class="b cla" href="contacto.html">Solicitar un piloto</a><a class="b osc" href="soluciones.html">Ver soluciones por cliente</a></div>
+    <div class="pie"><span>© 2026 BIOMITECH, S.A. de C.V. BioUrban es marca de BIOMITECH.</span><a href="empresa.html">Empresa</a><a href="fuentes.html">Fuentes</a><a href="medios.html">Galería</a><a href="contacto.html">Contacto</a></div>
+  </div>
+  <span class="credito">Scenedesmus al microscopio · Gabenitez, CC0</span>
 </section>
 </main>
 <script>
-// cada pantalla anima su título al llegar; el menú cambia a blanco sobre las fotos
+// el título de cada pantalla entra al llegar; el menú cambia a blanco sobre fotos y secciones oscuras
 const cab = document.getElementById('cab');
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ok'); cab.classList.toggle('claro', e.target.dataset.tono === 'cla'); } }), { threshold: .55 });
-document.querySelectorAll('.pan').forEach((s) => io.observe(s));
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ok'); } }), { threshold: .3 });
+document.querySelectorAll('.pan,.bloque').forEach((s) => io.observe(s));
+const tono = () => { const y = 30; const el = [...document.querySelectorAll('main>section')].find((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }); cab.classList.toggle('claro', !!el && (el.dataset.tono === 'cla' || el.classList.contains('oscuro'))); };
+addEventListener('scroll', tono, { passive: true }); tono();
 </script>
 </body>
 </html>

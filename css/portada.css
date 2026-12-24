@@ -2,7 +2,7 @@
 @font-face{font-family:"Inter";src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--tinta:#171a17;--estudio:#ece9e2}
 *{box-sizing:border-box}
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+html{scroll-behavior:smooth}
 body{margin:0;font:400 14px/1.5 "Inter",system-ui,sans-serif;color:var(--tinta);background:#000;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{display:block}
 header{position:fixed;inset:0 0 auto;z-index:5;height:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(16px,3vw,40px);transition:color .4s}
@@ -39,3 +39,52 @@ nav a:hover,.der a:hover{background:rgba(0,0,0,.06)}header.claro nav a:hover,hea
 .pan.ok .titulo,.pan.ok .botones{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.titulo,.botones{opacity:1;transform:none;transition:none}.flecha{animation:none}}
 @media(max-width:900px){nav{display:none}header{grid-template-columns:1fr auto}.estudio .fondo img{height:66%}.b{width:100%}.botones{flex-direction:column;align-items:stretch;max-width:420px}}
+
+/* ===== Inicio con contenido: secciones de texto entre pantallas (23-dic-2026) ===== */
+body{background:#f7f6f2}
+header{background:rgba(247,246,242,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .4s,color .4s}
+header.claro{background:rgba(10,12,10,.35)}
+.sobre{display:block;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#2c7a3a;margin-bottom:14px}
+.foto .sobre,.oscuro .sobre{color:#a9e48a}
+.titulo h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.06;letter-spacing:-.03em}
+.titulo h2{font-size:clamp(2.1rem,4.2vw,3.4rem);letter-spacing:-.025em;max-width:20ch;margin:0 auto}
+.titulo p{font-size:clamp(15px,1.3vw,18px);max-width:52ch;margin:14px auto 0;opacity:.92}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.bloque{padding:clamp(80px,11vw,150px) 0;position:relative}
+.bloque h2{font-size:clamp(2rem,3.8vw,3.2rem);font-weight:500;letter-spacing:-.03em;line-height:1.08;margin:0}
+.bloque h3{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
+.bloque p{color:#5c605a;font-size:16px;margin:0}
+.oscuro{background:#0f110f;color:#f2f3ef}.oscuro p{color:#b9bdb5}
+.estudio.bloque{background:#ece9e2}
+.cabeza{max-width:760px;margin-bottom:clamp(40px,5vw,64px)}.cabeza p{font-size:18px;margin-top:18px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+p.grande{font-size:clamp(17px,1.5vw,20px);line-height:1.55;margin-bottom:28px}
+.cifras3{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid rgba(255,255,255,.15);padding-top:24px}
+.cifras3 b{display:block;font-size:30px;font-weight:500;letter-spacing:-.03em}.cifras3 span{font-size:14px;color:#9a9f96}
+.ancha{margin:clamp(56px,7vw,96px) auto 0;max-width:1240px;padding:0 clamp(20px,4vw,56px)}
+.ancha img,.dos figure img{width:100%;border-radius:6px}.ancha img{aspect-ratio:21/9;object-fit:cover}
+figure{margin:0}figcaption{font-size:12px;color:#8d928a;margin-top:10px}
+.etapas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #171a17}
+.etapas li{padding:26px 26px 0 0}.etapas li span{display:block;font-size:13px;color:#2c7a3a;font-weight:600;margin-bottom:28px}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-bottom:36px}
+.datos div{border-top:1px solid #171a17;padding-top:22px}
+.datos b{display:block;font-size:clamp(28px,3.2vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin-bottom:12px}
+.datos span{display:block;color:#5c605a}.datos small{display:block;margin-top:10px;font-size:12px;color:#8d928a}
+.formatos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.formatos a{text-decoration:none;display:block}
+.formatos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.formatos a:hover img{transform:scale(1.03)}
+.formatos .sobre{margin:20px 0 6px;font-size:12px}
+.nota{font-size:13px!important;color:#8d928a!important;margin-top:28px!important}
+.lista{list-style:none;padding:0;margin:0 0 30px;border-top:1px solid #dcd8ce}
+.lista li{padding:16px 0;border-bottom:1px solid #dcd8ce;display:flex;gap:16px}.lista b{min-width:150px;font-weight:600}.lista span{color:#5c605a}
+.enlace{color:#2c7a3a;text-decoration:none;font-weight:500;font-size:16px}.enlace:hover{text-decoration:underline}
+.bloque .w>*,.bloque .cabeza{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.bloque.ok .w>*,.bloque.ok .cabeza{opacity:1;transform:none}
+.bloque .w>*:nth-child(2){transition-delay:.12s}.bloque .w>*:nth-child(3){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.bloque .w>*,.bloque .cabeza{opacity:1;transform:none;transition:none}}
+@media(max-width:900px){.dos,.datos,.formatos{grid-template-columns:1fr}.etapas{grid-template-columns:1fr 1fr}.etapas li{padding-bottom:28px}.lista b{min-width:110px}}
+@media(max-width:520px){.etapas{grid-template-columns:1fr}.cifras3{grid-template-columns:1fr}}
+/* legibilidad del texto sobre fotos claras */
+.foto .fondo::after{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.3) 45%,rgba(0,0,0,.62))}
+#inicio .fondo::after{background:radial-gradient(70% 55% at 50% 30%,rgba(0,0,0,.6),rgba(0,0,0,.35)),linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.55))}
+.foto .titulo{text-shadow:0 1px 18px rgba(0,0,0,.45)}
