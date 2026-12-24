@@ -109,3 +109,26 @@ dt{font-size:11px;text-transform:uppercase;color:var(--g);margin-bottom:6px}dd{m
 .anim .pulso.p2{animation-delay:1s}
 @keyframes pulso{from{transform:scale(1);opacity:.8}to{transform:scale(2.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){.anim{display:none}}
+/* datos abiertos */
+.flujo-datos{grid-column:1/13;list-style:none;padding:0;margin:0 0 56px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:x}
+.flujo-datos li{position:relative;padding:18px 28px 0 0;border-top:1px solid var(--t)}
+.flujo-datos li:not(:last-child)::after{content:"→";position:absolute;right:10px;top:16px;color:var(--v);font-size:18px}
+.flujo-datos span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--v);color:#fff;font:500 12px "Plex Mono",monospace;margin-bottom:14px}
+.flujo-datos b{display:block;font-size:17px;margin-bottom:4px}.flujo-datos p{margin:0;font-size:14px}
+.datos-a{grid-column:1/6}.datos-a .tabla{margin-top:0}.datos-a small{color:var(--g);font-size:12px}
+.principios{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0;border-top:1px solid var(--l)}
+.principios li{padding:12px 0;border-bottom:1px solid var(--l);font-size:14px;color:#3a3a3a}.principios b{display:inline-block;min-width:175px;color:var(--t)}
+.datos-b{grid-column:7/13;margin:0;align-self:start}
+.grafica svg{width:100%;height:auto;border:1px solid var(--l);background:#fff;padding:8px}
+.grafica text{font:500 11px "Plex Mono",monospace;fill:var(--g);text-anchor:end}.grafica text.c{text-anchor:middle}.grafica text.izq{text-anchor:start}
+.ejes line{stroke:var(--t);stroke-width:1}.ejes .rej{stroke:var(--l);stroke-dasharray:2 4}
+.norma{stroke:#b4472f;stroke-width:1.2;stroke-dasharray:6 4}.grafica .norma-t{fill:#b4472f}
+.grafica .s1{fill:none;stroke:#6f6f6b;stroke-width:2.2}.grafica .s2{fill:none;stroke:var(--v);stroke-width:2.6}
+.grafica .area{fill:rgba(31,122,58,.12);stroke:none}
+.cur1{fill:#6f6f6b}.cur2{fill:var(--v)}
+.grafica .s1,.grafica .s2{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 2.4s ease}
+#datos.ok .grafica .s1,#datos.ok .grafica .s2{stroke-dashoffset:0}
+.ley line{stroke-dasharray:none!important;stroke-dashoffset:0!important}
+.tablero{margin-top:64px}.acc-datos{grid-column:1/13;display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+@media(prefers-reduced-motion:reduce){.grafica .s1,.grafica .s2{stroke-dashoffset:0;transition:none}.cur1,.cur2{display:none}}
+@media(max-width:800px){.flujo-datos{grid-template-columns:1fr 1fr;row-gap:24px}.flujo-datos li:nth-child(2)::after{display:none}.datos-a,.datos-b{grid-column:1/13}.datos-b{margin-top:40px}}

@@ -191,12 +191,61 @@
 <section class="sec" id="datos">
   <div class="g">
     <header class="sh"><span class="num">06</span><h2>Datos abiertos</h2></header>
-    <p class="lead ancho">Cada unidad es también una estación de medición. Las lecturas se calibran contra la red oficial SIMAT y se publican en una plataforma abierta.</p>
-    <figure class="ancha">
-      <img src="img/cdmx-pm25.jpg" alt="Plataforma BioUrban: mapa de PM2.5 de la red en la Ciudad de México" loading="lazy">
-      <figcaption><b>Fig. 6</b> Plataforma BioUrban, vista de PM2.5 en la red de la Ciudad de México. Puntos y lecturas simulados con fines de planeación.</figcaption>
+    <p class="lead ancho">Cada unidad es también una estación de medición. Mide el aire que entra y el que sale, se calibra contra la red oficial y publica sus lecturas para cualquiera.</p>
+
+    <ol class="flujo-datos">
+      <li><span>1</span><b>Medición</b><p>Sensores S1 y S2 a la entrada y a la salida de cada unidad.</p></li>
+      <li><span>2</span><b>Transmisión</b><p>Envío por red celular o LoRa a la plataforma BioUrban.</p></li>
+      <li><span>3</span><b>Calibración</b><p>Ajuste periódico contra las estaciones oficiales del SIMAT.</p></li>
+      <li><span>4</span><b>Publicación</b><p>Datos abiertos e índice AIRE Y SALUD para la población.</p></li>
+    </ol>
+
+    <div class="datos-a">
+      <table class="tabla">
+        <caption><b>Tabla 4</b> Variables que se publican y su referencia.</caption>
+        <thead><tr><th>Variable</th><th>Unidad</th><th>Referencia</th></tr></thead>
+        <tbody>
+          <tr><td>PM2.5</td><td>µg/m³</td><td>NOM-025-SSA1-2021</td></tr>
+          <tr><td>PM10</td><td>µg/m³</td><td>NOM-025-SSA1-2021</td></tr>
+          <tr><td>NO₂</td><td>ppb</td><td>NOM-023-SSA1-2021</td></tr>
+          <tr><td>O₃</td><td>ppb</td><td>NOM-020-SSA1-2021</td></tr>
+          <tr><td>CO <small>(BioEstación)</small></td><td>ppm</td><td>NOM-021-SSA1-2021</td></tr>
+          <tr><td>Temperatura y humedad</td><td>°C · %</td><td>Corrección de lecturas</td></tr>
+        </tbody>
+      </table>
+      <ul class="principios">
+        <li><b>Abiertos</b>Cualquier persona puede consultar las lecturas.</li>
+        <li><b>Comparables</b>Mismas unidades y escala que la red oficial.</li>
+        <li><b>Sin datos personales</b>Ni cámaras con reconocimiento facial, ni datos biométricos.</li>
+      </ul>
+    </div>
+
+    <figure class="datos-b grafica">
+      <svg viewBox="0 0 560 330" role="img" aria-labelledby="gr-t">
+        <title id="gr-t">Ejemplo del reporte: PM2.5 a la entrada y a la salida de una unidad durante 24 horas, con datos simulados</title>
+        <g class="ejes">
+          <line x1="50" y1="20" x2="50" y2="270"/><line x1="50" y1="270" x2="540" y2="270"/>
+          <line x1="50" y1="210" x2="540" y2="210" class="rej"/><line x1="50" y1="150" x2="540" y2="150" class="rej"/><line x1="50" y1="90" x2="540" y2="90" class="rej"/><line x1="50" y1="30" x2="540" y2="30" class="rej"/>
+          <text x="42" y="274">0</text><text x="42" y="214">10</text><text x="42" y="154">20</text><text x="42" y="94">30</text><text x="42" y="34">40</text>
+          <text x="50" y="292" class="c">0 h</text><text x="172" y="292" class="c">6 h</text><text x="295" y="292" class="c">12 h</text><text x="417" y="292" class="c">18 h</text><text x="540" y="292" class="c">24 h</text>
+          <text x="50" y="12" class="izq">µg/m³</text>
+        </g>
+        <line x1="50" y1="210" x2="540" y2="210" class="norma"/><text x="536" y="228" class="norma-t">NOM anual · 10</text>
+        <path class="area" d="M50 186 C90 170 120 120 172 96 C215 78 245 110 295 132 C345 150 380 96 417 74 C460 58 500 120 540 160 L540 214 C500 190 460 150 417 160 C380 170 345 206 295 200 C245 192 215 172 172 178 C120 186 90 214 50 222 Z"/>
+        <path class="s1" d="M50 186 C90 170 120 120 172 96 C215 78 245 110 295 132 C345 150 380 96 417 74 C460 58 500 120 540 160"/>
+        <path class="s2" d="M50 222 C90 214 120 186 172 178 C215 172 245 192 295 200 C345 206 380 170 417 160 C460 150 500 190 540 214"/>
+        <circle r="4.5" class="cur1"><animateMotion dur="9s" repeatCount="indefinite" path="M50 186 C90 170 120 120 172 96 C215 78 245 110 295 132 C345 150 380 96 417 74 C460 58 500 120 540 160"/></circle>
+        <circle r="4.5" class="cur2"><animateMotion dur="9s" repeatCount="indefinite" path="M50 222 C90 214 120 186 172 178 C215 172 245 192 295 200 C345 206 380 170 417 160 C460 150 500 190 540 214"/></circle>
+        <g class="ley"><line x1="70" y1="316" x2="94" y2="316" class="s1"/><text x="100" y="320" class="izq">S1 · entrada</text><line x1="200" y1="316" x2="224" y2="316" class="s2"/><text x="230" y="320" class="izq">S2 · salida</text><rect x="320" y="310" width="20" height="12" class="area"/><text x="346" y="320" class="izq">diferencia medida</text></g>
+      </svg>
+      <figcaption><b>Fig. 7</b> Formato del reporte por unidad: PM2.5 a la entrada (S1) y a la salida (S2) a lo largo de un día. <strong>Datos simulados</strong>; los resultados reales del piloto se publicarán tal como salgan.</figcaption>
     </figure>
-    <a class="mas" href="plataforma.html">Ver la plataforma →</a>
+
+    <figure class="ancha tablero">
+      <img src="img/cdmx-pm25.jpg" alt="Plataforma BioUrban: mapa de PM2.5 de la red en la Ciudad de México" loading="lazy">
+      <figcaption><b>Fig. 8</b> Plataforma BioUrban, vista de PM2.5 de la red en la Ciudad de México. Puntos y lecturas simulados con fines de planeación.</figcaption>
+    </figure>
+    <div class="acc-datos"><a class="btn" href="visores/red-cdmx.html">Abrir el mapa interactivo</a><a class="btn linea" href="plataforma.html">Ver la plataforma completa</a></div>
   </div>
 </section>
 
