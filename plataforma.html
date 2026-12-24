@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plataforma demo · BioUrban</title>
-<meta name="description" content="Demo en vivo de la plataforma BioUrban: calidad del aire de la Ciudad de México hora por hora, mapa de la red y pronóstico.">
+<meta name="description" content="Demo interactiva de la plataforma del bosque urbano: índice de calidad del aire hora por hora, mapa de la red, alertas y descarga de datos.">
 <meta name="theme-color" content="#0f2a1c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="BioUrban">
 <meta property="og:title" content="Plataforma demo · BioUrban">
-<meta property="og:description" content="Demo en vivo de la plataforma BioUrban: calidad del aire de la Ciudad de México hora por hora, mapa de la red y pronóstico.">
+<meta property="og:description" content="Demo interactiva de la plataforma del bosque urbano: índice de calidad del aire hora por hora, mapa de la red, alertas y descarga de datos.">
 <meta property="og:image" content="img/portada-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -23,7 +23,7 @@
   <div class="wrap nav-in">
     <a class="brand" href="index.html" aria-label="BioUrban by BIOMITECH, inicio"><img src="img/logo-biomitech.png" alt="BiomiTech"><span class="sep"></span><b>BioUrban</b></a>
     <button class="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
-    <nav class="menu" aria-label="Principal"><div class="drop"><a href="productos.html" class="on">El bosque ▾</a><div><a href="biolamp.html">BioLamp<small>Alumbrado que mide el aire</small></a><a href="bioestacion.html">BioEstación<small>Aire e información en banqueta</small></a><a href="biourban.html">Torre BioUrban<small>Tratamiento de aire en plazas</small></a><a href="productos.html">Todos los sistemas<small>Los tres, lado a lado</small></a><a href="plataforma.html">Plataforma demo<small>Calidad del aire en vivo</small></a><a href="medios.html">Galería<small>Renders, fotos y videos</small></a><a href="productos.html#biomasa">Economía circular<small>La biomasa que regresa</small></a></div></div><a href="microalgas.html" data-ancla="">Microalgas</a><a href="plataforma.html" class="on" data-ancla="">Plataforma</a><a href="soluciones.html" data-ancla="">La iniciativa</a><a href="empresa.html" data-ancla="">Empresa</a><a href="contacto.html" class="btn sm">Conversemos</a></nav>
+    <nav class="menu" aria-label="Principal"><div class="drop"><a href="productos.html" class="on">El bosque ▾</a><div><a href="biolamp.html">BioLamp<small>Alumbrado que mide el aire</small></a><a href="bioestacion.html">BioEstación<small>Aire e información en banqueta</small></a><a href="biourban.html">Torre BioUrban<small>Tratamiento de aire en plazas</small></a><a href="productos.html">Todos los sistemas<small>Los tres, lado a lado</small></a><a href="plataforma.html">Plataforma demo<small>Índice de aire, mapa y datos</small></a><a href="medios.html">Galería<small>Renders, fotos y videos</small></a><a href="productos.html#biomasa">Economía circular<small>La biomasa que regresa</small></a></div></div><a href="microalgas.html" data-ancla="">Microalgas</a><a href="plataforma.html" class="on" data-ancla="">Plataforma</a><a href="soluciones.html" data-ancla="">La iniciativa</a><a href="empresa.html" data-ancla="">Empresa</a><a href="contacto.html" class="btn sm">Conversemos</a></nav>
   </div>
 </header>
 <main id="contenido">
@@ -34,10 +34,12 @@
     <div class="crumbs"><a href="index.html">Inicio</a> / Plataforma demo</div>
     <div class="pd-tit">
       <div>
-        <span class="eyebrow">Plataforma del bosque · demo en vivo</span>
-        <h1>Calidad del aire de la Ciudad de México, hora por hora</h1>
+        <span class="eyebrow" data-modo="ejemplo">Plataforma del bosque · demo con datos de ejemplo</span>
+        <span class="eyebrow" data-modo="vivo" hidden>Plataforma del bosque · demo en vivo</span>
+        <h1 data-modo="ejemplo">Así funciona la plataforma: la calidad del aire, hora por hora</h1>
+        <h1 data-modo="vivo" hidden>Calidad del aire de la Ciudad de México, hora por hora</h1>
       </div>
-      <p class="pd-estado" id="estado"><i></i>Conectando con la fuente de datos…</p>
+      <p class="pd-estado" id="estado"><i></i>Cargando la demo…</p>
     </div>
   </div>
 </section>
@@ -74,6 +76,7 @@
 
     <div class="pd-centro">
       <div class="pd-mapa" id="mapa"></div>
+      <p class="pd-marca" data-modo="ejemplo">Datos de ejemplo</p>
       <div class="pd-tiempo">
         <button id="play" aria-label="Reproducir las 48 horas">▶</button>
         <input type="range" id="hora" min="0" max="47" value="24" aria-label="Hora">
@@ -100,7 +103,7 @@
   <div class="pd-graf">
     <div class="pd-graf-cab">
       <h4 id="g-t">PM2.5 en la ciudad · 24 h pasadas y pronóstico 24 h</h4>
-      <div class="pd-graf-ley"><span class="l-real">Ciudad, modelo CAMS</span><span class="l-pron">Pronóstico</span><span class="l-cat">Franja: categoría del índice</span><span class="l-ent">Entrada de la unidad</span><span class="l-sal">Salida de la unidad</span></div>
+      <div class="pd-graf-ley"><span class="l-real" data-modo="ejemplo">Ciudad, datos de ejemplo</span><span class="l-real" data-modo="vivo" hidden>Ciudad, modelo CAMS</span><span class="l-pron">Pronóstico</span><span class="l-cat">Franja: categoría del índice</span><span class="l-ent">Entrada de la unidad</span><span class="l-sal">Salida de la unidad</span></div>
     </div>
     <svg id="graf" viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="Serie de 48 horas del contaminante seleccionado"></svg>
     <div class="pd-tt" id="tt"></div>
@@ -109,12 +112,13 @@
   <div class="wrap pd-pie">
     <div>
       <h4>De dónde salen los datos</h4>
-      <p><b>Datos de la ciudad, en vivo:</b> los valores de la ciudad (PM2.5, PM10, NO₂, O₃ y CO) vienen del servicio de calidad del aire de Copernicus (CAMS), consultado en vivo a través de Open-Meteo y actualizado cada hora. Es un modelo atmosférico con resolución de unos 40 km, no una estación de monitoreo. Para las estaciones oficiales consulta <a href="https://www.aire.cdmx.gob.mx/" target="_blank" rel="noopener">aire.cdmx.gob.mx</a>.</p>
-      <p><b>Cómo se calcula el índice:</b> las categorías usan los intervalos de la NOM-172-SEMARNAT-2023 que aplican desde enero de 2026. Para PM2.5: buena hasta 15 µg/m³, aceptable hasta 25, mala hasta 79 y muy mala hasta 130. Como indica la norma, las partículas se evalúan con el promedio móvil ponderado de 12 horas, el CO con el promedio móvil de 8 horas, y el O₃ y el NO₂ con el promedio de una hora en ppm. El índice de la ciudad es el del contaminante en peor categoría. Aquí se calcula con cinco de los seis contaminantes de la norma (falta el SO₂) y sobre un modelo, así que es una referencia y no el índice oficial.</p>
+      <p data-modo="ejemplo"><b>Datos de la ciudad, de ejemplo:</b> en esta demo los valores de la ciudad (PM2.5, PM10, NO₂, O₃ y CO) son datos de ejemplo que se generan en tu navegador. Siguen el patrón de un día típico, con más partículas en las horas de tráfico y más ozono por la tarde, pero no son mediciones ni pronósticos. La plataforma está preparada para conectarse a una fuente de datos en vivo. Para saber cómo está el aire hoy consulta las estaciones oficiales en <a href="https://www.aire.cdmx.gob.mx/" target="_blank" rel="noopener">aire.cdmx.gob.mx</a>.</p>
+      <p data-modo="vivo" hidden><b>Datos de la ciudad, en vivo:</b> los valores de la ciudad (PM2.5, PM10, NO₂, O₃ y CO) vienen del servicio de calidad del aire de Copernicus (CAMS), consultado en vivo a través de Open-Meteo y actualizado cada hora. Es un modelo atmosférico con resolución de unos 40 km, no una estación de monitoreo. Para las estaciones oficiales consulta <a href="https://www.aire.cdmx.gob.mx/" target="_blank" rel="noopener">aire.cdmx.gob.mx</a>.</p>
+      <p><b>Cómo se calcula el índice:</b> las categorías usan los intervalos de la NOM-172-SEMARNAT-2023 que aplican desde enero de 2026. Para PM2.5: buena hasta 15 µg/m³, aceptable hasta 25, mala hasta 79 y muy mala hasta 130. Como indica la norma, las partículas se evalúan con el promedio móvil ponderado de 12 horas, el CO con el promedio móvil de 8 horas, y el O₃ y el NO₂ con el promedio de una hora en ppm. El índice de la ciudad es el del contaminante en peor categoría. Aquí se calcula con cinco de los seis contaminantes de la norma (falta el SO₂) <span data-modo="ejemplo">y sobre datos de ejemplo, así que muestra el método y no el índice oficial.</span><span data-modo="vivo" hidden>y sobre un modelo, así que es una referencia y no el índice oficial.</span></p>
       <p><b>Datos simulados:</b> la ubicación de las unidades BioUrban, la variación entre colonias y las lecturas de entrada y salida de cada unidad son una simulación para mostrar cómo funcionará la plataforma. No son mediciones.</p>
     </div>
     <div class="pd-acc">
-      <button class="btn" id="csv">Descargar los datos de la ciudad (CSV)</button>
+      <button class="btn" id="csv"><span data-modo="ejemplo">Descargar los datos de ejemplo (CSV)</span><span data-modo="vivo" hidden>Descargar los datos de la ciudad (CSV)</span></button>
       <a class="btn linea" href="soluciones.html">Conocer la iniciativa</a>
     </div>
   </div>

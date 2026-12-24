@@ -6,6 +6,10 @@
 .pd-estado i{width:8px;height:8px;border-radius:50%;background:#bbb}
 .pd-estado.ok i{background:#2f9e4c;box-shadow:0 0 0 4px rgba(47,158,76,.18);animation:pdpulso 2s infinite}
 .pd-estado.no i{background:#e0362c}
+[data-modo][hidden]{display:none!important}
+.pd-estado.ej{color:#111}.pd-estado.ej i{background:#f08a24;border-radius:0}
+.pd-marca{position:absolute;right:12px;top:12px;z-index:2;margin:0;padding:7px 10px;background:#111;color:#fff;font:500 11px/1 "Plex",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+.pd-marca::before{content:"";display:inline-block;width:7px;height:7px;background:#f08a24;margin-right:8px}
 @keyframes pdpulso{50%{box-shadow:0 0 0 8px rgba(47,158,76,0)}}
 .pd{background:#f6f6f3;padding:0 0 60px}
 .pd-app{display:grid;grid-template-columns:290px 1fr 310px;min-height:640px;border-bottom:1px solid #e2e2de}

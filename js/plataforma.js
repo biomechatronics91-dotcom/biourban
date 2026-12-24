@@ -1,6 +1,15 @@
-// Plataforma BioUrban (demo). Datos de ciudad reales: CAMS vía Open-Meteo. Unidades y variación local: simulación.
+// Plataforma BioUrban (demo). Datos de ciudad: de ejemplo o en vivo (CAMS vía Open-Meteo), según el interruptor EN_VIVO. Unidades y variación local: simulación.
 (function () {
   'use strict';
+  // ======================= INTERRUPTOR DE DATOS =======================
+  // false: la plataforma muestra DATOS DE EJEMPLO generados en el navegador y no consulta ninguna fuente externa.
+  // true:  consulta en vivo el modelo CAMS de Copernicus a través de Open-Meteo.
+  // Está en false desde el 24/12/2026 porque el plan gratuito de Open-Meteo solo permite uso no comercial.
+  // Para volver a datos en vivo basta poner true y publicar: los textos de plataforma.html marcados con data-modo
+  // cambian solos. Si la fuente pasa a ser otra o de paga, su dirección va en la función cargar().
+  // Al cambiarlo, actualizar también lo que el agente de IA sabe de la plataforma (agente/src/conocimiento.js).
+  var EN_VIVO = false;
+  // =====================================================================
   var CENTRO = [19.42, -99.13];
   // Índice AIRE Y SALUD según la NOM-172-SEMARNAT-2023 (DOF 25/01/2024), con los intervalos que aplican desde enero de 2026.
   // esc: límite superior de Buena, Aceptable, Mala y Muy mala, en la unidad del índice (ui).
@@ -109,9 +118,14 @@
     for (var h = -36; h < 24; h++) {
       var f = new Date(ahora.getTime() + h * 3600e3), x = f.getHours();
       t.push(f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0') + 'T' + String(f.getHours()).padStart(2, '0') + ':00');
-      var p = 18 + 22 * Math.exp(-Math.pow((x - 8) / 2.5, 2)) + 10 * Math.exp(-Math.pow((x - 20) / 3, 2));
-      d.pm2_5.push(p); d.pm10.push(p * 1.7); d.nitrogen_dioxide.push(25 + p * 1.2);
-      d.ozone.push(30 + 110 * Math.exp(-Math.pow((x - 15) / 3, 2))); d.carbon_monoxide.push(500 + p * 25);
+      // Patrón de un día típico (tráfico de la mañana y de la noche, ozono por la tarde) con una variación suave
+      // entre horas y entre días. Depende solo de la fecha y la hora, así que no salta al recargar la página.
+      var H = Math.floor(f.getTime() / 3600e3), dia = Math.floor((H - 6) / 24);
+      var vd = 1 + 0.22 * Math.sin(dia * 1.7 + 0.6), vh = 1 + 0.07 * Math.sin(H * 0.9) + 0.05 * Math.sin(H * 0.37 + 1);
+      var p = (16 + 22 * Math.exp(-Math.pow((x - 8) / 2.5, 2)) + 11 * Math.exp(-Math.pow((x - 20) / 3, 2))) * vd * vh;
+      var sol = 1 + 0.25 * Math.sin(dia * 2.3 + 2);
+      d.pm2_5.push(Math.round(p * 10) / 10); d.pm10.push(Math.round(p * (1.6 + 0.15 * Math.sin(H * 0.5)) * 10) / 10); d.nitrogen_dioxide.push(Math.round((22 + p * 1.25) * 10) / 10);
+      d.ozone.push(Math.round((28 + 105 * sol * Math.exp(-Math.pow((x - 15) / 3, 2))) * (1 + 0.05 * Math.sin(H * 0.6 + 2)) * 10) / 10); d.carbon_monoxide.push(Math.round(480 + p * 26));
     }
     return armar(t, d, 12, 24);
   }
@@ -207,13 +221,13 @@
     hit.onclick = function (ev) { var r = $('graf').getBoundingClientRect(), i = Math.round(((ev.clientX - r.left) / r.width * W - ml) / ((W - ml - 8) / (n - 1))); estado.h = Math.max(0, Math.min(n - 1, i)); $('hora').value = estado.h; pintar(); };
   }
   function alertas() {
-    var D = estado.datos, a = [];
+    var D = estado.datos, a = [], fp = estado.real ? 'Pronóstico CAMS' : 'Pronóstico de ejemplo';
     var picos = [];
     for (var i = D.ahora; i < D.time.length; i++) if (cat(0, D.b.pm2_5[i]) >= 2) picos.push(i);
-    if (picos.length) a.push(['r', 'Pronóstico: PM2.5 en nivel ' + CAT[cat(0, D.b.pm2_5[picos[0]])].toLowerCase() + ' desde ' + hora(D.time[picos[0]]), 'Pronóstico CAMS']);
+    if (picos.length) a.push(['r', 'Pronóstico: PM2.5 en categoría ' + CAT[cat(0, D.b.pm2_5[picos[0]])].toLowerCase() + ' desde ' + hora(D.time[picos[0]]), fp]);
     var o = D.b.ozone.slice(D.ahora), om = Math.max.apply(null, o), oi = o.indexOf(om) + D.ahora, oc = cat(3, om);
-    a.push([oc >= 2 ? 'r' : oc === 1 ? 'a' : 'v', 'Máximo de ozono previsto: ' + om.toFixed(3) + ' ppm, nivel ' + CAT[oc].toLowerCase() + ', a las ' + D.time[oi].slice(11, 13) + ' h', 'Pronóstico CAMS']);
-    if (!picos.length) a.push(['v', 'Sin episodios de PM2.5 previstos en las próximas 24 h', 'Pronóstico CAMS']);
+    a.push([oc >= 2 ? 'r' : oc === 1 ? 'a' : 'v', 'Máximo de ozono previsto: ' + om.toFixed(3) + ' ppm, categoría ' + CAT[oc].toLowerCase() + ', a las ' + D.time[oi].slice(11, 13) + ' h', fp]);
+    if (!picos.length) a.push(['v', 'Sin episodios de PM2.5 previstos en las próximas 24 h', fp]);
     U.filter(function (u) { return !u.senal; }).slice(0, 2).forEach(function (u) { a.push(['a', u.nom + ': sin señal desde hace 2 h', 'Simulación']); });
     U.filter(function (u) { return u.tipo === 'torre' && u.cultivo !== 'saludable'; }).slice(0, 1).forEach(function (u) { a.push(['a', u.nom + ': cultivo en ajuste de nutrientes', 'Simulación']); });
     $('alertas').innerHTML = a.map(function (x) { return '<li class="' + x[0] + '"><i></i><span>' + x[1] + '<small>' + x[2] + '</small></span></li>'; }).join('');
@@ -235,16 +249,19 @@
   $('csv').addEventListener('click', function () {
     var D = estado.datos, filas = ['hora_local,' + VARS.map(function (v) { return v.k + '_ugm3'; }).join(',') + ',' + VARS.map(function (v) { return v.k + '_base_' + (v.ui === 'ppm' ? 'ppm' : 'ugm3'); }).join(',') + ',categoria_indice,tipo'];
     D.time.forEach(function (t, i) { filas.push(t + ',' + VARS.map(function (v) { return D.d[v.k][i]; }).join(',') + ',' + VARS.map(function (v) { return D.b[v.k][i].toFixed(v.dec); }).join(',') + ',' + CAT[indice(i).c] + ',' + (i <= D.ahora ? 'registro' : 'pronostico')); });
-    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([filas.join('\n') + '\n# Fuente: Copernicus CAMS via Open-Meteo. Punto: ' + CENTRO.join(',') + (estado.real ? '' : ' (DATOS DE EJEMPLO, sin conexion)') + '\n# Columnas _base: concentracion base del indice (PM: promedio movil ponderado de 12 h por el factor de ajuste; CO: promedio movil de 8 h; NO2 y O3: promedio de 1 h en ppm).\n# categoria_indice: intervalos de la NOM-172-SEMARNAT-2023 que aplican desde enero de 2026, con cinco de sus seis contaminantes (sin SO2). Referencia sobre un modelo, no es el indice oficial.'], { type: 'text/csv' }));
-    a.download = 'biourban-cdmx-calidad-aire.csv'; a.click();
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([filas.join('\n') + '\n# ' + (estado.real ? 'Fuente: Copernicus CAMS via Open-Meteo. Punto: ' + CENTRO.join(',') : 'DATOS DE EJEMPLO generados por la demo. No son mediciones ni pronosticos reales.') + '\n# Columnas _base: concentracion base del indice (PM: promedio movil ponderado de 12 h por el factor de ajuste; CO: promedio movil de 8 h; NO2 y O3: promedio de 1 h en ppm).\n# categoria_indice: intervalos de la NOM-172-SEMARNAT-2023 que aplican desde enero de 2026, con cinco de sus seis contaminantes (sin SO2). ' + (estado.real ? 'Referencia sobre un modelo, no es el indice oficial.' : 'Muestra el metodo sobre datos de ejemplo, no es el indice oficial.')], { type: 'text/csv' }));
+    a.download = estado.real ? 'biourban-cdmx-calidad-aire.csv' : 'biourban-demo-datos-de-ejemplo.csv'; a.click();
   });
 
   function iniciar(D, real) {
     estado.datos = D; estado.h = D.ahora; estado.real = real;
     $('hora').max = D.time.length - 1; $('hora').value = D.ahora;
-    var e = $('estado'); e.className = 'pd-estado ' + (real ? 'ok' : 'no');
-    e.innerHTML = '<i></i>' + (real ? 'En vivo · Copernicus CAMS vía Open-Meteo · actualizado ' + D.time[D.ahora].slice(11, 16) + ' h' : 'Sin conexión con la fuente: se muestran datos de ejemplo');
+    var e = $('estado'); e.className = 'pd-estado ' + (real ? 'ok' : EN_VIVO ? 'no' : 'ej');
+    e.innerHTML = '<i></i>' + (real ? 'En vivo · Copernicus CAMS vía Open-Meteo · actualizado ' + D.time[D.ahora].slice(11, 16) + ' h' : EN_VIVO ? 'Sin conexión con la fuente: se muestran datos de ejemplo' : 'Datos de ejemplo · no son mediciones reales');
+    // Los textos de la página tienen dos versiones (data-modo="vivo" y data-modo="ejemplo"): se muestra la que corresponde a los datos en pantalla.
+    [].forEach.call(document.querySelectorAll('[data-modo]'), function (n) { n.hidden = (n.getAttribute('data-modo') === 'vivo') !== real; });
     pintar();
   }
-  cargar().then(function (D) { iniciar(D, true); }).catch(function () { iniciar(ejemplo(), false); });
+  if (EN_VIVO) cargar().then(function (D) { iniciar(D, true); }).catch(function () { iniciar(ejemplo(), false); });
+  else iniciar(ejemplo(), false);
 })();
