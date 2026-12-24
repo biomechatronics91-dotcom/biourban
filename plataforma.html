@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plataforma y red CDMX · BioUrban</title>
-<meta name="description" content="Plataforma de datos de calidad del aire y despliegue de la red en Ciudad de México.">
+<title>Plataforma demo · BioUrban</title>
+<meta name="description" content="Demo en vivo de la plataforma BioUrban: calidad del aire de la Ciudad de México hora por hora, mapa de la red y pronóstico.">
 <meta name="theme-color" content="#0f2a1c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="BioUrban">
-<meta property="og:title" content="Plataforma y red CDMX · BioUrban">
-<meta property="og:description" content="Plataforma de datos de calidad del aire y despliegue de la red en Ciudad de México.">
-<meta property="og:image" content="img/cdmx-pm25.jpg">
+<meta property="og:title" content="Plataforma demo · BioUrban">
+<meta property="og:description" content="Demo en vivo de la plataforma BioUrban: calidad del aire de la Ciudad de México hora por hora, mapa de la red y pronóstico.">
+<meta property="og:image" content="img/portada-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="img/cdmx-pm25.jpg">
+<link rel="preload" as="image" href="img/portada-poster.jpg">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -23,93 +23,101 @@
   <div class="wrap nav-in">
     <a class="brand" href="index.html" aria-label="BioUrban by BIOMITECH, inicio"><img src="img/logo-biomitech.png" alt="BiomiTech"><span class="sep"></span><b>BioUrban</b></a>
     <button class="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
-    <nav class="menu" aria-label="Principal"><div class="drop"><a href="productos.html" class="on">Productos ▾</a><div><a href="biolamp.html">BioLamp<small>Alumbrado que mide el aire</small></a><a href="bioestacion.html">BioEstación<small>Aire e información en banqueta</small></a><a href="biourban.html">Torre BioUrban<small>Tratamiento de aire en plazas</small></a><a href="productos.html">Todos los productos<small>Los tres, lado a lado</small></a><a href="plataforma.html">Plataforma y CDMX<small>Datos y mapa de la red</small></a><a href="medios.html">Galería<small>Renders, fotos y videos</small></a><a href="productos.html#biomasa">Biofertilizantes y pigmentos<small>Línea de biomasa, en desarrollo</small></a></div></div><a href="microalgas.html" data-ancla="">Microalgas</a><a href="soluciones.html" data-ancla="">Para quién</a><a href="plataforma.html" class="on" data-ancla="">Plataforma</a><a href="empresa.html" data-ancla="">Empresa</a><a href="contacto.html" class="btn sm">Solicita un piloto</a></nav>
+    <nav class="menu" aria-label="Principal"><div class="drop"><a href="productos.html" class="on">Productos ▾</a><div><a href="biolamp.html">BioLamp<small>Alumbrado que mide el aire</small></a><a href="bioestacion.html">BioEstación<small>Aire e información en banqueta</small></a><a href="biourban.html">Torre BioUrban<small>Tratamiento de aire en plazas</small></a><a href="productos.html">Todos los productos<small>Los tres, lado a lado</small></a><a href="plataforma.html">Plataforma demo<small>Calidad del aire en vivo</small></a><a href="medios.html">Galería<small>Renders, fotos y videos</small></a><a href="productos.html#biomasa">Biofertilizantes y pigmentos<small>Línea de biomasa, en desarrollo</small></a></div></div><a href="microalgas.html" data-ancla="">Microalgas</a><a href="soluciones.html" data-ancla="">Para quién</a><a href="plataforma.html" class="on" data-ancla="">Plataforma</a><a href="empresa.html" data-ancla="">Empresa</a><a href="contacto.html" class="btn sm">Solicita un piloto</a></nav>
   </div>
 </header>
 <main id="contenido">
-<section class="page-hero viva">
-  <img src="img/cdmx-pm25.jpg" alt="" aria-hidden="true" style="opacity:.4">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/plataforma.css">
+<section class="pd-cab">
   <div class="wrap">
-    <div class="crumbs"><a href="index.html">Inicio</a> / Plataforma y red CDMX</div>
-    <span class="eyebrow">Plataforma y red CDMX</span>
-    <h1>Una red que mide el aire cuadra por cuadra</h1>
-    <p class="lead">Ciudad de México es el primer mercado: ahí están el socio de publicidad exterior, el diagnóstico ambiental con datos oficiales y la simulación de la red.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap split">
-    <div class="rv">
-      <span class="eyebrow">Plataforma de datos</span>
-      <h2>Todo el mobiliario, en un solo tablero</h2>
-      <p>Cada pieza envía sus mediciones a la plataforma BioUrban por celular o LoRa. La ciudad ve el estado del aire en tiempo real, el estado del cultivo y las alertas del botón de auxilio.</p>
-      <ul class="checks">
-        <li>Calibración contra el Sistema de Monitoreo Atmosférico (SIMAT)</li>
-        <li>Datos de calidad del aire abiertos para la ciudad</li>
-        <li>Sin datos personales ni biométricos</li>
-      </ul>
-    </div>
-    <figure class="media rv"><img src="img/plataforma-mapa.jpg" alt="Tablero de la plataforma con mapa de calidad del aire de Ciudad de México"></figure>
-  </div>
-  <div class="wrap">
-    <div class="gallery" style="margin-top:32px;grid-template-columns:1fr 1fr">
-      <a href="img/plataforma-tablero.jpg" data-cap="Tablero de la plataforma, visualización"><img src="img/plataforma-tablero.jpg" alt="Tablero de la plataforma" loading="lazy"><span>Tablero</span></a>
-      <a href="img/plataforma-centro.jpg" data-cap="Centro de control, visualización"><img src="img/plataforma-centro.jpg" alt="Centro de control" loading="lazy"><span>Centro de control</span></a>
+    <div class="crumbs"><a href="index.html">Inicio</a> / Plataforma demo</div>
+    <div class="pd-tit">
+      <div>
+        <span class="eyebrow">Plataforma BioUrban · demo en vivo</span>
+        <h1>Calidad del aire de la Ciudad de México, hora por hora</h1>
+      </div>
+      <p class="pd-estado" id="estado"><i></i>Conectando con la fuente de datos…</p>
     </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap split">
-    <div class="rv">
-      <span class="eyebrow">Despliegue</span>
-      <h2>Una sola red en tres capas</h2>
-      <div class="layers">
-        <div class="layer"><div><h3>BioLamp</h3><p>Forma la malla fina de medición en calles y parques.</p></div></div>
-        <div class="layer"><div><h3>BioEstación</h3><p>Ocupa banquetas y paraderos de alto tráfico peatonal, donde la publicidad paga la red.</p></div></div>
-        <div class="layer"><div><h3>Torre BioUrban</h3><p>Se coloca en plazas, CETRAM, accesos de Metro y explanadas, donde reduce la exposición de más gente.</p></div></div>
+<section class="pd">
+  <div class="pd-app">
+    <aside class="pd-izq">
+      <div class="pd-ind" id="ind">
+        <small id="ind-t">Índice de la ciudad</small>
+        <div class="v"><b id="ind-v">--</b><span>µg/m³ PM2.5</span></div>
+        <h3 id="ind-c">--</h3>
+        <p id="ind-r"></p>
+      </div>
+      <div class="pd-vars" id="vars"></div>
+      <div class="pd-bloque">
+        <h4>Contaminante en el mapa</h4>
+        <div class="pd-seg" id="seg"></div>
+      </div>
+      <div class="pd-bloque">
+        <h4>Capas</h4>
+        <label><input type="checkbox" id="c-calor" checked> Capa de concentración</label>
+        <label><input type="checkbox" id="c-torre" checked> <i class="m-torre"></i>Torres BioUrban</label>
+        <label><input type="checkbox" id="c-lamp" checked> <i class="m-lamp"></i>BioLamp</label>
+        <label><input type="checkbox" id="c-est" checked> <i class="m-est"></i>BioEstación</label>
+      </div>
+      <div class="pd-bloque">
+        <h4>Escala</h4>
+        <div class="pd-esc"><i style="background:#6bbf59"></i><i style="background:#f2d43d"></i><i style="background:#f08a24"></i><i style="background:#e0362c"></i><i style="background:#8e3a8f"></i></div>
+        <div class="pd-esc2"><span>Buena</span><span>Aceptable</span><span>Mala</span><span>Muy mala</span><span>Extr.</span></div>
+      </div>
+    </aside>
+
+    <div class="pd-centro">
+      <div class="pd-mapa" id="mapa"></div>
+      <div class="pd-tiempo">
+        <button id="play" aria-label="Reproducir las 48 horas">▶</button>
+        <input type="range" id="hora" min="0" max="47" value="24" aria-label="Hora">
+        <output id="hora-t">--</output>
       </div>
     </div>
-    <figure class="media rv"><img src="img/cdmx-zonas.jpg" alt="Mapa esquemático de las 10 zonas prioritarias de CDMX" style="background:#fff"><figcaption style="padding:10px 14px">10 zonas prioritarias del diagnóstico ambiental (SEDEMA, INEGI, inventario ZMVM 2020).</figcaption></figure>
-  </div>
-</section>
 
-<section class="dark">
-  <div class="wrap">
-    <div class="rv narrow"><span class="eyebrow">Simulación Biomitech Intelligence CDMX</span><h2>100 torres, 44 sensores y 30 estaciones SIMAT</h2><p class="lead">Una simulación de la red sobre el Valle de México para planear dónde colocar cada pieza. Los datos son simulados.</p></div>
-    <div class="gallery" style="margin-top:32px">
-      <a class="wide" href="img/cdmx-pm25.jpg" data-cap="PM2.5 en el Valle de México a las 9:00 (simulación)"><img src="img/cdmx-pm25.jpg" alt="Mapa de PM2.5" loading="lazy"><span>PM2.5 · 9:00</span></a>
-      <a href="img/cdmx-ozono.jpg" data-cap="Ozono a las 15:00 (simulación)"><img src="img/cdmx-ozono.jpg" alt="Mapa de ozono" loading="lazy"><span>Ozono · 15:00</span></a>
-      <a href="img/cdmx-cobertura.jpg" data-cap="Cobertura de monitoreo de la red (simulación)"><img src="img/cdmx-cobertura.jpg" alt="Cobertura de monitoreo" loading="lazy"><span>Cobertura de monitoreo</span></a>
-      <a href="img/cdmx-indios-verdes.jpg" data-cap="Zona Indios Verdes (simulación)"><img src="img/cdmx-indios-verdes.jpg" alt="Zona Indios Verdes" loading="lazy"><span>Indios Verdes</span></a>
-      <a href="img/cdmx-reforma.jpg" data-cap="Corredor Reforma, NO₂ a las 20:00 (simulación)"><img src="img/cdmx-reforma.jpg" alt="Corredor Reforma" loading="lazy"><span>Corredor Reforma · NO₂</span></a>
+    <aside class="pd-der">
+      <div class="pd-ficha" id="ficha">
+        <h4>Unidad seleccionada</h4>
+        <p class="pd-vacio">Toca una unidad en el mapa para ver su entrada y salida.</p>
+      </div>
+      <div class="pd-bloque">
+        <h4>Alertas</h4>
+        <ul class="pd-alertas" id="alertas"></ul>
+      </div>
+      <div class="pd-bloque">
+        <h4>Red</h4>
+        <div class="pd-red" id="red"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pd-graf">
+    <div class="pd-graf-cab">
+      <h4 id="g-t">PM2.5 en la ciudad · 24 h pasadas y pronóstico 24 h</h4>
+      <div class="pd-graf-ley"><span class="l-real">Ciudad, modelo CAMS</span><span class="l-pron">Pronóstico</span><span class="l-ent">Entrada de la unidad</span><span class="l-sal">Salida de la unidad</span></div>
+    </div>
+    <svg id="graf" viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="Serie de 48 horas del contaminante seleccionado"></svg>
+    <div class="pd-tt" id="tt"></div>
+  </div>
+
+  <div class="wrap pd-pie">
+    <div>
+      <h4>De dónde salen los datos</h4>
+      <p><b>Datos de la ciudad, en vivo:</b> los valores de la ciudad (PM2.5, PM10, NO₂, O₃ y CO) vienen del servicio de calidad del aire de Copernicus (CAMS), consultado en vivo a través de Open-Meteo y actualizado cada hora. Es un modelo atmosférico con resolución de unos 40 km, no una estación de monitoreo. Para las estaciones oficiales consulta <a href="https://www.aire.cdmx.gob.mx/" target="_blank" rel="noopener">aire.cdmx.gob.mx</a>.</p>
+      <p><b>Datos simulados:</b> la ubicación de las unidades BioUrban, la variación entre colonias y las lecturas de entrada y salida de cada unidad son una simulación para mostrar cómo funcionará la plataforma. No son mediciones.</p>
+    </div>
+    <div class="pd-acc">
+      <button class="btn" id="csv">Descargar los datos de la ciudad (CSV)</button>
+      <a class="btn linea" href="contacto.html">Solicitar acceso al piloto</a>
     </div>
   </div>
 </section>
-
-<section>
-  <div class="wrap">
-    <div class="viewer rv">
-      <div class="viewer-head"><h3>Mapa interactivo de la red (simulación)</h3><a href="visores/red-cdmx.html" target="_blank" rel="noopener" class="btn sm light">Pantalla completa</a></div>
-      <iframe src="visores/red-cdmx.html" title="Mapa interactivo de la red BioUrban en CDMX" loading="lazy" style="height:700px"></iframe>
-    </div>
-    <p class="note">Datos simulados con fines de planeación.</p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="g3">
-      <div class="card rv"><span class="eyebrow">Piloto 001</span><h3>Sala de CETRAM</h3><p class="muted">Propuesta con meta medible: bajar 50 % el PM2.5 en una sala de espera.</p></div>
-      <div class="card rv"><span class="eyebrow">Socio</span><h3>Global Vía Pública</h3><p class="muted">Acuerdo Marco como canal de fabricación, instalación y venta de publicidad para BioEstación y torre BioUrban.</p></div>
-      <div class="card rv"><span class="eyebrow">Autoridades</span><h3>Con quién trabajamos</h3><p class="muted">SEDEMA (monitoreo), SEMOVI y STC (ubicaciones), C5 (botón de auxilio), alcaldías y Protección Civil.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap"><video class="v rv" src="video/recorrido-biourban.mp4" controls preload="metadata" poster="img/cdmx-cobertura.jpg"></video><p class="note">Recorrido virtual por la red BioUrban en Ciudad de México.</p></div>
-</section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/plataforma.js"></script>
 </main>
 <footer>
   <div class="wrap">
@@ -119,7 +127,7 @@
         <p>Mobiliario urbano que respira: BioLamp, BioEstación y torre BioUrban. Marca de BIOMITECH, S.A. de C.V. Torre instalada en 8 sitios; BioUrban 3 en diseño.</p>
       </div>
       <div><h4>Los productos</h4><a href="microalgas.html">Cómo funciona</a><a href="microalgas.html">Microalgas</a><a href="biolamp.html">BioLamp</a><a href="bioestacion.html">BioEstación</a><a href="biourban.html">Torre BioUrban</a><a href="productos.html">Todos los productos</a></div>
-      <div><h4>Empresa</h4><a href="empresa.html">Trayectoria</a><a href="soluciones.html">Soluciones por cliente</a><a href="plataforma.html">Plataforma y CDMX</a><a href="empresa.html">Empresa</a></div>
+      <div><h4>Empresa</h4><a href="empresa.html">Trayectoria</a><a href="soluciones.html">Soluciones por cliente</a><a href="plataforma.html">Plataforma demo</a><a href="empresa.html">Empresa</a></div>
       <div><h4>Ayuda</h4><a href="contacto.html">Contacto</a><a href="contacto.html#faq">Preguntas frecuentes</a><a href="fuentes.html">Fuentes y método</a><a href="medios.html">Galería y videos</a></div>
     </div>
     <div class="legal"><span>© 2026 BIOMITECH, S.A. de C.V. · BioUrban, BioLamp y BioEstación son marcas de BIOMITECH.</span><span>Sin cookies ni datos personales.</span></div>
