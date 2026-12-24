@@ -285,9 +285,29 @@
   </div>
 </section>
 
+<section class="sec gris" id="formula-e">
+  <div class="g">
+    <header class="sh"><span class="num">07</span><h2>Fórmula E y Audi</h2></header>
+    <div class="col-a">
+      <p class="lead">En febrero de 2020, antes del E-Prix de la Ciudad de México, los pilotos de Audi Sport ABT Schaeffler Daniel Abt y Lucas di Grassi visitaron BIOMITECH para conocer su tecnología de tratamiento de aire.</p>
+      <p>Audi grabó la visita y la publicó en su Media Center. Esa temporada, los pilotos del equipo visitaron en cada sede del campeonato a empresas que aportan al medio ambiente, según Audi Magazine. La revista describió el ciclo de las microalgas, que al saturarse se cosechan para biocombustibles y biofertilizantes, como «effectively a circular economy».</p>
+      <ul class="fuentes">
+        <li><a href="https://www.audi.com/en/videos/video/welcome-to-mexico-city-visiting-biomitech-4972" target="_blank" rel="noopener">Audi Media Center: Welcome to Mexico City, Visiting BiomiTech ↗</a></li>
+        <li><a href="https://magazine.audi.com.au/article/artificial-trees" target="_blank" rel="noopener">Audi Magazine Australia: Artificial trees, 10 de marzo de 2020 ↗</a></li>
+      </ul>
+    </div>
+    <a class="col-b video-ext" href="https://www.audi.com/en/videos/video/welcome-to-mexico-city-visiting-biomitech-4972" target="_blank" rel="noopener" aria-label="Ver el video oficial en Audi Media Center">
+      <span class="eti">Video oficial · Audi Media Center</span>
+      <span class="play" aria-hidden="true"></span>
+      <b>Welcome to Mexico City: Visiting BiomiTech</b>
+      <small>Publicado el 15 de febrero de 2020 · 2:43 min · en inglés. Se abre en audi.com ↗</small>
+    </a>
+  </div>
+</section>
+
 <section class="sec" id="reconocimientos">
   <div class="g">
-    <header class="sh"><span class="num">07</span><h2>Reconocimientos y prensa</h2></header>
+    <header class="sh"><span class="num">08</span><h2>Reconocimientos y prensa</h2></header>
     <p class="lead ancho">BioUrban ha sido evaluado por jurados de innovación en México, Reino Unido y América Latina, y lo han cubierto medios nacionales e internacionales.</p>
     <div class="col-a">
       <ol class="premios">
@@ -339,6 +359,13 @@
 // aparición suave y trazo del diagrama al llegar
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ok'); io.unobserve(e.target); } }), { threshold: .08 });
 document.querySelectorAll('.sec,.hero,.cierre,.diagrama').forEach((s) => io.observe(s));
+// video del vuelo: solo en pantallas grandes, sin ahorro de datos ni movimiento reducido; entra con fundido sobre las imágenes
+const vid = document.querySelector('.cine-v');
+if (vid && innerWidth >= 800 && !matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
+  const pon = () => { vid.src = vid.dataset.src; vid.addEventListener('playing', () => { vid.classList.add('ya'); vid.parentNode.classList.add('video'); }, { once: true }); vid.play().catch(() => {}); };
+  document.readyState === 'complete' ? pon() : addEventListener('load', pon);
+  new IntersectionObserver((es) => es.forEach((e) => { if (vid.src) e.isIntersecting ? vid.play().catch(() => {}) : vid.pause(); })).observe(vid);
+}
 const cab = document.getElementById('cab'); addEventListener('scroll', () => cab.classList.toggle('borde', scrollY > 8), { passive: true });
 </script>
 </body>
