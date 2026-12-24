@@ -136,3 +136,20 @@ dt{font-size:11px;text-transform:uppercase;color:var(--g);margin-bottom:6px}dd{m
 .tablero img{aspect-ratio:auto}
 .h-fig img[src*="torre-puebla"]{object-position:37% 50%}
 .ancha.tablero img,.ancha.app img{height:auto;width:100%}
+.premios{list-style:none;margin:0;padding:0;border-top:1px solid var(--t,#111)}
+.premios li{padding:20px 0;border-bottom:1px solid #d9d9d4}
+.premios span{display:block;font:500 11px "Plex",monospace;letter-spacing:.04em;text-transform:uppercase;color:#666}
+.premios b{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em;margin:6px 0 4px}
+.premios p{margin:0 0 8px;color:#444;line-height:1.5}
+.premios a,.prensa a{color:#1f7a3a;text-decoration:none;font-size:14px}
+.premios a:hover,.prensa a:hover b{text-decoration:underline}
+#reconocimientos .col-b img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:78% 50%}
+.prensa{grid-column:1/13;margin-top:56px}
+.prensa ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #111}
+.prensa li{border-bottom:1px solid #d9d9d4}
+.prensa li:nth-child(3n+1),.prensa li:nth-child(3n+2){border-right:1px solid #d9d9d4}
+.prensa a{display:block;padding:18px 18px 18px 0;color:#111}
+.prensa li:nth-child(3n+2) a,.prensa li:nth-child(3n) a{padding-left:18px}
+.prensa b{display:block;font-size:15px;margin-bottom:4px;color:#1f7a3a}
+.prensa span{font-size:14px;color:#444;line-height:1.45}
+@media(max-width:800px){.prensa ul{grid-template-columns:1fr}.prensa li{border-right:0!important}.prensa li a{padding-left:0!important}#reconocimientos .col-b{margin-top:36px}}
