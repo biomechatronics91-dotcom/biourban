@@ -132,3 +132,5 @@ dt{font-size:11px;text-transform:uppercase;color:var(--g);margin-bottom:6px}dd{m
 .tablero{margin-top:64px}.acc-datos{grid-column:1/13;display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 @media(prefers-reduced-motion:reduce){.grafica .s1,.grafica .s2{stroke-dashoffset:0;transition:none}.cur1,.cur2{display:none}}
 @media(max-width:800px){.flujo-datos{grid-template-columns:1fr 1fr;row-gap:24px}.flujo-datos li:nth-child(2)::after{display:none}.datos-a,.datos-b{grid-column:1/13}.datos-b{margin-top:40px}}
+.ancha.app{margin-top:56px}.ancha.app img{aspect-ratio:auto;border:0;background:#f3f3f1}
+.tablero img{aspect-ratio:auto}
