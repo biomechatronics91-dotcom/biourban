@@ -50,6 +50,7 @@
         <div class="v"><b id="ind-v">--</b><span>µg/m³ PM2.5</span></div>
         <h3 id="ind-c">--</h3>
         <p id="ind-r"></p>
+        <p class="pd-ind-b" id="ind-b"></p>
       </div>
       <div class="pd-vars" id="vars"></div>
       <div class="pd-bloque">
@@ -67,6 +68,7 @@
         <h4>Escala</h4>
         <div class="pd-esc"><i style="background:#6bbf59"></i><i style="background:#f2d43d"></i><i style="background:#f08a24"></i><i style="background:#e0362c"></i><i style="background:#8e3a8f"></i></div>
         <div class="pd-esc2"><span>Buena</span><span>Aceptable</span><span>Mala</span><span>Muy mala</span><span>Extr.</span></div>
+        <p class="pd-esc3"><span id="esc-t"></span><b id="esc-n"></b></p>
       </div>
     </aside>
 
@@ -98,7 +100,7 @@
   <div class="pd-graf">
     <div class="pd-graf-cab">
       <h4 id="g-t">PM2.5 en la ciudad · 24 h pasadas y pronóstico 24 h</h4>
-      <div class="pd-graf-ley"><span class="l-real">Ciudad, modelo CAMS</span><span class="l-pron">Pronóstico</span><span class="l-ent">Entrada de la unidad</span><span class="l-sal">Salida de la unidad</span></div>
+      <div class="pd-graf-ley"><span class="l-real">Ciudad, modelo CAMS</span><span class="l-pron">Pronóstico</span><span class="l-cat">Franja: categoría del índice</span><span class="l-ent">Entrada de la unidad</span><span class="l-sal">Salida de la unidad</span></div>
     </div>
     <svg id="graf" viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="Serie de 48 horas del contaminante seleccionado"></svg>
     <div class="pd-tt" id="tt"></div>
@@ -108,6 +110,7 @@
     <div>
       <h4>De dónde salen los datos</h4>
       <p><b>Datos de la ciudad, en vivo:</b> los valores de la ciudad (PM2.5, PM10, NO₂, O₃ y CO) vienen del servicio de calidad del aire de Copernicus (CAMS), consultado en vivo a través de Open-Meteo y actualizado cada hora. Es un modelo atmosférico con resolución de unos 40 km, no una estación de monitoreo. Para las estaciones oficiales consulta <a href="https://www.aire.cdmx.gob.mx/" target="_blank" rel="noopener">aire.cdmx.gob.mx</a>.</p>
+      <p><b>Cómo se calcula el índice:</b> las categorías usan los intervalos de la NOM-172-SEMARNAT-2023 que aplican desde enero de 2026. Para PM2.5: buena hasta 15 µg/m³, aceptable hasta 25, mala hasta 79 y muy mala hasta 130. Como indica la norma, las partículas se evalúan con el promedio móvil ponderado de 12 horas, el CO con el promedio móvil de 8 horas, y el O₃ y el NO₂ con el promedio de una hora en ppm. El índice de la ciudad es el del contaminante en peor categoría. Aquí se calcula con cinco de los seis contaminantes de la norma (falta el SO₂) y sobre un modelo, así que es una referencia y no el índice oficial.</p>
       <p><b>Datos simulados:</b> la ubicación de las unidades BioUrban, la variación entre colonias y las lecturas de entrada y salida de cada unidad son una simulación para mostrar cómo funcionará la plataforma. No son mediciones.</p>
     </div>
     <div class="pd-acc">

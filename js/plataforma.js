@@ -2,13 +2,21 @@
 (function () {
   'use strict';
   var CENTRO = [19.42, -99.13];
+  // Índice AIRE Y SALUD según la NOM-172-SEMARNAT-2023 (DOF 25/01/2024), con los intervalos que aplican desde enero de 2026.
+  // esc: límite superior de Buena, Aceptable, Mala y Muy mala, en la unidad del índice (ui).
+  // base: concentración base que pide la norma. 'pond12' = promedio móvil ponderado de 12 h por el factor de ajuste fa;
+  // 'movil8' = promedio móvil de 8 h; 'hora' = promedio de 1 h. M: masa molar, para pasar los gases de µg/m³ a ppm.
   var VARS = [
-    { k: 'pm2_5', n: 'PM2.5', u: 'µg/m³', esc: [25, 45, 79, 147] },
-    { k: 'pm10', n: 'PM10', u: 'µg/m³', esc: [50, 75, 155, 235] },
-    { k: 'nitrogen_dioxide', n: 'NO₂', u: 'µg/m³', esc: [40, 100, 200, 400] },
-    { k: 'ozone', n: 'O₃', u: 'µg/m³', esc: [100, 140, 180, 240] },
-    { k: 'carbon_monoxide', n: 'CO', u: 'µg/m³', esc: [4000, 9000, 12000, 16000] }
+    { k: 'pm2_5', n: 'PM2.5', u: 'µg/m³', ui: 'µg/m³', esc: [15, 25, 79, 130], base: 'pond12', fa: 0.694, dec: 0 },
+    { k: 'pm10', n: 'PM10', u: 'µg/m³', ui: 'µg/m³', esc: [45, 50, 132, 213], base: 'pond12', fa: 0.714, dec: 0 },
+    { k: 'nitrogen_dioxide', n: 'NO₂', u: 'µg/m³', ui: 'ppm', esc: [0.053, 0.106, 0.16, 0.213], base: 'hora', M: 46.0055, dec: 3 },
+    { k: 'ozone', n: 'O₃', u: 'µg/m³', ui: 'ppm', esc: [0.058, 0.09, 0.135, 0.175], base: 'hora', M: 47.9982, dec: 3 },
+    { k: 'carbon_monoxide', n: 'CO', u: 'µg/m³', ui: 'ppm', esc: [5, 9, 12, 16], base: 'movil8', M: 28.0101, dec: 2 }
   ];
+  var BASE_T = { pond12: 'promedio ponderado de 12 h', movil8: 'promedio móvil de 8 h', hora: 'promedio de 1 h' };
+  // Open-Meteo entrega los gases de CAMS como razón de mezcla en masa por una densidad de aire fija (1.223803 kg/m³).
+  // Con esa misma densidad y la masa molar del aire seco (28.9647 g/mol) se recupera la razón de mezcla en ppm.
+  var A_PPM = 28.9647 / 1.223803 / 1000;
   var COL = ['#6bbf59', '#f2d43d', '#f08a24', '#e0362c', '#8e3a8f'];
   var CAT = ['Buena', 'Aceptable', 'Mala', 'Muy mala', 'Extremadamente mala'];
   var REC = [
@@ -28,6 +36,31 @@
   function factor(la, lo) { var n = 0, d = 0; F.forEach(function (f) { var w = 1 / Math.pow((f[0] - la) * (f[0] - la) + (f[1] - lo) * (f[1] - lo) + 1e-5, 1.3); n += w * f[2]; d += w; }); return n / d; }
   var semilla = 11; function R() { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; }
   function cat(v, x) { var e = VARS[v].esc; for (var i = 0; i < 4; i++) if (x <= e[i]) return i; return 4; }
+  function redondea(x, dec) { var p = Math.pow(10, dec); return Math.round(x * p + 1e-9) / p; }
+  // concentración base del índice para n horas a partir del índice a de la serie horaria s (s incluye las horas previas)
+  function bases(V, s, a, n) {
+    var out = [], i, j, x;
+    for (j = a; j < a + n; j++) {
+      if (V.base === 'pond12') {
+        var c = []; for (i = 0; i < 12 && j - i >= 0; i++) c.push(s[j - i]);
+        var mx = Math.max.apply(null, c), mn = Math.min.apply(null, c);
+        var W = Math.max(0.5, redondea(mx > 0 ? 1 - (mx - mn) / mx : 1, 2)), num = 0, den = 0;
+        for (i = 0; i < c.length; i++) { var p = Math.pow(W, i); num += c[i] * p; den += p; }
+        x = num / den * V.fa;
+      } else if (V.base === 'movil8') {
+        var t = 0, m = 0; for (i = 0; i < 8 && j - i >= 0; i++) { t += s[j - i]; m++; }
+        x = t / m * A_PPM / V.M;
+      } else x = s[j] * A_PPM / V.M;
+      out.push(redondea(x, V.dec));
+    }
+    return out;
+  }
+  // de las series completas (con horas previas) a la ventana de 48 h que se muestra, con su concentración base
+  function armar(time, full, a, ahora) {
+    var n = Math.min(48, time.length - a), d = {}, b = {};
+    VARS.forEach(function (V) { d[V.k] = full[V.k].slice(a, a + n); b[V.k] = bases(V, full[V.k], a, n); });
+    return { time: time.slice(a, a + n), d: d, b: b, ahora: Math.min(ahora, n - 1) };
+  }
   function fmt(x) { return x >= 1000 ? Math.round(x).toLocaleString('es-MX') : (x < 10 ? x.toFixed(1) : Math.round(x)); }
 
   // ---------- unidades simuladas ----------
@@ -73,43 +106,48 @@
   function ejemplo() {
     var t = [], d = {}, ahora = new Date(); ahora.setMinutes(0, 0, 0);
     VARS.forEach(function (v) { d[v.k] = []; });
-    for (var h = -24; h < 24; h++) {
+    for (var h = -36; h < 24; h++) {
       var f = new Date(ahora.getTime() + h * 3600e3), x = f.getHours();
-      t.push(f.toISOString().slice(0, 16));
+      t.push(f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0') + 'T' + String(f.getHours()).padStart(2, '0') + ':00');
       var p = 18 + 22 * Math.exp(-Math.pow((x - 8) / 2.5, 2)) + 10 * Math.exp(-Math.pow((x - 20) / 3, 2));
       d.pm2_5.push(p); d.pm10.push(p * 1.7); d.nitrogen_dioxide.push(25 + p * 1.2);
       d.ozone.push(30 + 110 * Math.exp(-Math.pow((x - 15) / 3, 2))); d.carbon_monoxide.push(500 + p * 25);
     }
-    return { time: t, d: d, ahora: 24 };
+    return armar(t, d, 12, 24);
   }
   function cargar() {
     var url = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + CENTRO[0] + '&longitude=' + CENTRO[1] +
-      '&hourly=' + VARS.map(function (v) { return v.k; }).join(',') + '&timezone=America%2FMexico_City&past_days=1&forecast_days=2';
+      '&hourly=' + VARS.map(function (v) { return v.k; }).join(',') + '&timezone=America%2FMexico_City&past_days=2&forecast_days=2';
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
       var now = new Date(), loc = new Date(now.toLocaleString('en-US', { timeZone: 'America/Mexico_City' }));
       var clave = loc.getFullYear() + '-' + String(loc.getMonth() + 1).padStart(2, '0') + '-' + String(loc.getDate()).padStart(2, '0') + 'T' + String(loc.getHours()).padStart(2, '0') + ':00';
-      var k = j.hourly.time.indexOf(clave); if (k < 0) k = 24;
-      var a = Math.max(0, k - 24), b = a + 48, d = {};
-      VARS.forEach(function (v) { d[v.k] = j.hourly[v.k].slice(a, b).map(function (x, i, arr) { return x == null ? (arr[i - 1] || 0) : x; }); });
-      return { time: j.hourly.time.slice(a, b), d: d, ahora: k - a };
+      var k = j.hourly.time.indexOf(clave); if (k < 24) k = 48;
+      var full = {};
+      VARS.forEach(function (v) { var prev = 0; full[v.k] = j.hourly[v.k].map(function (x) { if (x != null) prev = x; return prev; }); });
+      return armar(j.hourly.time, full, k - 24, 24);
     });
   }
 
   // ---------- pintar ----------
   function valor(v, h, f) { return estado.datos.d[VARS[v].k][h] * f; }
+  function base(v, h, f) { return redondea(estado.datos.b[VARS[v].k][h] * f, VARS[v].dec); }
+  // índice de la hora: el del contaminante en peor categoría (NOM-172-SEMARNAT-2023, 5.4.2)
+  function indice(h) { var m = -1, q = 0; VARS.forEach(function (V, i) { var c = cat(i, estado.datos.b[V.k][h]); if (c > m) { m = c; q = i; } }); return { c: m, v: q }; }
   function hora(t) { var p = t.split('T'), dd = p[0].split('-'); return dd[2] + '/' + dd[1] + ' ' + p[1] + ' h'; }
   function pintar() {
     var D = estado.datos, h = estado.h, v = estado.v, V = VARS[v];
-    // índice de ciudad (siempre PM2.5)
-    var pm = D.d.pm2_5[h], c = cat(0, pm);
+    // índice de la ciudad: categoría del contaminante en peor nivel; el número grande es el PM2.5 de la hora
+    var pm = D.d.pm2_5[h], I = indice(h), c = I.c, VI = VARS[I.v];
     $('ind').style.background = COL[c]; $('ind').style.color = c === 1 ? '#111' : '#fff';
     $('ind-t').textContent = (h === D.ahora ? 'Ahora' : h < D.ahora ? 'Registro' : 'Pronóstico') + ' · ' + hora(D.time[h]);
     $('ind-v').textContent = fmt(pm); $('ind-c').textContent = CAT[c]; $('ind-r').textContent = REC[c];
-    $('vars').innerHTML = VARS.map(function (x, i) { var y = D.d[x.k][h], cc = cat(i, y); return '<button data-i="' + i + '"' + (i === v ? ' class="on"' : '') + '><small>' + x.n + '</small><b>' + fmt(y) + '</b><i style="background:' + COL[cc] + '"></i></button>'; }).join('');
+    $('ind-b').textContent = 'Lo define ' + VI.n + ': ' + BASE_T[VI.base] + ', ' + D.b[VI.k][h].toFixed(VI.dec) + ' ' + VI.ui;
+    $('esc-t').textContent = 'Límites de ' + V.n + ', ' + BASE_T[V.base]; $('esc-n').textContent = V.esc.map(function (x) { return x.toFixed(V.dec); }).join(' · ') + ' ' + V.ui;
+    $('vars').innerHTML = VARS.map(function (x, i) { var y = D.d[x.k][h], cc = cat(i, D.b[x.k][h]); return '<button data-i="' + i + '"' + (i === v ? ' class="on"' : '') + '><small>' + x.n + '</small><b>' + fmt(y) + '</b><i style="background:' + COL[cc] + '"></i></button>'; }).join('');
     [].forEach.call($('vars').children, function (b) { b.onclick = function () { $('seg').children[+b.dataset.i].click(); }; });
     $('hora-t').textContent = hora(D.time[h]) + (h > D.ahora ? ' · pronóstico' : '');
     // capa
-    celdas.forEach(function (r) { r.setStyle({ fillColor: COL[cat(v, valor(v, h, r._f))] }); });
+    celdas.forEach(function (r) { r.setStyle({ fillColor: COL[cat(v, base(v, h, r._f))] }); });
     // marcadores
     U.forEach(function (u) {
       if (u.tipo === 'torre') u.m.getElement && u.m.getElement() && u.m.getElement().classList.toggle('sel', estado.sel === u);
@@ -127,7 +165,7 @@
       html += '<div><small>Salida (S2) ' + V.n + '</small><b>' + fmt(e * (1 - u.ef)) + ' <span>' + V.u + '</span></b></div>';
       html += '<div><small>Caudal de diseño</small><b>1,500 <span>m³/h</span></b></div><div><small>Cultivo</small><b class="pd-cul">' + u.cultivo + '</b></div>';
     } else {
-      html += '<div><small>Índice local</small><b>' + CAT[cat(v, e)] + '</b></div>';
+      html += '<div><small>Índice local</small><b>' + CAT[cat(v, base(v, h, u.f))] + '</b></div>';
     }
     html += '</div>';
     $('ficha').innerHTML = html;
@@ -135,15 +173,18 @@
   function grafica() {
     var D = estado.datos, v = estado.v, V = VARS[v], s = D.d[V.k], u = estado.sel, n = s.length;
     var ent = u ? s.map(function (x) { return x * u.f; }) : null, sal = u && u.tipo === 'torre' ? ent.map(function (x) { return x * (1 - u.ef); }) : null;
-    var todo = s.concat(ent || [], [V.esc[1]]), max = Math.max.apply(null, todo) * 1.12, W = 1000, H = 260, ml = 44, mb = 26, mt = 12;
+    var todo = s.concat(ent || []), max = (Math.max.apply(null, todo) || 1) * 1.12, W = 1000, H = 260, ml = 44, mb = 26, mt = 12;
     var X = function (i) { return ml + i * (W - ml - 8) / (n - 1); }, Y = function (y) { return mt + (H - mt - mb) * (1 - y / max); };
     var line = function (arr, a, b) { var p = ''; for (var i = a; i <= b; i++) p += (i === a ? 'M' : 'L') + X(i).toFixed(1) + ' ' + Y(arr[i]).toFixed(1); return p; };
     var g = '';
-    // bandas de categoría
-    var lim = [0].concat(V.esc, [max]);
-    for (var k = 0; k < 5; k++) { var y0 = Math.min(lim[k + 1], max), y1 = lim[k]; if (y1 >= max) break; g += '<rect x="' + ml + '" y="' + Y(y0) + '" width="' + (W - ml - 8) + '" height="' + (Y(y1) - Y(y0)) + '" fill="' + COL[k] + '" opacity=".09"/>'; }
+    // categoría del índice en cada hora: fondo tenue y franja al pie (de la unidad seleccionada o de la ciudad)
+    var pw = (W - ml - 8) / (n - 1), catH = function (i) { return cat(v, u ? base(v, i, u.f) : D.b[V.k][i]); };
+    for (var k = 0; k < n; k++) {
+      var x0 = Math.max(ml, X(k) - pw / 2), x1 = Math.min(W - 8, X(k) + pw / 2), cc = COL[catH(k)];
+      g += '<rect x="' + x0.toFixed(1) + '" y="' + mt + '" width="' + (x1 - x0).toFixed(1) + '" height="' + (H - mt - mb) + '" fill="' + cc + '" opacity=".1"/><rect x="' + x0.toFixed(1) + '" y="' + (H - mb - 5) + '" width="' + (x1 - x0).toFixed(1) + '" height="5" fill="' + cc + '"/>';
+    }
     // ejes
-    var st = [1,2,5,10,20,25,50,100,200,500,1000,2000,5000].find(function (q) { return max / q <= 6; }) || 10000; for (k = 0; k * st < max; k++) { var yy = k * st; g += '<line x1="' + ml + '" x2="' + (W - 8) + '" y1="' + Y(yy) + '" y2="' + Y(yy) + '" class="gl"/><text x="' + (ml - 6) + '" y="' + (Y(yy) + 4) + '" class="gy">' + fmt(yy) + '</text>'; }
+    var st = [1,2,5,10,20,25,50,100,200,500,1000,2000,5000].find(function (q) { return max / q <= 6; }) || 10000; for (k = 0; k * st < max; k++) { var yy = k * st; g += '<line x1="' + ml + '" x2="' + (W - 8) + '" y1="' + Y(yy) + '" y2="' + Y(yy) + '" class="gl"/><text x="' + (ml - 6) + '" y="' + (Y(yy) + 4) + '" class="gy">' + (yy ? fmt(yy) : '0') + '</text>'; }
     for (k = 0; k < n; k += 6) g += '<text x="' + X(k) + '" y="' + (H - 6) + '" class="gx">' + D.time[k].slice(11, 13) + ' h</text>';
     g += '<line x1="' + X(D.ahora) + '" x2="' + X(D.ahora) + '" y1="' + mt + '" y2="' + (H - mb) + '" class="g-ahora"/><text x="' + (X(D.ahora) + 5) + '" y="' + (mt + 12) + '" class="g-ahora-t">ahora</text>';
     if (ent) g += '<path d="' + line(ent, 0, n - 1) + '" class="g-ent"/>';
@@ -160,7 +201,7 @@
       var r = $('graf').getBoundingClientRect(), i = Math.round(((ev.clientX - r.left) / r.width * W - ml) / ((W - ml - 8) / (n - 1)));
       i = Math.max(0, Math.min(n - 1, i));
       tt.style.display = 'block'; tt.style.left = ((X(i) / W) * r.width) + 'px';
-      tt.innerHTML = '<b>' + hora(D.time[i]) + '</b>Ciudad: ' + fmt(s[i]) + (ent ? '<br>Entrada: ' + fmt(ent[i]) : '') + (sal ? '<br>Salida: ' + fmt(sal[i]) : '');
+      tt.innerHTML = '<b>' + hora(D.time[i]) + '</b>Ciudad: ' + fmt(s[i]) + (ent ? '<br>Entrada: ' + fmt(ent[i]) : '') + (sal ? '<br>Salida: ' + fmt(sal[i]) : '') + '<br>Índice: ' + CAT[catH(i)].toLowerCase();
     };
     hit.onmouseleave = function () { tt.style.display = 'none'; };
     hit.onclick = function (ev) { var r = $('graf').getBoundingClientRect(), i = Math.round(((ev.clientX - r.left) / r.width * W - ml) / ((W - ml - 8) / (n - 1))); estado.h = Math.max(0, Math.min(n - 1, i)); $('hora').value = estado.h; pintar(); };
@@ -168,10 +209,10 @@
   function alertas() {
     var D = estado.datos, a = [];
     var picos = [];
-    for (var i = D.ahora; i < D.time.length; i++) if (cat(0, D.d.pm2_5[i]) >= 2) picos.push(i);
-    if (picos.length) a.push(['r', 'Pronóstico: PM2.5 en nivel ' + CAT[cat(0, D.d.pm2_5[picos[0]])].toLowerCase() + ' desde ' + hora(D.time[picos[0]]), 'Pronóstico CAMS']);
-    var o = D.d.ozone.slice(D.ahora), om = Math.max.apply(null, o), oi = o.indexOf(om) + D.ahora;
-    a.push([cat(3, om) >= 1 ? 'a' : 'v', 'Máximo de ozono previsto: ' + fmt(om) + ' µg/m³ a las ' + D.time[oi].slice(11, 13) + ' h', 'Pronóstico CAMS']);
+    for (var i = D.ahora; i < D.time.length; i++) if (cat(0, D.b.pm2_5[i]) >= 2) picos.push(i);
+    if (picos.length) a.push(['r', 'Pronóstico: PM2.5 en nivel ' + CAT[cat(0, D.b.pm2_5[picos[0]])].toLowerCase() + ' desde ' + hora(D.time[picos[0]]), 'Pronóstico CAMS']);
+    var o = D.b.ozone.slice(D.ahora), om = Math.max.apply(null, o), oi = o.indexOf(om) + D.ahora, oc = cat(3, om);
+    a.push([oc >= 2 ? 'r' : oc === 1 ? 'a' : 'v', 'Máximo de ozono previsto: ' + om.toFixed(3) + ' ppm, nivel ' + CAT[oc].toLowerCase() + ', a las ' + D.time[oi].slice(11, 13) + ' h', 'Pronóstico CAMS']);
     if (!picos.length) a.push(['v', 'Sin episodios de PM2.5 previstos en las próximas 24 h', 'Pronóstico CAMS']);
     U.filter(function (u) { return !u.senal; }).slice(0, 2).forEach(function (u) { a.push(['a', u.nom + ': sin señal desde hace 2 h', 'Simulación']); });
     U.filter(function (u) { return u.tipo === 'torre' && u.cultivo !== 'saludable'; }).slice(0, 1).forEach(function (u) { a.push(['a', u.nom + ': cultivo en ajuste de nutrientes', 'Simulación']); });
@@ -192,9 +233,9 @@
     timer = setInterval(function () { estado.h = (estado.h + 1) % estado.datos.time.length; $('hora').value = estado.h; pintar(); }, 450);
   });
   $('csv').addEventListener('click', function () {
-    var D = estado.datos, filas = ['hora_local,' + VARS.map(function (v) { return v.k + '_ugm3'; }).join(',') + ',tipo'];
-    D.time.forEach(function (t, i) { filas.push(t + ',' + VARS.map(function (v) { return D.d[v.k][i]; }).join(',') + ',' + (i <= D.ahora ? 'registro' : 'pronostico')); });
-    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([filas.join('\n') + '\n# Fuente: Copernicus CAMS via Open-Meteo. Punto: ' + CENTRO.join(',') + (estado.real ? '' : ' (DATOS DE EJEMPLO, sin conexion)')], { type: 'text/csv' }));
+    var D = estado.datos, filas = ['hora_local,' + VARS.map(function (v) { return v.k + '_ugm3'; }).join(',') + ',' + VARS.map(function (v) { return v.k + '_base_' + (v.ui === 'ppm' ? 'ppm' : 'ugm3'); }).join(',') + ',categoria_indice,tipo'];
+    D.time.forEach(function (t, i) { filas.push(t + ',' + VARS.map(function (v) { return D.d[v.k][i]; }).join(',') + ',' + VARS.map(function (v) { return D.b[v.k][i].toFixed(v.dec); }).join(',') + ',' + CAT[indice(i).c] + ',' + (i <= D.ahora ? 'registro' : 'pronostico')); });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([filas.join('\n') + '\n# Fuente: Copernicus CAMS via Open-Meteo. Punto: ' + CENTRO.join(',') + (estado.real ? '' : ' (DATOS DE EJEMPLO, sin conexion)') + '\n# Columnas _base: concentracion base del indice (PM: promedio movil ponderado de 12 h por el factor de ajuste; CO: promedio movil de 8 h; NO2 y O3: promedio de 1 h en ppm).\n# categoria_indice: intervalos de la NOM-172-SEMARNAT-2023 que aplican desde enero de 2026, con cinco de sus seis contaminantes (sin SO2). Referencia sobre un modelo, no es el indice oficial.'], { type: 'text/csv' }));
     a.download = 'biourban-cdmx-calidad-aire.csv'; a.click();
   });
 
