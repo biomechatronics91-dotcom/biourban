@@ -153,3 +153,10 @@ dt{font-size:11px;text-transform:uppercase;color:var(--g);margin-bottom:6px}dd{m
 .prensa b{display:block;font-size:15px;margin-bottom:4px;color:#1f7a3a}
 .prensa span{font-size:14px;color:#444;line-height:1.45}
 @media(max-width:800px){.prensa ul{grid-template-columns:1fr}.prensa li{border-right:0!important}.prensa li a{padding-left:0!important}#reconocimientos .col-b{margin-top:36px}}
+
+/* bosque: las tres funciones */
+.capas{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.capas a{text-decoration:none;border-top:2px solid var(--v);padding-top:16px}.capas span{font:500 12px "Plex Mono",monospace;color:var(--v);letter-spacing:.04em}
+.capas b{display:block;font-size:20px;font-weight:600;letter-spacing:-.015em;margin:10px 0 6px}.capas a:hover b{color:var(--v)}.capas p{margin:0;font-size:15px}
+@media(max-width:800px){.capas{grid-template-columns:1fr}}
+nav a{white-space:nowrap}
