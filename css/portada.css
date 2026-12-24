@@ -135,3 +135,4 @@ dt{font-size:11px;text-transform:uppercase;color:var(--g);margin-bottom:6px}dd{m
 .ancha.app{margin-top:56px}.ancha.app img{aspect-ratio:auto;border:0;background:#f3f3f1}
 .tablero img{aspect-ratio:auto}
 .h-fig img[src*="torre-puebla"]{object-position:37% 50%}
+.ancha.tablero img,.ancha.app img{height:auto;width:100%}
