@@ -210,3 +210,56 @@ body.portada #cab:not(.borde){background:transparent;-webkit-backdrop-filter:non
 .video-ext .aros{position:absolute;top:28px;left:28px;width:92px;height:32px;color:#fff}.video-ext .aros+.eti{top:78px}
 .nota-marca{font-size:12.5px;line-height:1.5;color:var(--t3,#6b736d);margin:16px 0 0;max-width:46ch}
 @media(max-width:800px){.video-ext{min-height:360px;padding:22px}.video-ext .aros{left:22px;right:auto;top:22px;width:74px;height:26px}.video-ext .eti{top:62px;left:22px}.video-ext .play{width:68px;height:68px;margin:-46px 0 0 -34px}}
+/* ciclo del carbono: anillo animado con cinco pasos sincronizados (lo genera src/ciclo-carbono.js) */
+.carbono{grid-column:1/13;margin:0 0 64px;padding:clamp(18px,3vw,44px);border:1px solid var(--l);background:#fff;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,4vw,56px);align-items:center}
+.carbono-anillo{position:relative}.carbono svg{display:block;width:100%;height:auto;overflow:visible}
+.carbono figcaption{grid-column:1/3;margin-top:28px;padding-top:16px;border-top:1px solid var(--l);max-width:none}
+.carbono text{font-family:"Inter",sans-serif;text-anchor:middle}.carbono text.izq{text-anchor:start}.carbono text.der{text-anchor:end}
+.carbono .pista{fill:none;stroke:var(--l);stroke-width:1.5}
+.carbono .arco{fill:none;stroke:var(--v);stroke-width:3;stroke-linecap:round;opacity:.28}
+.carbono.js .arco{stroke-dasharray:146;stroke-dashoffset:146;opacity:0;transition:opacity .45s,stroke-dashoffset 0s .45s}
+.carbono.js .arco.on{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.7,.2,1),opacity .2s}
+.carbono .punta{fill:#b4b4b0;transition:fill .4s}.carbono .punta.on{fill:var(--v)}
+.carbono .nodo{cursor:pointer}.carbono .nodo circle{fill:#fff;stroke:var(--t);stroke-width:1.3;transition:fill .4s,stroke .4s}
+.carbono .nodo text{font:500 14px "Plex Mono",monospace;letter-spacing:.04em;fill:var(--t);transition:fill .4s}
+.carbono .nodo.on circle{fill:var(--v);stroke:var(--v)}.carbono .nodo.on text{fill:#fff}
+.carbono .nodo .halo{fill:none;stroke:var(--v);stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center}
+.carbono.corre .nodo.on .halo{animation:halo 2.2s ease-out infinite}
+@keyframes halo{from{transform:scale(1);opacity:.7}to{transform:scale(1.42);opacity:0}}
+.carbono .r1{font-size:16px;font-weight:600;letter-spacing:-.01em;fill:var(--t);transition:fill .4s}.carbono .r2{font-size:13px;fill:var(--g)}
+.carbono .rot.on .r1{fill:var(--v)}
+.carbono .mini{font:500 11px "Plex Mono",monospace;letter-spacing:.04em;fill:var(--g)}.carbono .luz-t{fill:#9a6a12}
+/* partículas: CO₂ (carbono oscuro con dos oxígenos), células, biomasa y productos */
+.carbono .pc{fill:#111}.carbono .po{fill:#fff;stroke:#6f6f6b;stroke-width:1.2}
+.carbono .pcel{fill:#8fcb6b;stroke:var(--v);stroke-width:1}.carbono .pbio{fill:var(--v)}.carbono .pam{fill:#c98a1b}.carbono .pen{fill:#111}
+.carbono .par{transition:opacity .5s}.carbono.js .par{opacity:.2}.carbono.js .par.on{opacity:1}
+/* centro del anillo */
+.carbono .ce1{font:500 11px "Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;fill:var(--g)}
+.carbono .ce2{font-size:25px;font-weight:500;letter-spacing:-.025em;fill:var(--t)}
+.carbono .cen{opacity:0;transition:opacity .35s}.carbono .cen.on{opacity:1;transition:opacity .6s .2s}
+.carbono .g-en{fill:none;stroke:var(--t);stroke-width:1.6}.carbono .g-o{fill:#fff;stroke:var(--t);stroke-width:1.5}.carbono .g-c{fill:#111}
+.carbono .g-to{font-size:17px;font-weight:600;fill:var(--t)}.carbono .g-tc{font-size:18px;font-weight:600;fill:#fff}.carbono .g-tc.ch{font-size:11px}
+.carbono .g-cel{fill:#eaf5e4;stroke:var(--v);stroke-width:1.6}.carbono .g-clo{fill:#8fcb6b}.carbono .g-celv{fill:#8fcb6b;stroke:var(--v);stroke-width:1.4}
+.carbono .g-ray path{fill:none;stroke:#c98a1b;stroke-width:1.8;stroke-linecap:round}
+.carbono .g-fl{fill:none;stroke:#5a5a5a;stroke-width:1.4}.carbono .g-hex{fill:#c98a1b}
+.carbono .g-sue{fill:none;stroke:var(--t);stroke-width:1.5}.carbono .g-ta{fill:none;stroke:var(--v);stroke-width:2}.carbono .g-hoja{fill:#8fcb6b;stroke:var(--v);stroke-width:1.3}
+/* pasos */
+.carbono-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.carbono-cab .eti{margin:0}
+.carbono-ctl{font:500 11px "Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;background:none;border:1px solid var(--t);color:var(--t);padding:6px 12px;cursor:pointer;transition:background .2s,color .2s}
+.carbono-ctl:hover{background:var(--t);color:#fff}.carbono:not(.js) .carbono-ctl{display:none}
+.carbono-pasos{list-style:none;margin:0;padding:0;border-top:1px solid var(--t)}.carbono-pasos li{border-bottom:1px solid var(--l)}
+.carbono-pasos button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px 1fr;column-gap:10px;width:100%;padding:14px 0 15px 16px;position:relative;cursor:pointer;color:var(--g);transition:color .3s,background .3s}
+.carbono-pasos button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--v);transform:scaleY(0);transform-origin:top}
+.carbono-pasos button.on::before{transform:scaleY(1)}.carbono.corre .carbono-pasos button.on::before{animation:avance 5.6s linear}
+@keyframes avance{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.carbono-pasos .n{font:500 12px "Plex Mono",monospace;letter-spacing:.04em;color:var(--v);padding-top:4px}
+.carbono-pasos b{font-size:17px;font-weight:600;letter-spacing:-.01em;color:#3a3a3a;transition:color .3s}
+.carbono-pasos .tx{grid-column:2;margin-top:4px;font-size:14.5px;line-height:1.5}
+.carbono-pasos button.on{color:#2b2b2b}.carbono-pasos button.on b{color:var(--t)}.carbono-pasos button:hover b{color:var(--v)}
+.carbono-pasos button:focus-visible,.carbono-ctl:focus-visible{outline:2px solid var(--v);outline-offset:2px}
+#biomasa .col-a .tabla{margin-top:0}
+@media(max-width:1000px){.carbono{grid-template-columns:minmax(0,1fr);row-gap:28px}.carbono-anillo{width:100%;max-width:640px;margin:0 auto}.carbono figcaption{grid-column:1}}
+@media(max-width:700px){.carbono{padding:16px;margin-bottom:48px}.carbono-anillo{aspect-ratio:1;overflow:hidden}
+ .carbono-anillo svg{position:absolute;width:131.92%;left:-15.96%;top:-11.06%}
+ .carbono .rot{display:none}.carbono .mini{font-size:13px}.carbono .mini.p4{font-size:11.5px}.carbono .ce1{font-size:13px}.carbono .ce2{font-size:28px}.carbono .nodo text{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.carbono .mov,.carbono .halo{display:none}.carbono *{transition:none!important}.carbono.corre .carbono-pasos button.on::before{animation:none}}
