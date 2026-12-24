@@ -160,3 +160,40 @@ dt{font-size:11px;text-transform:uppercase;color:var(--g);margin-bottom:6px}dd{m
 .capas b{display:block;font-size:20px;font-weight:600;letter-spacing:-.015em;margin:10px 0 6px}.capas a:hover b{color:var(--v)}.capas p{margin:0;font-size:15px}
 @media(max-width:800px){.capas{grid-template-columns:1fr}}
 nav a{white-space:nowrap}
+
+/* portada de cine: vistas aéreas del bosque con fundido y acercamiento lento */
+.hero.cine{position:relative;isolation:isolate;margin-top:-62px;padding:0;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;background:#060b09;color:#fff;border:0;overflow:hidden}
+.cine-f{position:absolute;inset:0;z-index:-1}
+.cine-f img,.cine-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:cine 27s linear infinite;will-change:transform,opacity}
+.cine-f .c2{animation-delay:9s}.cine-f .c3{animation-delay:18s}
+@keyframes cine{0%{opacity:0;transform:scale(1.03)}5%{opacity:1}33.3%{opacity:1}39%{opacity:0;transform:scale(1.15) translate(-1.2%,-.8%)}100%{opacity:0;transform:scale(1.15)}}
+.cine-f::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,10,8,.78) 0%,rgba(4,10,8,.38) 46%,rgba(4,10,8,0) 72%),linear-gradient(0deg,rgba(4,10,8,.86) 0%,rgba(4,10,8,0) 38%),linear-gradient(180deg,rgba(4,10,8,.55) 0%,rgba(4,10,8,0) 16%)}
+.cine-f video{animation:none;opacity:0;transition:opacity 1.6s ease}.cine-f video.ya{opacity:1}
+.cine-t{width:100%;padding-top:120px}.cine .h-txt{grid-column:1/9;padding:0}
+.cine .eti{color:#a9e08f}.hero.cine h1{font-size:clamp(2.7rem,6.1vw,5.9rem);margin-bottom:26px;text-wrap:balance}
+.cine-p{font-size:clamp(17px,1.5vw,21px);line-height:1.5;max-width:600px;margin:0;color:#e6ebe6}
+.cine-b{width:100%}.cine .ficha{margin-top:clamp(36px,5vw,64px);border-top:1px solid rgba(255,255,255,.28)}
+.cine .ficha div{border-color:rgba(255,255,255,.2);padding-bottom:20px}.cine dt{color:#b9c4bb}
+.cine-pie{grid-column:1/13;margin:0 0 14px;font-size:11px;color:#93a096}
+.hero.cine .g>*{transition-delay:.25s}
+/* encabezado claro mientras está sobre la portada */
+body.portada #cab:not(.borde){background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+#cab .marca img{transition:filter .3s}#cab:not(.borde) .marca img{filter:brightness(0) invert(1)}
+#cab:not(.borde) .marca,#cab:not(.borde) nav a{color:#fff}#cab:not(.borde) .marca span{border-color:rgba(255,255,255,.4)}#cab:not(.borde) .cta{color:#b9f09d}
+#cab{transition:border-color .3s,background .3s}
+#trayectoria .linea-t.col-a{grid-template-columns:1fr 1fr;align-content:start;row-gap:36px}
+#trayectoria .col-b img{aspect-ratio:4/5;object-position:37% 50%}
+@media(max-width:800px){.cine .h-txt{grid-column:1/13}.cine-t{padding-top:96px}#trayectoria .linea-t.col-a{grid-template-columns:1fr;grid-column:1/13}
+ .cine-f::after{background:linear-gradient(0deg,rgba(4,10,8,.92) 0%,rgba(4,10,8,.55) 55%,rgba(4,10,8,.35) 100%)}.cine .ficha div:nth-child(n+5){display:none}}
+@media(prefers-reduced-motion:reduce){.cine-f img{animation:none}.cine-f .c1{opacity:1}.cine-f video{display:none}}
+/* ajustes de la portada de cine */
+#cab:not(.borde) .marca img{filter:invert(1) hue-rotate(180deg) brightness(1.15);mix-blend-mode:screen}
+.hero.cine h1{font-size:clamp(2.6rem,5.1vw,4.9rem);margin-bottom:22px}.cine .h-txt{grid-column:1/8}
+.cine-f::after{background:linear-gradient(90deg,rgba(4,10,8,.72) 0%,rgba(4,10,8,.34) 40%,rgba(4,10,8,0) 62%),linear-gradient(0deg,rgba(4,10,8,.82) 0%,rgba(4,10,8,0) 34%),linear-gradient(180deg,rgba(4,10,8,.5) 0%,rgba(4,10,8,0) 14%)}
+@keyframes cine{0%{opacity:0;transform:translateX(8%) scale(1.17)}5%{opacity:1}33.3%{opacity:1}39%{opacity:0;transform:translateX(6.5%) scale(1.27)}100%{opacity:0;transform:translateX(6.5%) scale(1.27)}}
+#trayectoria .col-b.izq{grid-row:2}#trayectoria .linea-t.col-a{grid-column:7/13;grid-row:2}
+@media(max-width:800px){.cine-f::after{background:linear-gradient(0deg,rgba(4,10,8,.9) 0%,rgba(4,10,8,.5) 55%,rgba(4,10,8,.4) 100%)}
+ @keyframes cine{0%{opacity:0;transform:scale(1.04)}5%{opacity:1}33.3%{opacity:1}39%{opacity:0;transform:scale(1.14)}100%{opacity:0;transform:scale(1.14)}}
+ #trayectoria .col-b.izq{grid-row:3;margin-top:36px}#trayectoria .linea-t.col-a{grid-column:1/13;grid-row:2}}
+#cab:not(.borde) .marca img{filter:none;mix-blend-mode:normal}
+#cab .l-c,#cab:not(.borde) .l-o{display:none}#cab:not(.borde) .l-c{display:block}
