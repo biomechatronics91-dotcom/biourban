@@ -100,3 +100,12 @@ dt{font-size:11px;text-transform:uppercase;color:var(--g);margin-bottom:6px}dd{m
  .h-fig{margin-top:40px;grid-row:auto}.col-b{margin-top:36px}.col-b.izq{grid-row:2}.tres,.linea-t{grid-template-columns:1fr}.cierre .g>div:last-child{margin-top:28px}
  .ficha{grid-template-columns:1fr 1fr}.ficha div{border-right:0}.tabla.grande{display:block;overflow-x:auto}}
 @media(max-width:520px){.pasos{grid-template-columns:1fr}}
+/* diagrama animado: aire sucio entra, sale limpio, burbujas en el cultivo, datos hacia la plataforma */
+.anim .sucio{fill:#8a8a86}.anim .limpio{fill:var(--v)}
+.anim .burbuja{fill:#7cc05a}
+.anim .dato{fill:none;stroke:var(--v);stroke-width:1.6;stroke-dasharray:4 10;animation:dato 1.4s linear infinite}
+@keyframes dato{to{stroke-dashoffset:-28}}
+.anim .pulso{fill:none;stroke:var(--v);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pulso 2s ease-out infinite}
+.anim .pulso.p2{animation-delay:1s}
+@keyframes pulso{from{transform:scale(1);opacity:.8}to{transform:scale(2.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.anim{display:none}}
