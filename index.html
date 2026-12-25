@@ -150,18 +150,24 @@
   </div>
 </section>
 
-<section class="sec gris" id="principio">
+<section class="sec bio" id="principio">
+  <div class="bio-f" aria-hidden="true">
+    <img src="img/portada-micro.jpg" alt="" loading="lazy">
+    <video class="bio-v" muted loop playsinline preload="none" data-src="video/principio-micro.mp4"></video>
+  </div>
   <div class="g">
-    <figure class="col-b izq">
-      <img src="img/foto-microalgas-micro.jpg" alt="Colonias de Scenedesmus al microscopio" loading="lazy">
-      <figcaption><b>Fig. 4</b> <em>Scenedesmus</em> sp. al microscopio, uno de los géneros estudiados en remoción de NOₓ. Foto: Gabenitez, CC0.</figcaption>
-    </figure>
     <div class="col-a">
       <header class="sh"><span class="num">02.1</span><h2>Principio biológico</h2></header>
       <p class="lead">Las microalgas son células fotosintéticas que necesitan nitrógeno y azufre para crecer. Los obtienen de los contaminantes que el aire les entrega.</p>
       <p>Al disolverse en agua, los óxidos de nitrógeno se convierten en nitrato y nitrito, y el SO₂ en sulfato. La célula los incorpora a proteínas y pigmentos. Con luz suficiente, el cultivo duplica su biomasa en días.</p>
+      <p class="bio-eq"><span>Fotosíntesis</span> luz + agua + CO₂ → biomasa + O₂</p>
       <a class="mas" href="microalgas.html">Leer más sobre la biología →</a>
+      <figure class="bio-foto">
+        <img src="img/foto-microalgas-micro.jpg" alt="Colonias de Scenedesmus al microscopio" loading="lazy">
+        <figcaption><b>Fig. 4</b> <em>Scenedesmus</em> sp. al microscopio, uno de los géneros estudiados en remoción de NOₓ. Foto: Gabenitez, CC0.</figcaption>
+      </figure>
     </div>
+    <p class="bio-pie">Fondo: animación 3D de células de microalga. Es una ilustración, no una imagen de microscopio.</p>
   </div>
 </section>
 
@@ -416,15 +422,28 @@ if (conVideo) {
   document.readyState === 'complete' ? pon() : addEventListener('load', pon);
   new IntersectionObserver((es) => { aLaVista = es[0].isIntersecting; if (pedido) aplica(); }).observe(vid);
 }
-// botón para pausar el movimiento de la portada (video e imágenes)
+// fondo del principio biológico: células al microscopio. Se descarga al acercarse y corre solo mientras está a la vista
+const bio = document.querySelector('.bio-v'); let bioPedido = false, bioListo = false, bioCerca = false;
+const bioAplica = () => {
+  if (!bio || !conVideo) return;
+  if (bioCerca && !quieto && !bioPedido) {
+    bioPedido = true;
+    fetch(bio.dataset.src).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => {
+      bio.addEventListener('playing', () => bio.classList.add('ya'), { once: true }); bio.src = URL.createObjectURL(b); bioListo = true; bioAplica();
+    }).catch(() => {});
+  }
+  if (bioListo) { if (quieto || !bioCerca) bio.pause(); else bio.play().catch(() => {}); }
+};
+if (bio && conVideo) new IntersectionObserver((es) => { bioCerca = es[0].isIntersecting; bioAplica(); }, { rootMargin: '300px' }).observe(bio);
+// botones para pausar el movimiento de los fondos (portada y principio biológico); comparten estado
 if (!sinMov) {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'pausa-video';
-  const pinta = () => {
+  const botones = ['.hero.cine', '#principio'].map((donde) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pausa-video'; document.querySelector(donde).append(b); return b; });
+  const pinta = () => botones.forEach((b) => {
     b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (quieto ? 'M4 2.5v11l9-5.5z' : 'M4 2.5h3v11H4zM9 2.5h3v11H9z') + '"/></svg>';
-    b.setAttribute('aria-label', quieto ? 'Reanudar el movimiento de la portada' : 'Pausar el movimiento de la portada'); b.title = b.getAttribute('aria-label');
-  };
-  b.addEventListener('click', () => { quieto = !quieto; try { localStorage.setItem('fondo-pausa', quieto ? '1' : '0'); } catch (e) {} pinta(); aplica(); });
-  pinta(); document.querySelector('.hero.cine').append(b);
+    b.setAttribute('aria-label', quieto ? 'Reanudar el movimiento de los fondos' : 'Pausar el movimiento de los fondos'); b.title = b.getAttribute('aria-label');
+  });
+  botones.forEach((b) => b.addEventListener('click', () => { quieto = !quieto; try { localStorage.setItem('fondo-pausa', quieto ? '1' : '0'); } catch (e) {} pinta(); aplica(); bioAplica(); }));
+  pinta();
 }
 const cab = document.getElementById('cab'); addEventListener('scroll', () => cab.classList.toggle('borde', scrollY > 8), { passive: true });
 // ciclo del carbono: recorre los cinco pasos, salta al que se toque, se puede pausar y solo corre mientras está a la vista

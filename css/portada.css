@@ -203,6 +203,23 @@ body.portada #cab:not(.borde){background:transparent;-webkit-backdrop-filter:non
 .pausa-video:hover,.pausa-video:focus-visible{opacity:1;background:rgba(2,5,3,.7)}.pausa-video svg{width:12px;height:12px;fill:currentColor}
 .cine-f.quieto img{animation-play-state:paused}.cine-f.fijo img{animation:none}.cine-f.fijo .c1{opacity:1;transform:translateX(8%) scale(1.17)}
 @media(max-width:800px){.pausa-video{top:76px;right:16px}.cine-f.fijo .c1{transform:scale(1.04)}}
+/* principio biológico: fondo a pantalla completa con células de microalga */
+#principio.bio{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;background:#020503;color:#fff;border:0;overflow:hidden}
+.bio-f{position:absolute;inset:0;z-index:-1}
+.bio-f img,.bio-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bio-f video{opacity:0;transition:opacity 1.2s ease}.bio-f video.ya{opacity:1}
+.bio-f::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,5,3,.9) 0%,rgba(2,5,3,.66) 40%,rgba(2,5,3,0) 68%),linear-gradient(0deg,rgba(2,5,3,.75) 0%,rgba(2,5,3,0) 26%)}
+#principio.bio .g{width:100%}#principio .col-a{grid-column:1/7}
+#principio h2,#principio .lead{color:#fff}#principio .num,#principio .mas{color:#a9e08f}#principio p{color:#dfe6e0}
+#principio .bio-eq{margin:28px 0 6px;padding:14px 0;border-top:1px solid rgba(255,255,255,.26);border-bottom:1px solid rgba(255,255,255,.26);font:500 14px "Plex Mono",ui-monospace,monospace;letter-spacing:.03em;color:#fff}
+.bio-eq span{display:inline-block;margin-right:14px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#a9e08f}
+.bio-foto{display:flex;gap:16px;align-items:center;margin:38px 0 0;max-width:520px}
+.bio-foto img{flex:none;width:112px;height:84px;object-fit:cover;border:1px solid rgba(255,255,255,.3)}
+.bio-foto figcaption{margin:0;color:#b9c4bb}.bio-foto figcaption b{color:#fff}
+#principio .bio-pie{grid-column:1/13;margin:44px 0 0;font-size:11px;color:#93a096}
+#principio .pausa-video{top:24px}
+@media(max-width:800px){#principio .col-a{grid-column:1/13}.bio-f img,.bio-f video{object-position:78% 50%}
+ .bio-f::after{background:linear-gradient(0deg,rgba(2,5,3,.9) 0%,rgba(2,5,3,.72) 100%)}#principio .pausa-video{display:none}}
 /* Fórmula E y Audi: tarjeta que lleva al video oficial */
 .fuentes{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--l)}.fuentes li{border-bottom:1px solid var(--l)}
 .fuentes a{display:block;padding:13px 0;color:var(--v);text-decoration:none;font-size:15px}.fuentes a:hover{text-decoration:underline}
