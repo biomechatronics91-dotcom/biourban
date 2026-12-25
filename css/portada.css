@@ -198,6 +198,11 @@ body.portada #cab:not(.borde){background:transparent;-webkit-backdrop-filter:non
 #cab:not(.borde) .marca img{filter:none;mix-blend-mode:normal}
 #cab .l-c,#cab:not(.borde) .l-o{display:none}#cab:not(.borde) .l-c{display:block}
 .cine-f video{transform:translateX(7%) scale(1.16)}.cine-f.video img{animation-play-state:paused}
+/* botón para pausar el movimiento de la portada */
+.pausa-video{position:absolute;right:20px;top:88px;z-index:3;width:36px;height:36px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(2,5,3,.35);border:1px solid rgba(255,255,255,.28);color:#fff;cursor:pointer;opacity:.7;transition:opacity .2s,background .2s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pausa-video:hover,.pausa-video:focus-visible{opacity:1;background:rgba(2,5,3,.7)}.pausa-video svg{width:12px;height:12px;fill:currentColor}
+.cine-f.quieto img{animation-play-state:paused}.cine-f.fijo img{animation:none}.cine-f.fijo .c1{opacity:1;transform:translateX(8%) scale(1.17)}
+@media(max-width:800px){.pausa-video{top:76px;right:16px}.cine-f.fijo .c1{transform:scale(1.04)}}
 /* Fórmula E y Audi: tarjeta que lleva al video oficial */
 .fuentes{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--l)}.fuentes li{border-bottom:1px solid var(--l)}
 .fuentes a{display:block;padding:13px 0;color:var(--v);text-decoration:none;font-size:15px}.fuentes a:hover{text-decoration:underline}

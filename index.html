@@ -36,6 +36,7 @@
     <img class="c1" src="img/bosque-vuelo.jpg" srcset="img/bosque-vuelo-1280.jpg 1280w, img/bosque-vuelo.jpg 2560w" sizes="100vw" alt="" fetchpriority="high">
     <img class="c2" src="img/bosque-plaza.jpg" srcset="img/bosque-plaza-1280.jpg 1280w, img/bosque-plaza.jpg 2560w" sizes="100vw" alt="" loading="lazy">
     <img class="c3" src="img/bosque-cenital.jpg" srcset="img/bosque-cenital-1280.jpg 1280w, img/bosque-cenital.jpg 2560w" sizes="100vw" alt="" loading="lazy">
+    <video class="cine-v" muted loop playsinline preload="none" data-src="video/bosque-vuelo.mp4"></video>
   </div>
   <div class="g cine-t">
     <div class="h-txt">
@@ -392,11 +393,33 @@
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ok'); io.unobserve(e.target); } }), { threshold: .08 });
 document.querySelectorAll('.sec,.hero,.cierre,.diagrama').forEach((s) => io.observe(s));
 // video del vuelo: solo en pantallas grandes, sin ahorro de datos ni movimiento reducido; entra con fundido sobre las imágenes
-const vid = document.querySelector('.cine-v');
-if (vid && innerWidth >= 800 && !matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
-  const pon = () => { vid.src = vid.dataset.src; vid.addEventListener('playing', () => { vid.classList.add('ya'); vid.parentNode.classList.add('video'); }, { once: true }); vid.play().catch(() => {}); };
+const vid = document.querySelector('.cine-v'), fondo = document.querySelector('.cine-f');
+const sinMov = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const conVideo = vid && innerWidth >= 800 && !sinMov && !(navigator.connection && navigator.connection.saveData);
+// quien pausó el fondo (aquí o en otra página del sitio) lo encuentra quieto, y el video ni siquiera se descarga
+let quieto = false, pedido = false, aLaVista = true; try { quieto = localStorage.getItem('fondo-pausa') === '1'; } catch (e) {}
+if (quieto) fondo.classList.add('fijo');
+const pon = () => {
+  if (pedido || quieto || !conVideo) return; pedido = true; vid.src = vid.dataset.src;
+  vid.addEventListener('playing', () => { vid.classList.add('ya'); fondo.classList.add('video'); }, { once: true }); vid.play().catch(() => {});
+};
+const aplica = () => {
+  fondo.classList.toggle('quieto', quieto); if (!quieto) fondo.classList.remove('fijo');
+  if (!pedido) { if (document.readyState === 'complete') pon(); } else if (quieto || !aLaVista) vid.pause(); else vid.play().catch(() => {});
+};
+if (conVideo) {
   document.readyState === 'complete' ? pon() : addEventListener('load', pon);
-  new IntersectionObserver((es) => es.forEach((e) => { if (vid.src) e.isIntersecting ? vid.play().catch(() => {}) : vid.pause(); })).observe(vid);
+  new IntersectionObserver((es) => { aLaVista = es[0].isIntersecting; if (pedido) aplica(); }).observe(vid);
+}
+// botón para pausar el movimiento de la portada (video e imágenes)
+if (!sinMov) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'pausa-video';
+  const pinta = () => {
+    b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (quieto ? 'M4 2.5v11l9-5.5z' : 'M4 2.5h3v11H4zM9 2.5h3v11H9z') + '"/></svg>';
+    b.setAttribute('aria-label', quieto ? 'Reanudar el movimiento de la portada' : 'Pausar el movimiento de la portada'); b.title = b.getAttribute('aria-label');
+  };
+  b.addEventListener('click', () => { quieto = !quieto; try { localStorage.setItem('fondo-pausa', quieto ? '1' : '0'); } catch (e) {} pinta(); aplica(); });
+  pinta(); document.querySelector('.hero.cine').append(b);
 }
 const cab = document.getElementById('cab'); addEventListener('scroll', () => cab.classList.toggle('borde', scrollY > 8), { passive: true });
 // ciclo del carbono: recorre los cinco pasos, salta al que se toque, se puede pausar y solo corre mientras está a la vista
