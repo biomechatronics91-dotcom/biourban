@@ -402,7 +402,7 @@ document.querySelectorAll('.sec,.hero,.cierre,.diagrama').forEach((s) => io.obse
 const vid = document.querySelector('.cine-v'), fondo = document.querySelector('.cine-f');
 const sinMov = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const red = navigator.connection || {};
-const conVideo = vid && innerWidth >= 800 && !sinMov && !red.saveData && !/2g|3g/.test(red.effectiveType || '');
+const conVideo = vid && innerWidth >= 800 && !sinMov && !red.saveData && !/2g/.test(red.effectiveType || '');
 // quien pausó el fondo (aquí o en otra página del sitio) lo encuentra quieto, y el video ni siquiera se descarga
 let quieto = false, pedido = false, listo = false, aLaVista = true; try { quieto = localStorage.getItem('fondo-pausa') === '1'; } catch (e) {}
 if (quieto) fondo.classList.add('fijo');
