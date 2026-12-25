@@ -392,20 +392,25 @@
 // aparición suave y trazo del diagrama al llegar
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ok'); io.unobserve(e.target); } }), { threshold: .08 });
 document.querySelectorAll('.sec,.hero,.cierre,.diagrama').forEach((s) => io.observe(s));
-// video del vuelo: solo en pantallas grandes, sin ahorro de datos ni movimiento reducido; entra con fundido sobre las imágenes
+// video del vuelo: solo en pantallas grandes, con buena conexión, sin ahorro de datos ni movimiento reducido; entra con fundido sobre las imágenes
 const vid = document.querySelector('.cine-v'), fondo = document.querySelector('.cine-f');
 const sinMov = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const conVideo = vid && innerWidth >= 800 && !sinMov && !(navigator.connection && navigator.connection.saveData);
+const red = navigator.connection || {};
+const conVideo = vid && innerWidth >= 800 && !sinMov && !red.saveData && !/2g|3g/.test(red.effectiveType || '');
 // quien pausó el fondo (aquí o en otra página del sitio) lo encuentra quieto, y el video ni siquiera se descarga
-let quieto = false, pedido = false, aLaVista = true; try { quieto = localStorage.getItem('fondo-pausa') === '1'; } catch (e) {}
+let quieto = false, pedido = false, listo = false, aLaVista = true; try { quieto = localStorage.getItem('fondo-pausa') === '1'; } catch (e) {}
 if (quieto) fondo.classList.add('fijo');
 const pon = () => {
-  if (pedido || quieto || !conVideo) return; pedido = true; vid.src = vid.dataset.src;
-  vid.addEventListener('playing', () => { vid.classList.add('ya'); fondo.classList.add('video'); }, { once: true }); vid.play().catch(() => {});
+  if (pedido || quieto || !conVideo) return; pedido = true;
+  // se descarga completo antes de mostrarse: así nunca se traba a media reproducción aunque la conexión sea lenta; mientras, siguen las imágenes
+  fetch(vid.dataset.src).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => {
+    vid.addEventListener('playing', () => { vid.classList.add('ya'); fondo.classList.add('video'); }, { once: true });
+    vid.src = URL.createObjectURL(b); listo = true; aplica();
+  }).catch(() => {});
 };
 const aplica = () => {
   fondo.classList.toggle('quieto', quieto); if (!quieto) fondo.classList.remove('fijo');
-  if (!pedido) { if (document.readyState === 'complete') pon(); } else if (quieto || !aLaVista) vid.pause(); else vid.play().catch(() => {});
+  if (!pedido) { if (document.readyState === 'complete') pon(); } else if (!listo) return; else if (quieto || !aLaVista) vid.pause(); else vid.play().catch(() => {});
 };
 if (conVideo) {
   document.readyState === 'complete' ? pon() : addEventListener('load', pon);
