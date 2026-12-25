@@ -74,12 +74,18 @@ const reduceMov = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fondos = [...document.querySelectorAll('video[data-fondo]')];
 if (fondos.length) {
   let quieto = reduceMov; try { quieto = quieto || localStorage.getItem('fondo-pausa') === '1'; } catch {}
-  const vis = new Map(), aplica = () => fondos.forEach((v) => { if (quieto || !vis.get(v)) v.pause(); else v.play().catch(() => {}); });
+  // los que traen data-entero se bajan completos antes de mostrarse (no se traban con red lenta) y no se bajan en celular ni con ahorro de datos
+  const red = navigator.connection || {}, conVideo = innerWidth >= 800 && !reduceMov && !red.saveData && !/2g/.test(red.effectiveType || "");
+  const baja = (v) => { if (v.dataset.pedido || !conVideo) return; v.dataset.pedido = "1";
+    fetch(v.dataset.entero).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => { v.src = URL.createObjectURL(b); aplica(); }).catch(() => {}); };
+  const vis = new Map(), aplica = () => fondos.forEach((v) => {
+    if (v.dataset.entero && !v.src) { if (!quieto && vis.get(v)) baja(v); return; }
+    if (quieto || !vis.get(v)) v.pause(); else v.play().catch(() => {}); });
   const io = new IntersectionObserver((es) => { es.forEach((e) => vis.set(e.target, e.isIntersecting)); aplica(); });
   fondos.forEach((v) => { if (reduceMov) v.removeAttribute('autoplay'); io.observe(v); });
   const icono = () => quieto ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>';
   const sitio = document.querySelector('.cine .pantalla, .page-hero');
-  if (sitio && !reduceMov) {
+  if (sitio && !reduceMov && (conVideo || fondos.some((v) => !v.dataset.entero))) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'pausa-video';
     const pon = () => { b.innerHTML = icono(); b.setAttribute('aria-label', quieto ? 'Reanudar animación de fondo' : 'Pausar animación de fondo'); b.title = b.getAttribute('aria-label'); };
     b.addEventListener('click', () => { quieto = !quieto; try { localStorage.setItem('fondo-pausa', quieto ? '1' : '0'); } catch {} pon(); aplica(); });

@@ -858,3 +858,11 @@ footer{background:#111311}
 .page-hero.viva::after,.page-hero.alto.viva::after{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 65%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.72))}
 @media(max-width:700px){.page-hero.viva::after,.page-hero.alto.viva::after{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.78))}}
 .datos-ficha .masl{margin-right:22px}.datos-ficha .masl+.masl{margin-top:14px}
+
+/* portada de Microalgas con el render de células: texto a la izquierda sobre degradado, células a la derecha */
+.page-hero.viva.micro{background:#020503}
+.page-hero.viva.micro::after,.page-hero.alto.viva.micro::after{background:linear-gradient(90deg,rgba(2,5,3,.88) 0,rgba(2,5,3,.6) 40%,rgba(2,5,3,0) 74%),linear-gradient(180deg,rgba(2,5,3,.4),rgba(2,5,3,0) 28%,rgba(2,5,3,0) 70%,rgba(2,5,3,.55))}
+.page-hero.viva.micro>video{object-position:78% 50%}
+@media(max-width:800px){.page-hero.viva.micro::after,.page-hero.alto.viva.micro::after{background:rgba(2,5,3,.62)}}
+.page-hero.micro .pausa-video{bottom:auto;top:96px}
+@media(max-width:800px){.page-hero.micro .credit{left:20px;right:20px}}
